@@ -50,3 +50,8 @@ Gemini reports deleting three HTML stubs and one out-of-scope arXiv PDF from its
 - Codex reports it tried a final review through the Claude CLI twice and both timed out (2 headless calls, within the limit of 3).
 - Manifest `gcp/code.sha256` = 83c2b608… verified locally (72/72 OK) and on the VM (MANIFEST_OK). `pipeline_ladder.sh` 2428b32a identical on both sides.
 - Decision run v5 launched 15:45 local with `gcp/run_decision_chain3.sh` (1f00c091): `decision_v5_main_carmap` (cap 34,000 s), then `decision_v5_sensitivity` if main exits rc=0 with a valid checksum (overall cap 72,000 s), then poweroff. VM tests 131/131 passed in the pipeline log before the runner started. The aborted v4 folder stays unread.
+
+## M1_SELECT (Codex, 16:01–16:35)
+- Checked in `methods/M1_select/artifacts/results/differences.csv`: explore W200 CarMap main (sourced_profiles, 60 HO, seeds 58000–58019) `E_r − T` +0.689 frame/HO, CI [0.305; 1.074], 13 wins 47 ties. Every causal selector and the frozen median rule give 0.000 there (60/60 ties). Over all 140 explore HO the frozen rule gives +0.0178, all from EMP (L1-ew in the wrong branch). CONFIRMED.
+- Cross-cell (LOCO) on CarMap main: global static +0.132 [−0.217; 0.481], parity within the CI on 3 cells only. In sensitivity, transfer variants lose up to −8.04 frame/HO (SimApp), so tuning-free transfer fails where cells differ.
+- Label for per-HO selection on hint snapshots: TỆ (M1's own label, Claude agrees on these 7 cells). Not dropped yet: M1B_DIAG launched 16:36 (PID 42379) to find which information decides the 13 winning HO and whether causal radio history predicts it.

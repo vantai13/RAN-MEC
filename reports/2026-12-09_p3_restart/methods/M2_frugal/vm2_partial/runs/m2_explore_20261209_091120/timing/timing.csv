@@ -1,0 +1,4 @@
+cell,region,oracle,cpu_s,wall_s,seeds
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,sim_model_sensitivity,False,343.868519778,343.881159187,20
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,sourced_profiles,True,615.8897432800001,615.912938562,20
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,extended_sensitivity,True,946.089820611,946.1065014049999,20

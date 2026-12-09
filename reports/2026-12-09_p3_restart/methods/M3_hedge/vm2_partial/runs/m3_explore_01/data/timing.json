@@ -1,0 +1,31 @@
+{
+  "timing_wall_s": 916.849273968,
+  "projected_total_wall_s": 6413.388147978001,
+  "workers": 14,
+  "cells": [
+    {
+      "cell": "main_sim100_uma_v3_f90_d15_x10_b1_h100_misc",
+      "oracle": true,
+      "cpu_s": 435.608715256,
+      "wall_s": 435.627084633
+    },
+    {
+      "cell": "main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving",
+      "oracle": true,
+      "cpu_s": 586.475407956,
+      "wall_s": 586.489882171
+    },
+    {
+      "cell": "hint_sweep_carmap54_uma_v60_f90_d20_x10_b1_h5_misc",
+      "oracle": true,
+      "cpu_s": 615.443081018,
+      "wall_s": 615.466364977
+    },
+    {
+      "cell": "radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving",
+      "oracle": true,
+      "cpu_s": 916.034709944,
+      "wall_s": 916.089812335
+    }
+  ]
+}

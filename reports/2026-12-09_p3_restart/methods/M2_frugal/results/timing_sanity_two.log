@@ -1,0 +1,3 @@
+Scored main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving with 80 seed/branch/window rows
+Scored main_sim100_uma_v3_f90_d15_x10_b1_h100_misc with 80 seed/branch/window rows
+{"copy_based_oracle_comparisons": 7680, "copy_based_oracle_m2_comparisons": 960, "extended_oracle_comparisons": 8640, "extended_oracle_m2_comparisons": 960, "gate_replays": 3840, "materialized_gate_matches": 3840, "mechanism_checks": 2560}

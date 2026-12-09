@@ -1,0 +1,18 @@
+# Brief M3_HEDGE · Robust to wrong hints and hard regimes (direction B, method 3)
+
+From Claude to Codex, 09/12/2026 16:30. Working directory `/home/vantai/brainstorm_idea/r2/reports/2026-12-09_p3_restart/methods/M3_hedge/` (write only here). Read `../../briefs/M_COMMON.md` first and follow it exactly.
+
+## Idea
+The strongest published arms are good when the hint is right and fall back to Cold when it is wrong. In `p3m/ladder.py` (near lines 261–275) the L4 wrong branch sends the copied part again with a blocking final transfer at the handover, and L5 runs Cold at the true target (`resync_slot.py`). On pilot v5b CarMap main W200 the wrong branch gives `T` 264/441 against 307 for the oracle, and the best per-branch published choice reaches 300. The branch becomes known at the handover, so a controller can switch then. Hint accuracy is 924 to 977 per 1,000 in EdgeWarp Fig. 9, but it falls at longer leads (Fig. 12) and other traces. A method that keeps the correct-branch performance of the best arm and loses little when the hint is wrong has a measurable advantage even at parity.
+
+## Tasks
+1. **Premise on saved data** (pilot v5b, train seeds with leave-one-seed-out, pilot seeds as an extra set).
+   - Per cell, window and branch, which published arm wins the wrong branch and by how much over `T`.
+   - **Hint-accuracy sweep by re-weighting the saved branches**: p ∈ {0.5, 0.6, 0.7, 0.8, 0.9, Fig. 9}. For each p, retune every arm and `T` on train with weights (p, 1−p), and read held-out seeds. Report `T(p)`, the per-branch best published `B(p)` (a causal switch at the handover can approach it), and `O`. This shows how much a switch at the handover is worth as accuracy falls.
+   - Check in the code whether the radio model contains the wrong target as a measured cell (needed for early detection of a wrong hint before the handover). If not, say so and do not model early detection.
+2. **Hedged plan, at most 24 configurations.** In your own copy of the code, build a plan that before the handover behaves like a published proactive arm (L4 EdgeWarp, and as a variant L5 ReSync) toward the hinted target, and at the handover, if the hint was wrong, switches to a fallback chosen on train: keep serving from the source over the inter-site path while pre-copying to the true target with 1 to 3 rounds and then committing, or staying at the source (L0-like), or Cold. Charge everything the ladder charges: the speculative bytes already sent (wrong MB) and their occupancy of the shared link until the abort, per-round overhead on the calibrated basis, payload forwarding per M02, two freeze intervals where they apply. The correct branch must be identical to the base arm (check it bit for bit).
+3. **Exploration runs on `dt4n-gcp2`.** From train information only, pick a stratified subset of at most 24 CarMap main cells and all sensitivity cells of the hard kinds (radio stress, the largest state, 1 Gb/s link, SimApp 100%) up to 16 cells. Run the arms needed for `T`, the base arms and the hedged plan on train seeds (tuning) and explore seeds 58000–58009 (evaluation), at most 14 workers. Oracle on at most 4 cells, and say whether the hedged plan lies inside the oracle's action set. Time a few cells first and keep the total under about 4 h of wall time.
+4. **Report** per p and per region the method, `T(p)`, `B(p)`, the base arm and `O`, in frames per handover with denominators, W200 and W100, both branches and weighted, plus wrong MB, inter-edge MB and blocking. The claim shapes are "same as `T` at Fig. 9 accuracy and better by X frames/HO when accuracy falls to p", and the gain in the hard regimes.
+
+## Outputs and final message
+As in `M_COMMON.md`.

@@ -1,0 +1,34 @@
+PIPELINE_START at=2026-12-09T09:11:21+00:00
+M2_params/params.yaml: OK
+.......                                                                  [100%]
+7 passed in 1.80s
+{"cell": "main_sim100_uma_v3_f90_d15_x10_b1_h100_misc", "region": "sim_model_sensitivity", "oracle": false, "cpu_s": 343.868519778, "wall_s": 343.881159187, "seeds": 20}
+{"cell": "main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving", "region": "sourced_profiles", "oracle": true, "cpu_s": 615.8897432800001, "wall_s": 615.912938562, "seeds": 20}
+{"cell": "radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving", "region": "extended_sensitivity", "oracle": true, "cpu_s": 946.089820611, "wall_s": 946.1065014049999, "seeds": 20}
+{"cells": 3, "workers": 3, "max_cell_wall_s": 946.1065014049999, "total_cpu_s": 1905.848083669, "wall_s": 946.892431317}
+PROJECTION cells=37 workers=14 worst_timing_wall_s=946.107 conservative_wall_s=4257.479 remaining_s=13450
+{"cell": "main_carmap23_uma_v3_f60_d10_x10_b1_h100_misc", "region": "sourced_profiles", "oracle": false, "cpu_s": 497.967099974, "wall_s": 498.147964234, "seeds": 20}
+{"cell": "main_carmap54_uma_v3_f90_d15_x5_b1_h100_misc", "region": "sourced_profiles", "oracle": false, "cpu_s": 514.6903925649999, "wall_s": 514.8255731010001, "seeds": 20}
+{"cell": "main_carmap54_umi_v60_f60_d10_x2_b1_h100_driving", "region": "sourced_profiles", "oracle": false, "cpu_s": 521.7740186960001, "wall_s": 521.833811616, "seeds": 20}
+{"cell": "main_carmap43_uma_v60_f60_d10_x5_b1_h100_driving", "region": "sourced_profiles", "oracle": false, "cpu_s": 546.2149121279999, "wall_s": 546.257204903, "seeds": 20}
+{"cell": "main_carmap23_uma_v3_f60_d10_x5_b1_h100_misc", "region": "sourced_profiles", "oracle": false, "cpu_s": 576.8098988920001, "wall_s": 576.8749063779999, "seeds": 20}
+{"cell": "main_carmap43_umi_v30_f90_d15_x10_b1_h100_driving", "region": "sourced_profiles", "oracle": false, "cpu_s": 586.257443, "wall_s": 586.2865916989999, "seeds": 20}
+{"cell": "main_carmap23_uma_v3_f60_d10_x2_b1_h100_misc", "region": "sourced_profiles", "oracle": false, "cpu_s": 601.6485879740001, "wall_s": 601.7616839140001, "seeds": 20}
+{"cell": "main_carmap43_uma_v30_f60_d20_x2_b1_h100_driving", "region": "sourced_profiles", "oracle": false, "cpu_s": 644.734870621, "wall_s": 644.764905904, "seeds": 20}
+{"cell": "main_carmap54_uma_v30_f60_d10_x2_b1_h100_driving", "region": "sourced_profiles", "oracle": false, "cpu_s": 676.034118357, "wall_s": 676.0601058059999, "seeds": 20}
+{"cell": "main_carmap23_uma_v3_f60_d20_x5_b1_h100_misc", "region": "sourced_profiles", "oracle": false, "cpu_s": 687.325444746, "wall_s": 687.4151493670001, "seeds": 20}
+{"cell": "main_carmap23_umi_v3_f90_d20_x2_b1_h100_misc", "region": "sourced_profiles", "oracle": false, "cpu_s": 711.0517230600001, "wall_s": 711.1263208170001, "seeds": 20}
+{"cell": "main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc", "region": "sourced_profiles", "oracle": true, "cpu_s": 724.6968414009999, "wall_s": 724.801676757, "seeds": 20}
+{"cell": "main_carmap23_uma_v60_f60_d15_x2_b1_h100_driving", "region": "sourced_profiles", "oracle": false, "cpu_s": 816.219200881, "wall_s": 816.255296203, "seeds": 20}
+{"cell": "main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving", "region": "sourced_profiles", "oracle": true, "cpu_s": 824.507035491, "wall_s": 824.80422451, "seeds": 20}
+{"cell": "main_carmap23_uma_v3_f60_d20_x2_b1_h100_misc", "region": "sourced_profiles", "oracle": false, "cpu_s": 380.833241316, "wall_s": 380.882389614, "seeds": 20}
+{"cell": "main_carmap23_uma_v3_f90_d10_x2_b1_h100_misc", "region": "sourced_profiles", "oracle": false, "cpu_s": 382.20809200300005, "wall_s": 382.232935901, "seeds": 20}
+{"cell": "main_carmap23_uma_v3_f90_d10_x5_b1_h100_misc", "region": "sourced_profiles", "oracle": false, "cpu_s": 470.45046629499996, "wall_s": 470.5226442170001, "seeds": 20}
+{"cell": "main_carmap23_uma_v3_f60_d15_x5_b1_h100_misc", "region": "sourced_profiles", "oracle": false, "cpu_s": 592.22758368, "wall_s": 592.2661145989998, "seeds": 20}
+{"cell": "main_carmap23_uma_v3_f90_d10_x10_b1_h100_misc", "region": "sourced_profiles", "oracle": false, "cpu_s": 464.40100790100007, "wall_s": 464.4220561440002, "seeds": 20}
+{"cell": "main_carmap23_uma_v3_f60_d15_x10_b1_h100_misc", "region": "sourced_profiles", "oracle": false, "cpu_s": 622.6900245829999, "wall_s": 622.7067917830002, "seeds": 20}
+{"cell": "main_carmap23_uma_v3_f60_d15_x2_b1_h100_misc", "region": "sourced_profiles", "oracle": false, "cpu_s": 648.0383921069999, "wall_s": 648.0600985279998, "seeds": 20}
+Terminated
+PIPELINE_EXIT rc=143 at=2026-12-09T09:46:51+00:00
+/home/ubuntu/.local/share/uv/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-h4y61gnm', '/mp-q2bebved', '/mp-1vy510sv', '/mp-51rq56vq', '/mp-yk23wntb'}
+  warnings.warn(

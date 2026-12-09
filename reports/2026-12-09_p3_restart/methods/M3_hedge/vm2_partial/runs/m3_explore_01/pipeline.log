@@ -1,0 +1,113 @@
+PIPELINE_START 2026-12-09T09:12:40+00:00
+code/p3m/__init__.py: OK
+code/p3m/channel.py: OK
+code/p3m/config.py: OK
+code/p3m/coupling.py: OK
+code/p3m/frontier.py: OK
+code/p3m/hedge.py: OK
+code/p3m/ladder.py: OK
+code/p3m/ladder_calibration.py: OK
+code/p3m/ladder_link.py: OK
+code/p3m/ladder_oracle.py: OK
+code/p3m/lte_tbs.py: OK
+code/p3m/mechanisms.py: OK
+code/p3m/metrics.py: OK
+code/p3m/migration.py: OK
+code/p3m/mobility.py: OK
+code/p3m/nr.py: OK
+code/p3m/oracle.py: OK
+code/p3m/policies.py: OK
+code/p3m/radio.py: OK
+code/p3m/readiness.py: OK
+code/p3m/resync_slot.py: OK
+code/p3m/sim.py: OK
+code/p3m/traffic.py: OK
+code/runs/__init__.py: OK
+code/runs/benchmark.py: OK
+code/runs/e3.py: OK
+code/runs/e3_config.py: OK
+code/runs/experiments.py: OK
+code/runs/hedge_design.py: OK
+code/runs/hedge_replay.py: OK
+code/runs/hedge_saved.py: OK
+code/runs/hedge_score.py: OK
+code/runs/ladder.py: OK
+code/runs/ladder_fix_audit.py: OK
+code/runs/ladder_link_audit.py: OK
+code/runs/ladder_pilot_ledger.py: OK
+code/runs/ladder_rescore.py: OK
+code/runs/panel.py: OK
+code/runs/r1a.py: OK
+code/runs/r1a_config.py: OK
+code/runs/r2a.py: OK
+code/runs/r2a_methods_score.py: OK
+code/runs/r2a_panels.py: OK
+code/runs/r2a_plot_frontier.py: OK
+code/runs/r2a_score.py: OK
+code/runs/report.py: OK
+code/runs/rescore.py: OK
+code/screen/aggregate.py: OK
+code/screen/check_pilot.py: OK
+code/screen/compare_m9.py: OK
+code/screen/m8_diagnostics.py: OK
+code/screen/own_summary.py: OK
+code/screen/ownpoint.py: OK
+code/screen/project.py: OK
+code/screen/screen.py: OK
+code/screen/test_ownpoint.py: OK
+code/screen/test_screen.py: OK
+tests/__init__.py: OK
+tests/test_hedge.py: OK
+tests/test_ladder.py: OK
+tests/test_ladder_fix4.py: OK
+tests/test_mechanisms.py: OK
+tests/test_r1a.py: OK
+tests/test_r2a.py: OK
+tests/test_r2a_scores.py: OK
+tests/test_r3a.py: OK
+tests/test_r3a_b.py: OK
+tests/test_resync_slot.py: OK
+tests/test_v1_tbs.py: OK
+tests/test_v21.py: OK
+tests/test_v2_features.py: OK
+tests/test_v2_fifo.py: OK
+tests/test_v3_bounds.py: OK
+tests/test_v4_edf.py: OK
+tests/test_v5_reproduction.py: OK
+run_gcp.sh: OK
+results/explore_manifest.json: OK
+M2_params/params.yaml: OK
+........                                                                 [100%]
+8 passed in 3.26s
+{"cell": "main_sim100_uma_v3_f90_d15_x10_b1_h100_misc", "oracle": true, "cpu_s": 435.608715256, "wall_s": 435.627084633}
+{"cell": "main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving", "oracle": true, "cpu_s": 586.475407956, "wall_s": 586.489882171}
+{"cell": "hint_sweep_carmap54_uma_v60_f90_d20_x10_b1_h5_misc", "oracle": true, "cpu_s": 615.443081018, "wall_s": 615.466364977}
+{"cell": "radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving", "oracle": true, "cpu_s": 916.034709944, "wall_s": 916.089812335}
+{"timing_wall_s": 916.849273968, "projected_total_wall_s": 6413.388147978001, "workers": 14, "cells": [{"cell": "main_sim100_uma_v3_f90_d15_x10_b1_h100_misc", "oracle": true, "cpu_s": 435.608715256, "wall_s": 435.627084633}, {"cell": "main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving", "oracle": true, "cpu_s": 586.475407956, "wall_s": 586.489882171}, {"cell": "hint_sweep_carmap54_uma_v60_f90_d20_x10_b1_h5_misc", "oracle": true, "cpu_s": 615.443081018, "wall_s": 615.466364977}, {"cell": "radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving", "oracle": true, "cpu_s": 916.034709944, "wall_s": 916.089812335}]}
+{"cell": "main_carmap23_uma_v30_f60_d10_x10_b1_h100_driving", "oracle": false, "cpu_s": 343.55101057099995, "wall_s": 343.59100883099995}
+{"cell": "main_carmap23_umi_v60_f60_d10_x10_b1_h100_driving", "oracle": false, "cpu_s": 344.393834704, "wall_s": 344.7157260439999}
+{"cell": "main_carmap23_umi_v3_f90_d20_x2_b1_h100_misc", "oracle": false, "cpu_s": 396.848788505, "wall_s": 396.9170000020001}
+{"cell": "main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc", "oracle": false, "cpu_s": 449.96444094, "wall_s": 450.0620915920001}
+{"cell": "main_carmap43_uma_v3_f60_d15_x2_b1_h100_misc", "oracle": false, "cpu_s": 481.837018007, "wall_s": 481.87463572799993}
+{"cell": "main_carmap43_umi_v30_f60_d15_x10_b1_h100_driving", "oracle": false, "cpu_s": 493.31771134999997, "wall_s": 493.3755670390001}
+{"cell": "main_carmap43_uma_v30_f90_d10_x10_b1_h100_driving", "oracle": false, "cpu_s": 499.884950111, "wall_s": 499.95864190299994}
+{"cell": "main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving", "oracle": false, "cpu_s": 502.89422621600005, "wall_s": 502.9263394689999}
+{"cell": "main_carmap23_uma_v30_f90_d10_x10_b1_h100_driving", "oracle": false, "cpu_s": 503.560483691, "wall_s": 503.65492081799994}
+{"cell": "main_carmap23_umi_v3_f90_d15_x2_b1_h100_misc", "oracle": false, "cpu_s": 504.375471319, "wall_s": 504.420973364}
+{"cell": "main_carmap23_uma_v3_f90_d15_x2_b1_h100_misc", "oracle": false, "cpu_s": 542.889964286, "wall_s": 543.192306204}
+{"cell": "main_carmap43_uma_v60_f60_d20_x5_b1_h100_driving", "oracle": false, "cpu_s": 681.767198912, "wall_s": 681.8306238700002}
+{"cell": "main_carmap43_uma_v60_f90_d20_x5_b1_h100_driving", "oracle": false, "cpu_s": 702.5221352679999, "wall_s": 702.5917372629999}
+{"cell": "main_carmap43_umi_v30_f90_d10_x10_b1_h100_driving", "oracle": false, "cpu_s": 359.386008145, "wall_s": 359.41531575499994}
+{"cell": "main_carmap23_uma_v60_f60_d20_x5_b1_h100_driving", "oracle": false, "cpu_s": 713.912211809, "wall_s": 714.023132325}
+{"cell": "main_carmap43_umi_v60_f60_d20_x5_b1_h100_driving", "oracle": false, "cpu_s": 414.98400484399997, "wall_s": 415.00213193800005}
+{"cell": "main_carmap54_umi_v3_f60_d15_x2_b1_h100_misc", "oracle": false, "cpu_s": 283.414935271, "wall_s": 283.4216366349999}
+{"cell": "main_carmap54_uma_v3_f60_d15_x2_b1_h100_misc", "oracle": false, "cpu_s": 432.035911751, "wall_s": 432.050052457}
+{"cell": "main_carmap54_umi_v30_f90_d10_x10_b1_h100_driving", "oracle": false, "cpu_s": 463.62792135999996, "wall_s": 463.67052369}
+{"cell": "main_carmap54_uma_v30_f60_d10_x5_b1_h100_driving", "oracle": false, "cpu_s": 523.0160950500001, "wall_s": 523.0312616059998}
+{"cell": "main_carmap54_uma_v3_f90_d15_x2_b1_h100_misc", "oracle": false, "cpu_s": 571.12857598, "wall_s": 571.1890393900001}
+{"cell": "main_carmap54_umi_v60_f60_d20_x5_b1_h100_driving", "oracle": false, "cpu_s": 563.628321401, "wall_s": 563.6581340609998}
+{"cell": "main_carmap54_umi_v60_f90_d20_x5_b1_h100_driving", "oracle": false, "cpu_s": 606.3054074700001, "wall_s": 606.3199212509999}
+Terminated
+PIPELINE_EXIT rc=143 2026-12-09T09:46:51+00:00
+/home/ubuntu/.local/share/uv/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-n2jwitfl', '/mp-3bbogt25', '/mp-godzpl26', '/mp-7sf7utoz', '/mp-yqjrhf44'}
+  warnings.warn(

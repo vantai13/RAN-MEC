@@ -1,0 +1,5 @@
+CarMap main pilot W200 quantities in thousandths of a frame over 6 HO {'T': 298328, 'E': 308793, 'E_r': 305646, 'O': 309787, 'S': 303083}
+Audit checks {'E_best': 336, 'E_r': 336, 'S_best': 336, 'S_r': 336, 'T': 1008, 'extended_oracle_bounds': 1624, 'h_split_reference': 168, 'local_constraints': 1344, 'scores_and_costs': 60480, 'transfer_source_lists': 168}
+real 2.85
+user 2.52
+sys 0.32

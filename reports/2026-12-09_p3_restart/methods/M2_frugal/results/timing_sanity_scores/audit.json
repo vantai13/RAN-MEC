@@ -1,0 +1,34 @@
+{
+  "cells": 1,
+  "training_seeds": [
+    18000,
+    18001,
+    18002,
+    18003,
+    18004,
+    18005,
+    18006,
+    18007,
+    18008,
+    18009
+  ],
+  "evaluation_seeds": [
+    58000,
+    58001,
+    58002,
+    58003,
+    58004,
+    58005,
+    58006,
+    58007,
+    58008,
+    58009
+  ],
+  "evaluation_split": "explore",
+  "checks": {
+    "materialized_gate_matches": 1920,
+    "gate_replays": 1920,
+    "mechanism_checks": 1280
+  },
+  "freeze_from_train": null
+}

@@ -27,3 +27,9 @@ Codex stopped at about 11:02 with "Your workspace is out of credits" (all three 
 - V_MERGE tìm 1 CRITICAL (C01 cận lệch 1 slot, Claude xác nhận trong code) và 4 MAJOR. Decision run v4 dừng 12:57 trước khi đọc bất kỳ kết quả test nào (39/324 cell), giữ nguyên chưa đọc ở `aborted_decision_v4_main_carmap/` trên VM.
 - H_SPLIT xong. Pilot v4 cho thấy 74% khoảng cách tới oracle ở CarMap chính là chọn cấu hình theo từng handover.
 - L_FIX4 đang chạy (sửa C01, M01–M04, N02–N04, ghi đặc trưng radio tại hint). Snapshot `ladder_merge_done/`. Sau đó Claude kiểm, chạy decision run v5.
+
+## Cập nhật 15:50, 09/12
+- L_FIX4 xong 13:26. Claude thấy L5 bị tính chi phí pha theo Deepface (khoảng 190 MB) trong khi state chỉ 0,46 tới 5,4 MB, lỗi do brief của Claude. L_FIX4B sửa xong 13:49 (L5 chính dùng chi phí Cold hiệu chỉnh như các bậc khác, Deepface thành dòng độ nhạy). Pilot v5b W200 CarMap chính có baseline chọn trên train là L4 298,328/441, L5 291,617, oracle 309,787, cận 312,858. Claude kiểm code và manifest, ghi ở `CLAUDE_CHECKS.md`.
+- Repo GitHub `vantai13/RAN-MEC` (public) đã push commit 87a353d theo yêu cầu tác giả. Cập nhật bằng `~/RAN-MEC/tools/sync.sh` rồi push.
+- Decision run v5 chạy từ 15:45 trên VM (`gcp/run_decision_chain3.sh`, manifest 83c2b608). Panel `decision_v5_main_carmap` dự kiến khoảng 4,7 giờ, sau đó `decision_v5_sensitivity` khoảng 6,5 giờ, rồi VM tự poweroff (khoảng 03:00 tới 04:00 ngày 10/12). Log trên VM `gcp/runs/decision_v5_chain.log`. Waiter cục bộ bqd6y33qf chờ TERMINATED.
+- Khi VM TERMINATED, làm theo thứ tự sau. Đổi về n2-custom-12-49152 và start. rsync `gcp/runs/decision_v5_*` và `decision_v5_chain.log` về `ladder/gcp/runs/` (không lấy thư mục aborted). So checksum hai phía và commit nếu có repo. Chạy Codex R_DECISION (brief đã sửa đường dẫn v5) và Claude kiểm. Viết báo cáo giai đoạn có nhãn hướng. Stop VM.

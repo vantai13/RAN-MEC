@@ -1,0 +1,169 @@
+rows 714 methods Counter({'M1-granted-2': 78, 'M2-granted-2+timer': 72, 'M1-mean-2': 54, 'M1-p25-1': 48, 'M2-mean-2+timer': 48, 'M1-p25-2': 42, 'M2-p25-1+guard': 40, 'M2-p25-2+timer': 32, 'M2-granted-5+timer': 24, 'M2-p25-2+guard': 24, 'M1-mean-1': 24, 'M2-granted-2+guard': 24, 'M2-mean-2+guard': 24, 'M2-mean-1+guard': 24, 'M2-p25-1+timer': 24, 'M1-mean-5': 18, 'M1-granted-5': 18, 'M2-mean-5+guard': 16, 'M2-p25-5+timer': 16, 'M1-p25-5': 12, 'M2-granted-1+timer': 8, 'M2-mean-4+timer': 8, 'M2-granted-5+guard': 8, 'M2-mean-1+timer': 8, 'M2-mean-5+timer': 8, 'M1-granted-1': 6, 'M1-mean-4': 6}) baselines Counter({'B1-k2': 204, 'B0': 204, 'B2-k5': 96, 'B1-k2+timer': 96, 'B2-k2': 60, 'B2-k6': 24, 'B2-k4': 24, 'B2-k2+timer': 6})
+primary Counter({'0': 408, '1': 306})
+qualified (cell,window) any method: 3
+positive primary CI: 84
+W100 M1-granted-1: cells 1 loss 1 qualified 0 (0.0%), mean gain -5.833, median -5.833, CI>0 0, CI<0 1, G>=.5 0, rival -2.07pp, baseline Counter({'B1-k2': 1})
+W100 M1-granted-2: cells 13 loss 13 qualified 1 (7.7%), mean gain -4.213, median -5.333, CI>0 5, CI<0 8, G>=.5 5, rival -1.14pp, baseline Counter({'B1-k2': 12, 'B2-k2': 1})
+W100 M1-granted-5: cells 3 loss 3 qualified 0 (0.0%), mean gain -2.251, median -2.556, CI>0 0, CI<0 3, G>=.5 0, rival -1.95pp, baseline Counter({'B1-k2': 3})
+W100 M1-mean-1: cells 4 loss 4 qualified 0 (0.0%), mean gain -11.183, median -13.429, CI>0 0, CI<0 4, G>=.5 0, rival 0.37pp, baseline Counter({'B1-k2': 4})
+W100 M1-mean-2: cells 9 loss 9 qualified 1 (11.1%), mean gain -3.431, median 0.600, CI>0 4, CI<0 4, G>=.5 5, rival -1.71pp, baseline Counter({'B1-k2': 8, 'B2-k2': 1})
+W100 M1-mean-4: cells 1 loss 1 qualified 0 (0.0%), mean gain -6.167, median -6.167, CI>0 0, CI<0 1, G>=.5 0, rival -1.92pp, baseline Counter({'B1-k2': 1})
+W100 M1-mean-5: cells 3 loss 3 qualified 0 (0.0%), mean gain -4.699, median -4.444, CI>0 0, CI<0 3, G>=.5 0, rival -0.91pp, baseline Counter({'B1-k2': 3})
+W100 M1-p25-1: cells 8 loss 8 qualified 0 (0.0%), mean gain -7.632, median -8.244, CI>0 2, CI<0 6, G>=.5 2, rival 0.39pp, baseline Counter({'B1-k2': 8})
+W100 M1-p25-2: cells 7 loss 7 qualified 1 (14.3%), mean gain -3.387, median -4.571, CI>0 1, CI<0 6, G>=.5 1, rival -1.52pp, baseline Counter({'B1-k2': 6, 'B2-k2': 1})
+W100 M1-p25-5: cells 2 loss 2 qualified 0 (0.0%), mean gain 0.800, median 0.800, CI>0 2, CI<0 0, G>=.5 2, rival -6.80pp, baseline Counter({'B1-k2': 2})
+W100 M2-granted-1+timer: cells 2 loss 2 qualified 0 (0.0%), mean gain -6.167, median -6.167, CI>0 0, CI<0 2, G>=.5 0, rival -2.07pp, baseline Counter({'B1-k2': 1, 'B1-k2+timer': 1})
+W100 M2-granted-2+guard: cells 6 loss 6 qualified 0 (0.0%), mean gain -6.348, median -5.333, CI>0 0, CI<0 6, G>=.5 0, rival -0.84pp, baseline Counter({'B1-k2': 3, 'B1-k2+timer': 3})
+W100 M2-granted-2+timer: cells 18 loss 18 qualified 2 (11.1%), mean gain -3.420, median 0.700, CI>0 10, CI<0 8, G>=.5 10, rival -1.34pp, baseline Counter({'B1-k2': 8, 'B1-k2+timer': 8, 'B2-k2': 1, 'B2-k2+timer': 1})
+W100 M2-granted-5+guard: cells 2 loss 2 qualified 0 (0.0%), mean gain -2.556, median -2.556, CI>0 0, CI<0 2, G>=.5 0, rival -2.38pp, baseline Counter({'B1-k2': 1, 'B1-k2+timer': 1})
+W100 M2-granted-5+timer: cells 6 loss 6 qualified 0 (0.0%), mean gain -3.028, median -3.571, CI>0 0, CI<0 6, G>=.5 0, rival -0.83pp, baseline Counter({'B1-k2': 3, 'B1-k2+timer': 3})
+W100 M2-mean-1+guard: cells 6 loss 6 qualified 0 (0.0%), mean gain -13.767, median -13.857, CI>0 0, CI<0 6, G>=.5 0, rival 1.17pp, baseline Counter({'B1-k2': 3, 'B1-k2+timer': 3})
+W100 M2-mean-1+timer: cells 2 loss 2 qualified 0 (0.0%), mean gain -3.429, median -3.429, CI>0 0, CI<0 2, G>=.5 0, rival -2.03pp, baseline Counter({'B1-k2': 1, 'B1-k2+timer': 1})
+W100 M2-mean-2+guard: cells 6 loss 6 qualified 0 (0.0%), mean gain -9.059, median -9.222, CI>0 0, CI<0 6, G>=.5 0, rival -0.28pp, baseline Counter({'B1-k2': 3, 'B1-k2+timer': 3})
+W100 M2-mean-2+timer: cells 12 loss 12 qualified 2 (16.7%), mean gain -0.617, median 0.900, CI>0 8, CI<0 2, G>=.5 10, rival -2.42pp, baseline Counter({'B1-k2': 5, 'B1-k2+timer': 5, 'B2-k2': 1, 'B2-k2+timer': 1})
+W100 M2-mean-4+timer: cells 2 loss 2 qualified 0 (0.0%), mean gain -6.500, median -6.500, CI>0 0, CI<0 2, G>=.5 0, rival -1.92pp, baseline Counter({'B1-k2': 1, 'B1-k2+timer': 1})
+W100 M2-mean-5+guard: cells 4 loss 4 qualified 0 (0.0%), mean gain -3.611, median -3.611, CI>0 0, CI<0 4, G>=.5 0, rival -0.70pp, baseline Counter({'B1-k2': 2, 'B1-k2+timer': 2})
+W100 M2-mean-5+timer: cells 2 loss 2 qualified 0 (0.0%), mean gain -6.875, median -6.875, CI>0 0, CI<0 2, G>=.5 0, rival -1.33pp, baseline Counter({'B1-k2': 1, 'B1-k2+timer': 1})
+W100 M2-p25-1+guard: cells 10 loss 10 qualified 0 (0.0%), mean gain -11.399, median -12.714, CI>0 0, CI<0 10, G>=.5 0, rival 1.00pp, baseline Counter({'B1-k2': 5, 'B1-k2+timer': 5})
+W100 M2-p25-1+timer: cells 6 loss 6 qualified 0 (0.0%), mean gain -1.352, median 0.900, CI>0 4, CI<0 2, G>=.5 4, rival -0.62pp, baseline Counter({'B1-k2': 3, 'B1-k2+timer': 3})
+W100 M2-p25-2+guard: cells 6 loss 6 qualified 0 (0.0%), mean gain -4.296, median -5.111, CI>0 0, CI<0 6, G>=.5 0, rival -1.64pp, baseline Counter({'B1-k2': 3, 'B1-k2+timer': 3})
+W100 M2-p25-2+timer: cells 8 loss 8 qualified 2 (25.0%), mean gain -2.789, median -2.911, CI>0 2, CI<0 6, G>=.5 2, rival -1.43pp, baseline Counter({'B1-k2': 3, 'B1-k2+timer': 3, 'B2-k2': 1, 'B2-k2+timer': 1})
+W100 M2-p25-5+timer: cells 4 loss 4 qualified 0 (0.0%), mean gain 0.800, median 0.800, CI>0 4, CI<0 0, G>=.5 4, rival -6.80pp, baseline Counter({'B1-k2': 2, 'B1-k2+timer': 2})
+W200 M1-granted-1: cells 1 loss 1 qualified 0 (0.0%), mean gain -7.333, median -7.333, CI>0 0, CI<0 1, G>=.5 0, rival -1.12pp, baseline Counter({'B1-k2': 1})
+W200 M1-granted-2: cells 13 loss 13 qualified 2 (15.4%), mean gain -5.160, median -6.286, CI>0 5, CI<0 8, G>=.5 5, rival -0.32pp, baseline Counter({'B1-k2': 12, 'B2-k2': 1})
+W200 M1-granted-5: cells 3 loss 3 qualified 0 (0.0%), mean gain -2.669, median -3.667, CI>0 0, CI<0 3, G>=.5 0, rival -1.01pp, baseline Counter({'B1-k2': 3})
+W200 M1-mean-1: cells 4 loss 4 qualified 0 (0.0%), mean gain -13.702, median -16.286, CI>0 0, CI<0 4, G>=.5 0, rival 1.21pp, baseline Counter({'B1-k2': 4})
+W200 M1-mean-2: cells 9 loss 9 qualified 2 (22.2%), mean gain -4.099, median 0.600, CI>0 4, CI<0 4, G>=.5 5, rival -0.85pp, baseline Counter({'B1-k2': 8, 'B2-k2': 1})
+W200 M1-mean-4: cells 1 loss 1 qualified 0 (0.0%), mean gain -7.667, median -7.667, CI>0 0, CI<0 1, G>=.5 0, rival -1.01pp, baseline Counter({'B1-k2': 1})
+W200 M1-mean-5: cells 3 loss 3 qualified 0 (0.0%), mean gain -6.375, median -6.111, CI>0 0, CI<0 3, G>=.5 0, rival 0.28pp, baseline Counter({'B1-k2': 3})
+W200 M1-p25-1: cells 8 loss 8 qualified 1 (12.5%), mean gain -9.054, median -8.678, CI>0 2, CI<0 6, G>=.5 2, rival 0.79pp, baseline Counter({'B1-k2': 8})
+W200 M1-p25-2: cells 7 loss 7 qualified 1 (14.3%), mean gain -4.257, median -4.714, CI>0 1, CI<0 6, G>=.5 1, rival -0.33pp, baseline Counter({'B1-k2': 6, 'B2-k2': 1})
+W200 M1-p25-5: cells 2 loss 2 qualified 0 (0.0%), mean gain 0.800, median 0.800, CI>0 2, CI<0 0, G>=.5 2, rival -5.02pp, baseline Counter({'B1-k2': 2})
+W200 M2-granted-1+timer: cells 2 loss 2 qualified 0 (0.0%), mean gain -7.667, median -7.667, CI>0 0, CI<0 2, G>=.5 0, rival -1.12pp, baseline Counter({'B1-k2': 1, 'B1-k2+timer': 1})
+W200 M2-granted-2+guard: cells 6 loss 6 qualified 0 (0.0%), mean gain -7.267, median -7.667, CI>0 0, CI<0 6, G>=.5 0, rival -0.09pp, baseline Counter({'B1-k2': 3, 'B1-k2+timer': 3})
+W200 M2-granted-2+timer: cells 18 loss 18 qualified 4 (22.2%), mean gain -4.239, median 0.700, CI>0 10, CI<0 8, G>=.5 10, rival -0.75pp, baseline Counter({'B1-k2': 8, 'B1-k2+timer': 8, 'B2-k2': 1, 'B2-k2+timer': 1})
+W200 M2-granted-5+guard: cells 2 loss 2 qualified 0 (0.0%), mean gain -3.667, median -3.667, CI>0 0, CI<0 2, G>=.5 0, rival -1.49pp, baseline Counter({'B1-k2': 1, 'B1-k2+timer': 1})
+W200 M2-granted-5+timer: cells 6 loss 6 qualified 0 (0.0%), mean gain -3.669, median -3.714, CI>0 0, CI<0 6, G>=.5 0, rival 0.51pp, baseline Counter({'B1-k2': 3, 'B1-k2+timer': 3})
+W200 M2-mean-1+guard: cells 6 loss 6 qualified 0 (0.0%), mean gain -17.079, median -16.714, CI>0 0, CI<0 6, G>=.5 0, rival 1.82pp, baseline Counter({'B1-k2': 3, 'B1-k2+timer': 3})
+W200 M2-mean-1+timer: cells 2 loss 2 qualified 0 (0.0%), mean gain -3.571, median -3.571, CI>0 0, CI<0 2, G>=.5 0, rival -0.62pp, baseline Counter({'B1-k2': 1, 'B1-k2+timer': 1})
+W200 M2-mean-2+guard: cells 6 loss 6 qualified 0 (0.0%), mean gain -10.681, median -9.600, CI>0 0, CI<0 6, G>=.5 0, rival 0.61pp, baseline Counter({'B1-k2': 3, 'B1-k2+timer': 3})
+W200 M2-mean-2+timer: cells 12 loss 12 qualified 4 (33.3%), mean gain -0.807, median 0.900, CI>0 8, CI<0 2, G>=.5 10, rival -1.59pp, baseline Counter({'B1-k2': 5, 'B1-k2+timer': 5, 'B2-k2': 1, 'B2-k2+timer': 1})
+W200 M2-mean-4+timer: cells 2 loss 2 qualified 0 (0.0%), mean gain -8.000, median -8.000, CI>0 0, CI<0 2, G>=.5 0, rival -1.01pp, baseline Counter({'B1-k2': 1, 'B1-k2+timer': 1})
+W200 M2-mean-5+guard: cells 4 loss 4 qualified 0 (0.0%), mean gain -5.000, median -5.000, CI>0 0, CI<0 4, G>=.5 0, rival 0.79pp, baseline Counter({'B1-k2': 2, 'B1-k2+timer': 2})
+W200 M2-mean-5+timer: cells 2 loss 2 qualified 0 (0.0%), mean gain -9.125, median -9.125, CI>0 0, CI<0 2, G>=.5 0, rival -0.76pp, baseline Counter({'B1-k2': 1, 'B1-k2+timer': 1})
+W200 M2-p25-1+guard: cells 10 loss 10 qualified 0 (0.0%), mean gain -13.560, median -15.571, CI>0 0, CI<0 10, G>=.5 0, rival 1.36pp, baseline Counter({'B1-k2': 5, 'B1-k2+timer': 5})
+W200 M2-p25-1+timer: cells 6 loss 6 qualified 2 (33.3%), mean gain -1.543, median 0.900, CI>0 4, CI<0 2, G>=.5 4, rival -0.15pp, baseline Counter({'B1-k2': 3, 'B1-k2+timer': 3})
+W200 M2-p25-2+guard: cells 6 loss 6 qualified 0 (0.0%), mean gain -5.778, median -6.778, CI>0 0, CI<0 6, G>=.5 0, rival 0.11pp, baseline Counter({'B1-k2': 3, 'B1-k2+timer': 3})
+W200 M2-p25-2+timer: cells 8 loss 8 qualified 2 (25.0%), mean gain -3.199, median -2.982, CI>0 2, CI<0 6, G>=.5 2, rival -0.66pp, baseline Counter({'B1-k2': 3, 'B1-k2+timer': 3, 'B2-k2': 1, 'B2-k2+timer': 1})
+W200 M2-p25-5+timer: cells 4 loss 4 qualified 0 (0.0%), mean gain 0.800, median 0.800, CI>0 4, CI<0 0, G>=.5 4, rival -5.02pp, baseline Counter({'B1-k2': 2, 'B1-k2+timer': 2})
+
+# By method family, primary comparisons (train-selected variant vs incumbent)
+W100 M1: rows 51 distinct cells 17 loss rows 51 qualified 3 (5.9%) mean gain -4.83 median -5.11 CI>0 14 CI<0 36 baselines Counter({'B1-k2': 48, 'B2-k2': 3})
+W100 M2: rows 102 distinct cells 17 loss rows 102 qualified 6 (5.9%) mean gain -4.85 median -4.89 CI>0 28 CI<0 72 baselines Counter({'B1-k2': 48, 'B1-k2+timer': 48, 'B2-k2': 3, 'B2-k2+timer': 3})
+W200 M1: rows 51 distinct cells 17 loss rows 51 qualified 6 (11.8%) mean gain -5.91 median -6.29 CI>0 14 CI<0 36 baselines Counter({'B1-k2': 48, 'B2-k2': 3})
+W200 M2: rows 102 distinct cells 17 loss rows 102 qualified 12 (11.8%) mean gain -5.92 median -6.29 CI>0 28 CI<0 72 baselines Counter({'B1-k2': 48, 'B1-k2+timer': 48, 'B2-k2': 3, 'B2-k2+timer': 3})
+distinct (cell,window) with primary rows: 34
+loss (cell,window): {'100': 17, '200': 17} (cell,window,family) qualified on all primary rows: {'200': 4, '100': 2}
+per-cell primary baseline multiplicity: Counter({3: 34, 6: 34})
+
+# W200 primary: baseline loss vs method loss, cost and break deltas
+M1 baseline_loss 0.94 method_loss 6.85 state_bytes_delta 0 break_ms_delta 0.0 regimes Counter({'urban_micro_cg_g1': 18, 'urban_macro_vr_g3': 18, 'n78_smec_tdd_cg_g2_g4': 15}) ratios Counter({'4': 39, '6': 9, '2': 3})
+   n78_smec_tdd_cg_g2_g4 15 gain 0.86 CI>0 14 base 1.0
+   urban_macro_vr_g3 18 gain -11.65 CI>0 0 base 0.81
+   urban_micro_cg_g1 18 gain -5.82 CI>0 0 base 1.01
+M2 baseline_loss 0.94 method_loss 6.86 state_bytes_delta 0 break_ms_delta 0.0 regimes Counter({'urban_micro_cg_g1': 36, 'urban_macro_vr_g3': 36, 'n78_smec_tdd_cg_g2_g4': 30}) ratios Counter({'4': 78, '6': 18, '2': 6})
+   n78_smec_tdd_cg_g2_g4 30 gain 0.86 CI>0 28 base 1.0
+   urban_macro_vr_g3 36 gain -11.68 CI>0 0 base 0.81
+   urban_micro_cg_g1 36 gain -5.82 CI>0 0 base 1.01
+
+# n78 SMEC primary rows: gain, CI, relative, rival, BE, qualified
+100 0.7 1 60 4 60 30 M1-granted-2 B1-k2 G 0.7 lo 0.4 r 0.7 rival -3.95 be 0.0 q 0
+100 0.7 1 60 4 60 30 M1-mean-2 B1-k2 G 0.9 lo 0.7 r 0.9 rival -4.39 be 0.0 q 0
+100 0.7 1 60 4 60 30 M1-p25-5 B1-k2 G 0.8 lo 0.5 r 0.8 rival -4.82 be 0.0 q 0
+100 0.7 1 60 4 60 30 M2-granted-2+timer B1-k2 G 0.7 lo 0.4 r 0.7 rival -3.95 be 0.0 q 0
+100 0.7 1 60 4 60 30 M2-granted-2+timer B1-k2+timer G 0.7 lo 0.4 r 0.7 rival -3.95 be 0.0 q 0
+100 0.7 1 60 4 60 30 M2-mean-2+timer B1-k2 G 0.9 lo 0.7 r 0.9 rival -4.39 be 0.0 q 0
+100 0.7 1 60 4 60 30 M2-mean-2+timer B1-k2+timer G 0.9 lo 0.7 r 0.9 rival -4.39 be 0.0 q 0
+100 0.7 1 60 4 60 30 M2-p25-5+timer B1-k2 G 0.8 lo 0.5 r 0.8 rival -4.82 be 0.0 q 0
+100 0.7 1 60 4 60 30 M2-p25-5+timer B1-k2+timer G 0.8 lo 0.5 r 0.8 rival -4.82 be 0.0 q 0
+100 0.9 1 90 4 60 30 M1-granted-2 B1-k2 G 0.9 lo 0.7 r 0.9 rival -2.5 be 0.0 q 0
+100 0.9 1 90 4 60 30 M1-mean-2 B1-k2 G 0.6 lo -0.2 r 0.6 rival -2.14 be 0.0 q 0
+100 0.9 1 90 4 60 30 M1-p25-1 B1-k2 G 0.9 lo 0.7 r 0.9 rival -2.5 be 0.0 q 0
+100 0.9 1 90 4 60 30 M2-granted-2+timer B1-k2 G 0.9 lo 0.7 r 0.9 rival -2.5 be 0.0 q 0
+100 0.9 1 90 4 60 30 M2-granted-2+timer B1-k2+timer G 0.9 lo 0.7 r 0.9 rival -2.5 be 0.0 q 0
+100 0.9 1 90 4 60 30 M2-mean-2+timer B1-k2 G 0.6 lo -0.2 r 0.6 rival -2.14 be 0.0 q 0
+100 0.9 1 90 4 60 30 M2-mean-2+timer B1-k2+timer G 0.6 lo -0.2 r 0.6 rival -2.14 be 0.0 q 0
+100 0.9 1 90 4 60 30 M2-p25-1+timer B1-k2 G 0.9 lo 0.7 r 0.9 rival -2.5 be 0.0 q 0
+100 0.9 1 90 4 60 30 M2-p25-1+timer B1-k2+timer G 0.9 lo 0.7 r 0.9 rival -2.5 be 0.0 q 0
+100 0.9 4 60 4 60 10 M1-granted-2 B1-k2 G 0.9 lo 0.7 r 0.9 rival -0.33 be 0.0 q 0
+100 0.9 4 60 4 60 10 M1-mean-2 B1-k2 G 0.9 lo 0.7 r 0.9 rival -0.33 be 0.0 q 0
+100 0.9 4 60 4 60 10 M1-p25-1 B1-k2 G 0.9 lo 0.7 r 0.9 rival -0.33 be 0.0 q 0
+100 0.9 4 60 4 60 10 M2-granted-2+timer B1-k2 G 0.9 lo 0.7 r 0.9 rival -0.33 be 0.0 q 0
+100 0.9 4 60 4 60 10 M2-granted-2+timer B1-k2+timer G 0.9 lo 0.7 r 0.9 rival -0.33 be 0.0 q 0
+100 0.9 4 60 4 60 10 M2-mean-2+timer B1-k2 G 0.9 lo 0.7 r 0.9 rival -0.33 be 0.0 q 0
+100 0.9 4 60 4 60 10 M2-mean-2+timer B1-k2+timer G 0.9 lo 0.7 r 0.9 rival -0.33 be 0.0 q 0
+100 0.9 4 60 4 60 10 M2-p25-1+timer B1-k2 G 0.9 lo 0.7 r 0.9 rival -0.33 be 0.0 q 0
+100 0.9 4 60 4 60 10 M2-p25-1+timer B1-k2+timer G 0.9 lo 0.7 r 0.9 rival -0.33 be 0.0 q 0
+100 1.0 1 60 4 60 30 M1-granted-2 B1-k2 G 0.7 lo 0.4 r 0.7 rival -8.77 be 0.0 q 0
+100 1.0 1 60 4 60 30 M1-mean-2 B1-k2 G 0.9 lo 0.7 r 0.9 rival -8.77 be 0.0 q 0
+100 1.0 1 60 4 60 30 M1-p25-5 B1-k2 G 0.8 lo 0.5 r 0.8 rival -8.77 be 0.0 q 0
+100 1.0 1 60 4 60 30 M2-granted-2+timer B1-k2 G 0.7 lo 0.4 r 0.7 rival -8.77 be 0.0 q 0
+100 1.0 1 60 4 60 30 M2-granted-2+timer B1-k2+timer G 0.7 lo 0.4 r 0.7 rival -8.77 be 0.0 q 0
+100 1.0 1 60 4 60 30 M2-mean-2+timer B1-k2 G 0.9 lo 0.7 r 0.9 rival -8.77 be 0.0 q 0
+100 1.0 1 60 4 60 30 M2-mean-2+timer B1-k2+timer G 0.9 lo 0.7 r 0.9 rival -8.77 be 0.0 q 0
+100 1.0 1 60 4 60 30 M2-p25-5+timer B1-k2 G 0.8 lo 0.5 r 0.8 rival -8.77 be 0.0 q 0
+100 1.0 1 60 4 60 30 M2-p25-5+timer B1-k2+timer G 0.8 lo 0.5 r 0.8 rival -8.77 be 0.0 q 0
+100 1.0 4 90 2 60 30 M1-granted-2 B2-k2 G 1.0 lo 1.0 r 1.0 rival -0.18 be 0.0 q 1
+100 1.0 4 90 2 60 30 M1-mean-2 B2-k2 G 1.0 lo 1.0 r 1.0 rival -0.18 be 0.0 q 1
+100 1.0 4 90 2 60 30 M1-p25-2 B2-k2 G 1.0 lo 1.0 r 1.0 rival -0.18 be 0.0 q 1
+100 1.0 4 90 2 60 30 M2-granted-2+timer B2-k2 G 1.0 lo 1.0 r 1.0 rival -0.18 be 0.0 q 1
+100 1.0 4 90 2 60 30 M2-granted-2+timer B2-k2+timer G 1.0 lo 1.0 r 1.0 rival -0.18 be 0.0 q 1
+100 1.0 4 90 2 60 30 M2-mean-2+timer B2-k2 G 1.0 lo 1.0 r 1.0 rival -0.18 be 0.0 q 1
+100 1.0 4 90 2 60 30 M2-mean-2+timer B2-k2+timer G 1.0 lo 1.0 r 1.0 rival -0.18 be 0.0 q 1
+100 1.0 4 90 2 60 30 M2-p25-2+timer B2-k2 G 1.0 lo 1.0 r 1.0 rival -0.18 be 0.0 q 1
+100 1.0 4 90 2 60 30 M2-p25-2+timer B2-k2+timer G 1.0 lo 1.0 r 1.0 rival -0.18 be 0.0 q 1
+200 0.7 1 60 4 60 30 M1-granted-2 B1-k2 G 0.7 lo 0.4 r 0.7 rival -3.11 be 0.0 q 0
+200 0.7 1 60 4 60 30 M1-mean-2 B1-k2 G 0.9 lo 0.7 r 0.9 rival -3.46 be 0.0 q 0
+200 0.7 1 60 4 60 30 M1-p25-5 B1-k2 G 0.8 lo 0.5 r 0.8 rival -3.81 be 0.0 q 0
+200 0.7 1 60 4 60 30 M2-granted-2+timer B1-k2 G 0.7 lo 0.4 r 0.7 rival -3.11 be 0.0 q 0
+200 0.7 1 60 4 60 30 M2-granted-2+timer B1-k2+timer G 0.7 lo 0.4 r 0.7 rival -3.11 be 0.0 q 0
+200 0.7 1 60 4 60 30 M2-mean-2+timer B1-k2 G 0.9 lo 0.7 r 0.9 rival -3.46 be 0.0 q 0
+200 0.7 1 60 4 60 30 M2-mean-2+timer B1-k2+timer G 0.9 lo 0.7 r 0.9 rival -3.46 be 0.0 q 0
+200 0.7 1 60 4 60 30 M2-p25-5+timer B1-k2 G 0.8 lo 0.5 r 0.8 rival -3.81 be 0.0 q 0
+200 0.7 1 60 4 60 30 M2-p25-5+timer B1-k2+timer G 0.8 lo 0.5 r 0.8 rival -3.81 be 0.0 q 0
+200 0.9 1 90 4 60 30 M1-granted-2 B1-k2 G 0.9 lo 0.7 r 0.9 rival -1.88 be 0.0 q 0
+200 0.9 1 90 4 60 30 M1-mean-2 B1-k2 G 0.6 lo -0.2 r 0.6 rival -1.61 be 0.0 q 0
+200 0.9 1 90 4 60 30 M1-p25-1 B1-k2 G 0.9 lo 0.7 r 0.9 rival -1.88 be 0.0 q 0
+200 0.9 1 90 4 60 30 M2-granted-2+timer B1-k2 G 0.9 lo 0.7 r 0.9 rival -1.88 be 0.0 q 0
+200 0.9 1 90 4 60 30 M2-granted-2+timer B1-k2+timer G 0.9 lo 0.7 r 0.9 rival -1.88 be 0.0 q 0
+200 0.9 1 90 4 60 30 M2-mean-2+timer B1-k2 G 0.6 lo -0.2 r 0.6 rival -1.61 be 0.0 q 0
+200 0.9 1 90 4 60 30 M2-mean-2+timer B1-k2+timer G 0.6 lo -0.2 r 0.6 rival -1.61 be 0.0 q 0
+200 0.9 1 90 4 60 30 M2-p25-1+timer B1-k2 G 0.9 lo 0.7 r 0.9 rival -1.88 be 0.0 q 0
+200 0.9 1 90 4 60 30 M2-p25-1+timer B1-k2+timer G 0.9 lo 0.7 r 0.9 rival -1.88 be 0.0 q 0
+200 0.9 4 60 4 60 10 M1-granted-2 B1-k2 G 0.9 lo 0.7 r 0.9 rival 0.17 be 0.0 q 1
+200 0.9 4 60 4 60 10 M1-mean-2 B1-k2 G 0.9 lo 0.7 r 0.9 rival 0.17 be 0.0 q 1
+200 0.9 4 60 4 60 10 M1-p25-1 B1-k2 G 0.9 lo 0.7 r 0.9 rival 0.17 be 0.0 q 1
+200 0.9 4 60 4 60 10 M2-granted-2+timer B1-k2 G 0.9 lo 0.7 r 0.9 rival 0.17 be 0.0 q 1
+200 0.9 4 60 4 60 10 M2-granted-2+timer B1-k2+timer G 0.9 lo 0.7 r 0.9 rival 0.17 be 0.0 q 1
+200 0.9 4 60 4 60 10 M2-mean-2+timer B1-k2 G 0.9 lo 0.7 r 0.9 rival 0.17 be 0.0 q 1
+200 0.9 4 60 4 60 10 M2-mean-2+timer B1-k2+timer G 0.9 lo 0.7 r 0.9 rival 0.17 be 0.0 q 1
+200 0.9 4 60 4 60 10 M2-p25-1+timer B1-k2 G 0.9 lo 0.7 r 0.9 rival 0.17 be 0.0 q 1
+200 0.9 4 60 4 60 10 M2-p25-1+timer B1-k2+timer G 0.9 lo 0.7 r 0.9 rival 0.17 be 0.0 q 1
+200 1.0 1 60 4 60 30 M1-granted-2 B1-k2 G 0.7 lo 0.4 r 0.7 rival -6.23 be 0.0 q 0
+200 1.0 1 60 4 60 30 M1-mean-2 B1-k2 G 0.9 lo 0.7 r 0.9 rival -6.23 be 0.0 q 0
+200 1.0 1 60 4 60 30 M1-p25-5 B1-k2 G 0.8 lo 0.5 r 0.8 rival -6.23 be 0.0 q 0
+200 1.0 1 60 4 60 30 M2-granted-2+timer B1-k2 G 0.7 lo 0.4 r 0.7 rival -6.23 be 0.0 q 0
+200 1.0 1 60 4 60 30 M2-granted-2+timer B1-k2+timer G 0.7 lo 0.4 r 0.7 rival -6.23 be 0.0 q 0
+200 1.0 1 60 4 60 30 M2-mean-2+timer B1-k2 G 0.9 lo 0.7 r 0.9 rival -6.23 be 0.0 q 0
+200 1.0 1 60 4 60 30 M2-mean-2+timer B1-k2+timer G 0.9 lo 0.7 r 0.9 rival -6.23 be 0.0 q 0
+200 1.0 1 60 4 60 30 M2-p25-5+timer B1-k2 G 0.8 lo 0.5 r 0.8 rival -6.23 be 0.0 q 0
+200 1.0 1 60 4 60 30 M2-p25-5+timer B1-k2+timer G 0.8 lo 0.5 r 0.8 rival -6.23 be 0.0 q 0
+200 1.0 4 90 2 60 30 M1-granted-2 B2-k2 G 1.0 lo 1.0 r 1.0 rival -0.13 be 0.0 q 1
+200 1.0 4 90 2 60 30 M1-mean-2 B2-k2 G 1.0 lo 1.0 r 1.0 rival -0.13 be 0.0 q 1
+200 1.0 4 90 2 60 30 M1-p25-2 B2-k2 G 1.0 lo 1.0 r 1.0 rival -0.13 be 0.0 q 1
+200 1.0 4 90 2 60 30 M2-granted-2+timer B2-k2 G 1.0 lo 1.0 r 1.0 rival -0.13 be 0.0 q 1
+200 1.0 4 90 2 60 30 M2-granted-2+timer B2-k2+timer G 1.0 lo 1.0 r 1.0 rival -0.13 be 0.0 q 1
+200 1.0 4 90 2 60 30 M2-mean-2+timer B2-k2 G 1.0 lo 1.0 r 1.0 rival -0.13 be 0.0 q 1
+200 1.0 4 90 2 60 30 M2-mean-2+timer B2-k2+timer G 1.0 lo 1.0 r 1.0 rival -0.13 be 0.0 q 1
+200 1.0 4 90 2 60 30 M2-p25-2+timer B2-k2 G 1.0 lo 1.0 r 1.0 rival -0.13 be 0.0 q 1
+200 1.0 4 90 2 60 30 M2-p25-2+timer B2-k2+timer G 1.0 lo 1.0 r 1.0 rival -0.13 be 0.0 q 1

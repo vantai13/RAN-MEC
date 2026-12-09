@@ -1,0 +1,27 @@
+W100 uma: cells 216 mean H_joint 2.543 mean method gain 0.747 capture 0.294
+   H_joint>=2: 42 cells, mean H 9.72, mean gain 4.69, gain>=0.5 in 34
+W100 umi: cells 100 mean H_joint 6.320 mean method gain -0.870 capture -0.138
+   H_joint>=2: 53 cells, mean H 11.62, mean gain -0.68, gain>=0.5 in 9
+W200 uma: cells 216 mean H_joint 2.546 mean method gain 0.747 capture 0.293
+   H_joint>=2: 42 cells, mean H 9.72, mean gain 4.69, gain>=0.5 in 34
+W200 umi: cells 100 mean H_joint 6.320 mean method gain -0.870 capture -0.138
+   H_joint>=2: 53 cells, mean H 11.62, mean gain -0.68, gain>=0.5 in 9
+
+radio-matched loss cells n>=5 with G>=0.5 at W200: 42
+    7  none
+    5  extra copy
+    5  (frontier win)
+    4  rival>1pp
+    3  r<0.2
+    3  CI
+    2  CI + extra copy
+    2  CI + rival>1pp + extra copy
+    2  rival>1pp + (frontier win)
+    2  r<0.2 + (frontier win)
+    1  rival>1pp + extra copy
+    1  r<0.2 + CI
+    1  r<0.2 + CI + (frontier win)
+    1  r<0.2 + rival>1pp
+    1  r<0.2 + rival>1pp + (frontier win)
+    1  r<0.2 + CI + extra copy
+    1  r<0.2 + CI + rival>1pp

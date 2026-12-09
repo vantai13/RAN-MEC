@@ -1,0 +1,274 @@
+[
+  {
+    "load": 0.5,
+    "policies": [
+      "RR@2",
+      "shed-6@2",
+      "shed-6@2"
+    ],
+    "protected": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "competitor": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "cell": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "oracle": 1.0,
+    "oracle_count": 5318,
+    "cell_offered": 5318,
+    "delta": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "protective_bound_at_i1_competitor_floor": 1.0,
+    "competitor_met_floor": 1212,
+    "competitor_offered": 1212
+  },
+  {
+    "load": 0.6,
+    "policies": [
+      "RR@2",
+      "shed-6@2",
+      "shed-6@2"
+    ],
+    "protected": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "competitor": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "cell": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "oracle": 1.0,
+    "oracle_count": 6151,
+    "cell_offered": 6151,
+    "delta": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "protective_bound_at_i1_competitor_floor": 1.0,
+    "competitor_met_floor": 1451,
+    "competitor_offered": 1451
+  },
+  {
+    "load": 0.7,
+    "policies": [
+      "RR@2",
+      "shed-6@2",
+      "shed-6@2"
+    ],
+    "protected": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "competitor": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "cell": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "oracle": 1.0,
+    "oracle_count": 6992,
+    "cell_offered": 6992,
+    "delta": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "protective_bound_at_i1_competitor_floor": 1.0,
+    "competitor_met_floor": 1698,
+    "competitor_offered": 1698
+  },
+  {
+    "load": 0.8,
+    "policies": [
+      "RR@2",
+      "shed-6@2",
+      "shed-6@2"
+    ],
+    "protected": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "competitor": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "cell": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "oracle": 1.0,
+    "oracle_count": 7823,
+    "cell_offered": 7823,
+    "delta": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "protective_bound_at_i1_competitor_floor": 1.0,
+    "competitor_met_floor": 1937,
+    "competitor_offered": 1937
+  },
+  {
+    "load": 0.9,
+    "policies": [
+      "RR@2",
+      "shed-6@2",
+      "shed-6@2"
+    ],
+    "protected": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "competitor": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "cell": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "oracle": 1.0,
+    "oracle_count": 8661,
+    "cell_offered": 8661,
+    "delta": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "protective_bound_at_i1_competitor_floor": 1.0,
+    "competitor_met_floor": 2180,
+    "competitor_offered": 2180
+  },
+  {
+    "load": 1.0,
+    "policies": [
+      "RR@2",
+      "shed-6@2",
+      "shed-6@2"
+    ],
+    "protected": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "competitor": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "cell": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "oracle": 1.0,
+    "oracle_count": 9498,
+    "cell_offered": 9498,
+    "delta": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "protective_bound_at_i1_competitor_floor": 1.0,
+    "competitor_met_floor": 2424,
+    "competitor_offered": 2424
+  },
+  {
+    "load": 1.1,
+    "policies": [
+      "EXP-rule-0-timer30@1",
+      "shed-6@2",
+      "shed-6@2"
+    ],
+    "protected": [
+      0.992042786329246,
+      1.0,
+      1.0
+    ],
+    "competitor": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "cell": [
+      0.9940942976086746,
+      1.0,
+      1.0
+    ],
+    "oracle": 1.0,
+    "oracle_count": 10329,
+    "cell_offered": 10329,
+    "delta": [
+      0.005905702391325374,
+      0.0,
+      0.0
+    ],
+    "protective_bound_at_i1_competitor_floor": 1.0,
+    "competitor_met_floor": 2663,
+    "competitor_offered": 2663
+  },
+  {
+    "load": 1.2,
+    "policies": [
+      "EXP-rule-2@1",
+      "shed-3@2",
+      "shed-3@2"
+    ],
+    "protected": [
+      0.8684178670863092,
+      1.0,
+      1.0
+    ],
+    "competitor": [
+      0.9621863183224476,
+      0.746992093502922,
+      0.746992093502922
+    ],
+    "cell": [
+      0.8928379588182632,
+      0.9341092211280215,
+      0.9341092211280215
+    ],
+    "oracle": 0.9525514771709938,
+    "oracle_count": 10640.0,
+    "cell_offered": 11170,
+    "delta": [
+      0.041271262309758305,
+      0.0,
+      0.018442256042972227
+    ],
+    "protective_bound_at_i1_competitor_floor": 1.0,
+    "competitor_met_floor": 2173,
+    "competitor_offered": 2909
+  }
+]

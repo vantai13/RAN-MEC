@@ -1,0 +1,23 @@
+\section{Introduction}
+\label{sec:intro}
+During planned edge maintenance, an operator can prepare a second replica, direct new sessions to it, and let existing sessions drain at the source. The change can concentrate arrivals while the downlink service falls. Packets already queued then consume capacity that new arrivals need before their deadlines. This can cause deadline violations even when total capacity over the transition exceeds total offered traffic.
+
+A network digital twin can evaluate the candidate change before dispatch. The edge domain supplies bounds on arrivals at the queue boundary. The radio access network (RAN) supplies the backlog and available service of the protected class. The domains share a byte budget for their messages. This gives a decision problem as well as an encoding problem. One more edge record can preserve local timing or cumulative arrival information, whereas one more RAN record can preserve service near a deadline. We ask when each record changes what the verifier can approve.
+
+\subsection{Related Work}
+In~\cite{DoDuy:WCL:22}, a digital twin assists multi-access edge computing (MEC) offloading and server selection. A twin framework in~\cite{Khaldi:OJCOMS:26} includes a MEC migration use case. Radio and edge scheduling in~\cite{Zhang:NSDI:26} support application objectives. Worker profiles in~\cite{Jimenez:arXiv:26} guide resource decisions during transitions. We use a given dispatch plan and ready replicas to isolate the information needed to certify one cutover.
+
+The 6G architecture in~\cite{Robitzsch:GCW:24} coordinates deterministic service provisioning across technology domains. The orchestration framework in~\cite{Buzcu:arXiv:26} composes domain-specific twins and simulators for what-if queries. A cutover certificate can serve such a query with local models retained in each domain. The question is which parts of their arrival and service descriptions affect the resulting deadline decision.
+
+Network calculus develops cumulative arrival and service bounds~\cite{LeBoudec:Book:01}. Time-variant service descriptions capture scheduled interruptions and quantify the conservatism of time-invariant abstractions~\cite{Falk:RTNS:19}. Deterministic Networking applies latency and backlog bounds to flow admission~\cite{Finn:RFC:22}. We consider a fixed cutover and bound the missed-packet fraction over its arrival window. We use a common verifier and message budget to measure how the two domains' descriptions affect this decision. Separately, we use split conformal calibration~\cite{Angelopoulos:FTML:23} to assess which service information packet-level radio probes supply.
+
+\subsection{Motivation and Contributions}
+The two messages can describe the same transition in different amounts of detail. An arrival or service record is valuable for the decision if its reduction in the certified late-packet count is large enough to move an episode across the approval threshold. This distinction motivates our three contributions.
+\begin{itemize}
+\item We derive a conditional deadline certificate from interval arrival limits, service floors, initial backlog, and a common clock offset. An exact robust reference separates uncertainty in the contract, conservatism of the count bound, and information lost to encoding. We use a wider volume range to assess the contribution of the denominator.
+\item We compare equal-byte refinements to measure bound reduction and decision changes separately. We characterize the role of temporal alignment across matched profile families, enumerate alternative cuts within fixed splits, and measure how coverage approaches the full-input reference as the budget grows.
+\item We derive an interval floor that uses block service totals and capacity caps. We measure the resulting coverage and contract violations in a controlled queue. Socket probes and native LTE queue traces identify the radio quantities that are needed to interpret a service contract at the protected boundary.
+\end{itemize}
+
+\subsection{Paper Organization}
+Section~\ref{sec:model} describes the cutover and its contracts. Section~\ref{sec:bound} derives the certificate, the information comparison, and the conditions for using block reserves. Section~\ref{sec:settings} describes the evaluation, and Section~\ref{sec:results} presents the results and deployment conditions. Section~\ref{sec:conclusion} concludes the paper.

@@ -1,0 +1,10 @@
+# SYS2 · Kết quả và phân tích nguyên nhân
+
+Người phụ trách **Doan Van Tai**, 07/12/2026.
+
+- [L] Dự báo full stress làm hỏng sàn hoặc tail được xác nhận. 28 cơ hội thiếu sàn trong E1 D đều do DCI cấp phát chỉ cho retransmission ở opportunity đó. E1 B/C không phát sinh vi phạm ở hai khoảng cách thử khi không fading. Phát biểu riêng lẻ rằng bật PHY hoặc HARQ đủ gây vi phạm không có support trên ma trận này. Nhánh practical E2 có một thiếu sàn ở Reserved50 với new grant dưới guard, nên retransmission-only giải thích 74/75, không phải toàn bộ họ cấu hình.
+- [L] Thứ tự hai bố trí 50 PRB phụ thuộc mục tiêu. E2 tăng 21 ca compliant khi thêm phổ và tăng bốn ca nữa khi giữ carrier riêng trong practical. Băng nền có thể tăng goodput khi share. Khác công suất tổng và cấu trúc cell chặn kết luận causal thuần isolation. 
+- [L] Joint validity cao có thể không có utility. Calibration toàn panel 38/240 episode mất sàn một whole-SDU, tập con định trước ≤360 m mất 13/167. Nới (L) không đưa sàn vượt 0 trong những episode này. Data E1, calibration và nominal đều chỉ ra cần đọc khoảng cách chung với fading và initial load, không suy từ grant.
+- [L] Đã thử cải thiện premise cho đúng cửa sổ liên quan deadline. Hậu kiểm ở nominal không cứu thêm approval ngay cả khi biết trước cặp hợp lệ. Replay schedule thực cho 121/129 ca, tạo headroom chẩn đoán cho mô hình service phụ thuộc thời gian.
+- [L] Đã chọn 120 m từ dữ liệu development để kiểm một scope có thể ra kết quả. Hai tập RNG mới và receipt độc lập xác nhận 56/95 correct approvals tại 12 ms, 159/160 validity và không có false approvals. So cùng dữ liệu, SYS1 đúng 38/95. Kết quả giữ NARROW do guard là tham số mô phỏng. 
+- [J] Candidate triển khai cần có điều kiện trước cutover kiểm được bằng telemetry hoặc scheduler, và kiểm transfer dưới cấu hình tương đương. Distance cố định chỉ là witness của một miền lab. Nếu xét service curve có cửa sổ gián đoạn, cần đối chiếu Falk et al. và chứng minh theo giả định riêng của HARQ. [Đối chiếu literature](reviews/gemini/verified_sources.md)

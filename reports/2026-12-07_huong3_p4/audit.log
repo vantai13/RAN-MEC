@@ -1,0 +1,16 @@
+{
+  "segmentation": {
+    "full_inputs": 672,
+    "repacked_bounds": 26880,
+    "independent_pairs": 29657
+  },
+  "denominator": {
+    "certificate_rows": 1800,
+    "exact_volume_histograms": 49,
+    "packet_witnesses": 3600
+  },
+  "frontier": {
+    "independent_frontier_rows": 235
+  }
+}
+wall=12.95 cpu=105% maxrss_kb=115176

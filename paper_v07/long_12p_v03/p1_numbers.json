@@ -1,0 +1,126 @@
+{
+  "sha256": {
+    "summary.json": "eaf2f2c00779c1b5636d238310360e60fd00f3f1dc32c444dfb77783323936fa",
+    "diagnostic_68b.json": "439a9f24a184380bf00b4b25fb603cd3a36a86723232371e41a2ff3496187085",
+    "raw.jsonl": "67428647e7f9f59206407e47521dbb32650fd8646a2e2fe2f3cb72a4330c44bf",
+    "diagnostic_68b.jsonl": "ca86c2ecd79b8292492962cfc3f2e5e69bc61b65eca8e40e7bc6aa4ce33210e0"
+  },
+  "decisions": {
+    "realized": 540,
+    "exact_robust_ratio": 520,
+    "robust_count_div_n_min": 520,
+    "uncompressed": 520,
+    "symmetric_64": 450
+  },
+  "groups": 96,
+  "timing": {
+    "miss_changes": 32,
+    "compliance_changes": 8
+  },
+  "opportunity": {
+    "60": {
+      "eligible": 672,
+      "compliant": 540,
+      "by_split": {
+        "3/2": 31,
+        "2/3": 336
+      },
+      "best_fixed": 336,
+      "offline_union": 336,
+      "gap": 0
+    },
+    "64": {
+      "eligible": 672,
+      "compliant": 540,
+      "by_split": {
+        "4/2": 40,
+        "3/3": 450,
+        "2/4": 476
+      },
+      "best_fixed": 476,
+      "offline_union": 488,
+      "gap": 12
+    }
+  },
+  "marginal": {
+    "episodes": 672,
+    "approval_2_2": 0,
+    "winner": {
+      "RAN": 658,
+      "Tie": 14
+    },
+    "Edge": {
+      "mean_packets": 1.3869047619047619,
+      "min_packets": 0,
+      "max_packets": 13,
+      "negative": 0,
+      "zero": 496,
+      "positive": 176,
+      "gained": 31,
+      "lost": 0
+    },
+    "RAN": {
+      "mean_packets": 16.541666666666668,
+      "min_packets": 3,
+      "max_packets": 23,
+      "negative": 0,
+      "zero": 0,
+      "positive": 672,
+      "gained": 336,
+      "lost": 0
+    }
+  },
+  "finer_base": {
+    "rows": 672,
+    "compliant": 540,
+    "winner": {
+      "Tie": 459,
+      "Edge": 25,
+      "RAN": 188
+    },
+    "bound_mean": [
+      0.34226190476190477,
+      1.337797619047619
+    ],
+    "negative_margins": [
+      0,
+      0
+    ],
+    "approve_4_3_3_4": [
+      476,
+      506
+    ],
+    "offline_union": 516,
+    "gap": 10,
+    "mean_floor_slack": [
+      14,
+      4,
+      0
+    ],
+    "median_floor_slack": [
+      14.0,
+      4.0,
+      0.0
+    ],
+    "both_winners_across_alignment": 4,
+    "first_reversal_group": [
+      3,
+      99,
+      195,
+      291,
+      387,
+      483,
+      579
+    ],
+    "no_positive_edge_at_2_2": 496
+  },
+  "witness": [
+    38,
+    134,
+    230,
+    326,
+    422,
+    518,
+    614
+  ]
+}

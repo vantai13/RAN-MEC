@@ -1,0 +1,3 @@
+# Hậu kiểm theo độ chi tiết ban đầu
+
+Người phụ trách **Doan Van Tai**. Codex soạn sau khi thấy panel P1 60/64 byte, trước khi tính split 68 byte. Đây là chẩn đoán trên cùng 672 ca đã thấy. Mục đích là phân biệt service coarse ngay ở split 2/2 với hiệu ứng timing. Từ gốc giữ nguyên 3/3 (64 byte), thêm Edge thành 4/3 hoặc thêm RAN thành 3/4 (68 byte). Bao gồm mọi cấu hình, cùng codec, cùng verifier, không fit hoặc chọn mô hình. Đếm sign giá trị biên, độ mất service floor của 2 và 3 record RAN, và cơ hội union so với best fixed tại 68 byte. Tách số đổi approve khỏi số giảm cận. Không thay kết luận hoặc ngưỡng gốc.

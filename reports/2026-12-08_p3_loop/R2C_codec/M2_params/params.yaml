@@ -1,0 +1,335 @@
+# Doan Van Tai · Codex · 2026-12-08 · briefs/M2_params.md
+# Inventory for M1/E3. Each leaf is one parameter or one indexed table.
+# "source" on an assumption is context for its scale, not validation of the value.
+schema_version: 1
+nr_cell:
+  scs_khz: {value: 30, unit: kHz, source: {url: 'https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/18.06.00_60/ts_138211v180600p.pdf', locator: 'Table 4.2-1, mu=1'}, reading_level: targeted, assumption: false}
+  slot_ms: {value: 0.5, unit: ms, source: {url: 'https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/18.06.00_60/ts_138211v180600p.pdf', locator: '§4.3.1 and Table 4.3.2-1'}, reading_level: targeted, assumption: false, basis: calculation}
+  normal_cp_symbols: {value: 14, unit: symbols/slot, source: {url: 'https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/18.06.00_60/ts_138211v180600p.pdf', locator: 'Table 4.3.2-1, normal CP'}, reading_level: targeted, assumption: false}
+  prbs_by_bandwidth_mhz:
+    value: {5: 11, 10: 24, 15: 38, 20: 51, 25: 65, 30: 78, 35: 92, 40: 106, 45: 119, 50: 133, 60: 162, 70: 189, 80: 217, 90: 245, 100: 273}
+    unit: PRB
+    source: {url: 'https://www.etsi.org/deliver/etsi_ts/138100_138199/13810101/18.13.00_60/ts_13810101v181300p.pdf', locator: 'Table 5.3.2-1, 30 kHz row; band-specific availability in §5.3.5'}
+    reading_level: targeted
+    assumption: false
+  rbg_nominal_prbs:
+    value: [{bwp_prbs: [1, 36], config1: 2, config2: 4, config3: 8}, {bwp_prbs: [37, 72], config1: 4, config2: 8, config3: 16}, {bwp_prbs: [73, 144], config1: 8, config2: 16, config3: 32}, {bwp_prbs: [145, 275], config1: 16, config2: 16, config3: 32}]
+    unit: PRB/RBG
+    source: &rbg {url: 'https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/18.06.00_60/ts_138214v180600p.pdf', locator: '§5.1.2.2.1, Table 5.1.2.2.1-1 and first/last RBG rule'}
+    reading_level: targeted
+    assumption: false
+  rbg_configuration: {value: 1, range: [1, 2], unit: configuration index, source: *rbg, reading_level: targeted, assumption: true, note: 'E3 type-0 allocation choice. Config 3 is conditional on the applicable DCI/configuration.'}
+  bwp_start_prb: {value: 0, range: [0, 0], unit: PRB index, source: *rbg, reading_level: targeted, assumption: true, note: 'Whole-cell aligned BWP fixed by PROBLEM_v1; sensitivity over BWP offsets out of scope.'}
+  pdsch_mcs_table1:
+    value: [[2,120],[2,157],[2,193],[2,251],[2,308],[2,379],[2,449],[2,526],[2,602],[2,679],[4,340],[4,378],[4,434],[4,490],[4,553],[4,616],[4,658],[6,438],[6,466],[6,517],[6,567],[6,616],[6,666],[6,719],[6,772],[6,822],[6,873],[6,910],[6,948]]
+    unit: '[Qm, R*1024] by zero-based MCS'
+    source: {url: 'https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/18.06.00_60/ts_138214v180600p.pdf', locator: 'Table 5.1.3.1-1, non-reserved MCS 0–28'}
+    reading_level: targeted
+    assumption: false
+  pdsch_mcs_table2:
+    value: [[2,120],[2,193],[2,308],[2,449],[2,602],[4,378],[4,434],[4,490],[4,553],[4,616],[4,658],[6,466],[6,517],[6,567],[6,616],[6,666],[6,719],[6,772],[6,822],[6,873],[8,682.5],[8,711],[8,754],[8,797],[8,841],[8,885],[8,916.5],[8,948]]
+    unit: '[Qm, R*1024] by zero-based MCS'
+    source: {url: 'https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/18.06.00_60/ts_138214v180600p.pdf', locator: 'Table 5.1.3.1-2, non-reserved MCS 0–27'}
+    reading_level: targeted
+    assumption: false
+  cqi_reference_target_bler: {value: 0.1, unit: fraction, source: {url: 'https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/18.06.00_60/ts_138214v180600p.pdf', locator: '§5.2.2.1, CQI tables 1, 2 and 4'}, reading_level: targeted, assumption: false, note: 'Single TB in CSI reference resource. This is not XR application PER.'}
+  tdd_dddsu:
+    value: {pattern: DDDSU, period_ms: 2.5, dl_symbols: [14,14,14,10,0], special_dl_guard_ul: [10,2,2]}
+    unit: 'DL symbols by slot; ms per pattern'
+    source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'Annex A Tables A.1-1 and A.1-3, FR1 SCS and DDDSU 10D:2F:2U; see 5GRAIL D5.1 §3.3 for 30 kHz DDDSU deployment'}
+    reading_level: targeted
+    assumption: false
+    note: '10:2:2 is the XR evaluation pattern. The German trial confirms DDDSU at 30 kHz on n78 but its §3.3 does not identify the special split.'
+  tdd_7ds2u:
+    value: {pattern: DDDDDDDSUU, period_ms: 5, dl_symbols: [14,14,14,14,14,14,14,6,0,0], special_dl_guard_ul: [6,4,4]}
+    unit: 'DL symbols by slot; ms per pattern'
+    source: {url: 'https://www.etsi.org/deliver/etsi_ts/138500_138599/13852101/17.08.00_60/ts_13852101v170800p.pdf', locator: 'Table A.3.3.1-1, 30 kHz DL reference measurement channel'}
+    reading_level: targeted
+    assumption: false
+  tdd_smec:
+    value: {pattern: DDDDDDSUUU, period_ms: 5, dl_symbols: [14,14,14,14,14,14,8,0,0,0], special_dl_ul: [8,0]}
+    unit: 'DL symbols by slot; ms per pattern'
+    source: {url: 'https://github.com/smec-project/srsRAN_Project/blob/5b94d2b8a09ea06c3d4255ad613cef41f95fba92/apps/units/flexible_o_du/o_du_high/du_high/du_high_config.h#L369-L386', locator: 'lines 369–386; R2_weakchannel/SMEC_RULES.md, configuration audit'}
+    reading_level: targeted
+    assumption: false
+    note: 'Testbed n78 80 MHz, 217 PRB. Published workload is uplink. E3 uses its configured DL timing as a reference.'
+  control_symbols: {value: 2, range: [1,3], unit: symbols per D/S slot, source: {url: 'https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/18.06.00_60/ts_138331v180600p.pdf', locator: '§6.3.2, ControlResourceSet duration; model reserves entire leading symbols'}, reading_level: targeted, assumption: true}
+  pdsch_dmrs_re: {value: 12, range: [6,12,24], unit: RE/PRB, source: {url: 'https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/18.06.00_60/ts_138211v180600p.pdf', locator: '§7.4.1.1.2, PDSCH DM-RS mapping, configuration type 1'}, reading_level: targeted, assumption: true, note: 'Default = two type-1 symbols × one reserved CDM group × six RE, or one symbol × two groups. Use only combinations feasible in the allocation.'}
+  pdsch_xoverhead:
+    value: 0
+    range: [0,6,12,18]
+    unit: RE/PRB
+    source: &tbs {url: 'https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/18.06.00_60/ts_138214v180600p.pdf', locator: '§5.1.3.2, N_RE and PDSCH xOverhead'}
+    reading_level: targeted
+    assumption: false
+    note: 'Zero is the standard fallback when xOverhead is absent. Explicit E3 configuration is an experiment choice.'
+  pdsch_re_formula: {value: 'Nsymb = max(0, DLsymb - reserved control symbols); N_RE = n_PRB * min(156, 12*Nsymb - DMRS_RE - xOverhead); use 0 if no usable RE', unit: RE, source: *tbs, reading_level: targeted, assumption: false, note: 'The slot-control subtraction and full-band reservation are model choices. DMRS and xOverhead are applied only in valid PDSCH allocations.'}
+  pdsch_layers: {value: 1, range: [1,2], unit: layers, source: {url: 'https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/18.06.00_60/ts_138214v180600p.pdf', locator: '§5.1.3.2, N_info uses the number of layers'}, reading_level: targeted, assumption: true, note: 'Rank 1 recommended. Rank 2 requires separate per-layer SINR/rank validation.'}
+  harq_first_tx_failure: {value: 0.1, range: [0,0.2], unit: fraction, source: {url: 'https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/18.06.00_60/ts_138214v180600p.pdf', locator: '§5.2.2.1, CQI BLER target; constant Bernoulli is PROBLEM_v1 §1'}, reading_level: targeted, assumption: true, note: 'A target BLER is not a constant failure law; recommended primary E3 runs use the optional HARQ flag off with HARQ sensitivity separately.'}
+  harq_retry_slots: {value: 8, range: [4,16], unit: slots, source: {url: 'https://www.etsi.org/deliver/etsi_ts/138500_138599/13852101/17.08.00_60/ts_13852101v170800p.pdf', locator: 'Table A.3.3.1-1, configuration-specific ACK K1 values'}, reading_level: targeted, assumption: true, note: '4 ms starting delay before next DL opportunity; ACK timing K1 alone does not determine retransmission.'}
+
+channel:
+  pathloss_geometry:
+    value: 'd3D = hypot(d2D,hBS-hUT); dBP = 4*(hBS-hE)*(hUT-hE)*fc_Hz/c; hE=1 m for UMi and for UMa at pedestrian hUT=1.5 m'
+    unit: m
+    source: &tr901 {url: 'https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/19.03.00_60/tr_138901v190300p.pdf', locator: 'Figs. 7.4.1-1/2 and Table 7.4.1-1, Note 1, pp. 35–38'}
+    reading_level: targeted
+    assumption: false
+  uma_los:
+    value: {near: '28 + 22*log10(d3D) + 20*log10(fc_GHz)', far: '28 + 40*log10(d3D) + 20*log10(fc_GHz) - 9*log10(dBP^2+(hBS-hUT)^2)'}
+    unit: dB
+    source: *tr901
+    reading_level: targeted
+    assumption: false
+  uma_nlos: {value: 'max(PL_LOS, 13.54 + 39.08*log10(d3D) + 20*log10(fc_GHz) - 0.6*(hUT-1.5))', unit: dB, source: *tr901, reading_level: targeted, assumption: false}
+  umi_los:
+    value: {near: '32.4 + 21*log10(d3D) + 20*log10(fc_GHz)', far: '32.4 + 40*log10(d3D) + 20*log10(fc_GHz) - 9.5*log10(dBP^2+(hBS-hUT)^2)'}
+    unit: dB
+    source: *tr901
+    reading_level: targeted
+    assumption: false
+  umi_nlos: {value: 'max(PL_LOS, 22.4 + 35.3*log10(d3D) + 21.3*log10(fc_GHz) - 0.3*(hUT-1.5))', unit: dB, source: *tr901, reading_level: targeted, assumption: false}
+  height_defaults: {value: {uma_bs: 25, umi_bs: 10, ut: 1.5}, unit: m, source: *tr901, reading_level: targeted, assumption: false}
+  pathloss_applicability: {value: {d2d: [10,5000], hUT: [1.5,22.5]}, unit: m, source: *tr901, reading_level: targeted, assumption: false, note: 'Outdoor core formulas. UMa effective environment height follows Note 1 for higher UTs.'}
+  los_probability_outdoor:
+    value: {umi: '1 if d<=18 else 18/d+exp(-d/36)*(1-18/d)', uma_pedestrian: '1 if d<=18 else 18/d+exp(-d/63)*(1-18/d)'}
+    unit: fraction
+    source: {url: 'https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/19.03.00_60/tr_138901v190300p.pdf', locator: 'Table 7.4.2-1, outdoor UMi/UMa, UMa hUT<=13 m'}
+    reading_level: targeted
+    assumption: false
+  shadow_sigma: {value: {umi_los: 4, umi_nlos: 7.82, uma_los: 4, uma_nlos: 6}, unit: dB, source: *tr901, reading_level: targeted, assumption: false}
+  shadow_dcor: {value: {umi_los: 10, umi_nlos: 13, uma_los: 37, uma_nlos: 50}, unit: m, source: {url: 'https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/19.03.00_60/tr_138901v190300p.pdf', locator: 'Table 7.5-6 Part 1, SF row, p. 52'}, reading_level: targeted, assumption: false}
+  shadow_recurrence: {value: 'S0~N(0,sigma^2); r=exp(-delta_x/dcor); S[t]=r*S[t-1]+sigma*sqrt(1-r^2)*Z[t]; positive S adds to received power', unit: dB, source: {url: 'https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/19.03.00_60/tr_138901v190300p.pdf', locator: 'Eq. (7.4-5), Table 7.5-6 Note 2'}, reading_level: targeted, assumption: false, basis: 'calculation for a straight constant-speed track with the prescribed autocorrelation'}
+  los_k_db: {value: {umi_mean: 9, umi_sd: 5, uma_mean: 9, uma_sd: 3.5}, unit: dB, source: {url: 'https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/19.03.00_60/tr_138901v190300p.pdf', locator: 'Table 7.5-6 Part 1, K-factor rows, p. 51'}, reading_level: targeted, assumption: false}
+  fading_process:
+    value: 'fD=v*fc_Hz/c; g is circular CN(0,1); g0~CN(0,1); r=J0(2*pi*fD*tau_s); g[t]=r*g[t-1]+sqrt(1-r^2)*w[t]; H_NLOS=g; H_LOS=sqrt(K/(K+1))*exp(j*2*pi*fD*cos(theta)*t*tau_s)+g/sqrt(K+1); K=10^(K_dB/10)'
+    range: {models: [no_fading, ar1_lag1_doppler], theta_deg: [0,180], speed_mps: [0,8.333333]}
+    unit: 'dimensionless complex gain; Hz for fD'
+    source: {url: 'https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/19.03.00_60/tr_138901v190300p.pdf', locator: '§7.5 step 11, per-ray Doppler and Ricean LOS; §7.7.2, classical Jakes Doppler spectrum for TDL taps'}
+    reading_level: targeted
+    assumption: true
+    note: 'AR(1) matches only the one-slot Jakes correlation. No temporal fit beyond lag one, no frequency selectivity. Use one LOS/NLOS realization per episode and independent innovations conditional on scenario.'
+  carrier_ghz: {value: 3.5, range: [3.3,3.8], unit: GHz, source: {url: 'https://www.etsi.org/deliver/etsi_ts/138100_138199/13810101/18.13.00_60/ts_13810101v181300p.pdf', locator: 'Table 5.2-1, operating band n78 (3300–3800 MHz)'}, reading_level: targeted, assumption: true}
+  speed_mps: {value: 0.8333333333, range: [0,0.8333333333,8.333333333], unit: m/s, source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'Annex A, mobility assumptions in contributing evaluation configurations'}, reading_level: targeted, assumption: true, note: 'Nominal 3 km/h, stress 30 km/h.'}
+  link_budget:
+    value: 'S_dBm=P_EIRP_dBm+G_UE_dBi-PL_dB+SF_dB+10*log10(|H|^2); N_dBm=-174+10*log10(B_Hz)+NF_dB; SINR_dB=S_dBm-N_dBm-10*log10(1+10^(INR_dB/10)); B_Hz=12*N_PRB*SCS_Hz'
+    range: {ru_load_model: [fixed_interference, thermal_only]}
+    unit: dB
+    source: {url: 'https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/19.03.00_60/tr_138901v190300p.pdf', locator: '§§7.4–7.5 for PL/SF/channel gain; thermal noise uses kT at approximately 290 K (calculation)'}
+    reading_level: targeted
+    assumption: true
+    note: 'All powers share active occupied bandwidth, flat PSD. Per-RBG power and interference shrink in the same proportion. Noise density -174 dBm/Hz is rounded.'
+  eirp_dbm: {value: {umi: 44, uma: 52}, range: {umi: [38,50], uma: [46,58]}, unit: dBm per active carrier, source: {url: 'https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/19.03.00_60/tr_138901v190300p.pdf', locator: 'Table 7.2-1 scenario geometry and §7.3 antenna model; chosen effective power'}, reading_level: targeted, assumption: true}
+  rx_gain_dbi: {value: 0, range: [-3,3], unit: dBi, source: {url: 'https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/19.03.00_60/tr_138901v190300p.pdf', locator: '§7.3 antenna modelling; effective UE gain in simplified link'}, reading_level: targeted, assumption: true}
+  noise_figure_db: {value: 9, range: [5,10], unit: dB, source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'Table A.1-1, FR1 UE noise figure 9 dB; effective link-model choice'}, reading_level: targeted, assumption: true}
+  interference_to_noise_db: {value: 6, range: [-10,0,6,12], unit: dB, source: {url: 'https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/19.03.00_60/tr_138901v190300p.pdf', locator: 'Table 7.2-1, multi-site geometry; E3 abstracts neighboring cells'}, reading_level: targeted, assumption: true}
+  dl_cqi_to_mcs:
+    value: {table1: [null,0,0,2,4,6,8,11,13,15,18,20,22,24,26,28], table2: [null,0,1,3,5,7,9,11,13,15,17,19,21,23,25,27]}
+    unit: zero-based MCS by CQI
+    source: {url: 'https://github.com/srsran/srsRAN_Project/blob/4bf1543936d062686d64c10724d2f27a9854f065/lib/scheduler/support/mcs_calculator.cpp#L28-L56', locator: 'lines 28–56 and 110–125, CQI 0 has no MCS'}
+    reading_level: targeted
+    assumption: false
+  awgn_cqi1_thresholds:
+    value: [-7.8474,-6.2369,-4.3591,-1.9319,0.1509,1.9976,4.7278,6.2231,8.0591,9.8585,11.8432,13.4893,15.3598,17.4435,19.2155]
+    unit: dB by CQI index 1–15
+    source: {url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6427249/', locator: 'Chu et al. (2019), Table 5, Figs. 4 and 6; §3.2 setup; 10% BLER on simulated 5G AWGN'}
+    reading_level: targeted
+    assumption: false
+  sinr_to_cqi_rule:
+    value: 'CQI=max({0} union {i in 1..15 : SINR_dB - margin_dB >= AWGN_threshold[i]}); CQI 0 means no new service'
+    defaults: {margin_dB: 0, schedulable_cqi_floor: 2}
+    range: {margin_dB: [-3,0,3], schedulable_cqi_floor: [1,2]}
+    unit: CQI index
+    source: {url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6427249/', locator: 'Table 5 and Fig. 6, AWGN CQI thresholds'}
+    reading_level: targeted
+    assumption: true
+    note: 'Use Table 1 only with these thresholds; do not reuse by CQI index for Table 2. Default conservative floor CQI 2 (outage at CQI 0–1); srsRAN maps CQI 1 to more aggressive MCS 0 (same MCS as CQI 2). No source for slotwise instantaneous feedback in this model.'
+
+xr:
+  frame_distribution: {value: truncated_normal_by_rejection, unit: distribution, source: &xr_size {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'TR 38.838 V17.0.0, Table 5.1.1.1-1, single-stream baseline'}, reading_level: targeted, assumption: false}
+  frame_mean_formula: {value: 'M = rate_Mbps*1000000/(8*fps)', unit: B/frame, source: *xr_size, reading_level: targeted, assumption: false}
+  frame_std_ratio: {value: 0.105, unit: fraction of M, source: *xr_size, reading_level: targeted, assumption: false}
+  frame_size_bounds_ratio: {value: [0.5,1.5], unit: fraction of M, source: *xr_size, reading_level: targeted, assumption: false}
+  frame_optional_narrow_distribution: {value: {std: 0.03, bounds: [0.91,1.09]}, unit: fraction of M, source: *xr_size, reading_level: targeted, assumption: false}
+  vr_ar_bitrate_mbps: {value: [30,45], range: [30,45,60], unit: Mbit/s, source: &xr_vr {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'TR 38.838, Tables 5.3.1-1/-2; §5.5.1 for AR DL'}, reading_level: targeted, assumption: false}
+  vr_ar_pdb_ms: {value: 10, range: [5,10,20], unit: ms, source: *xr_vr, reading_level: targeted, assumption: false, note: 'RAN-side evaluation budget. Optional paired (success %, ms) values are (99,7) and (95,13).'}
+  cg_bitrate_mbps: {value: [8,30], range: [8,30,45], unit: Mbit/s, source: &xr_cg {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'TR 38.838, Tables 5.4.1-1/-2, DL single stream'}, reading_level: targeted, assumption: false}
+  cg_pdb_ms: {value: 15, range: [10,15,30], unit: ms, source: *xr_cg, reading_level: targeted, assumption: false, note: 'RAN-side evaluation budget. Optional paired (success %, ms) values are (99,12) and (95,18).'}
+  frame_rate_fps: {value: 60, unit: frames/s, source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'Tables 5.3.1-1 and 5.4.1-1, single-stream DL baseline'}, reading_level: targeted, assumption: false}
+  frame_size_examples:
+    value: {8: {mean: 16666.6666666667, sd: 1750}, 30: {mean: 62500, sd: 6562.5}, 45: {mean: 93750, sd: 9843.75}}
+    unit: B/frame pre-truncation at 60 fps
+    source: *xr_size
+    reading_level: targeted
+    assumption: false
+    basis: calculation
+  jitter_ms: {value: {distribution: truncated_normal_by_rejection, mean: 0, sd: 2, bounds: [-4,4]}, range: {bounds: [[-4,4],[-5,5]]}, unit: ms, source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'TR 38.838, Table 5.1.1.2-1 and arrival equation'}, reading_level: targeted, assumption: false}
+  jitter_clock: {value: on_source_release, range: [none, on_source_release], unit: clock, source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'TR 38.838, §5.1.1.2 models gNB arrival jitter without decomposing it'}, reading_level: targeted, assumption: true, note: 'Use a random phase per UE. Quantize absolute accumulated release times, then add nonnegative path delay. Do not redraw jitter when copying/buffering a frame.'}
+  arrival_phase_ms: {value: 'Uniform[0, 1000/fps)', range: [0,16.6666666667], unit: ms at 60 fps, source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: '§5.1.1.2 provides UE-specific arbitrary offset'}, reading_level: targeted, assumption: true}
+  target_per: {value: 0.01, range: [0.0001,0.01,0.05], unit: fraction of frame bundles late or failed, source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'TR 38.838, §§5.1.1.3–.4; Table 5.1.1.4-1'}, reading_level: targeted, assumption: false, basis: 'calculation from 99% baseline success; this is a KPI target, not an independent loss probability'}
+  deadline_clock: {value: source_release, range: [source_release], unit: clock, source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: '§5.1.1.3 starts air-interface PDB at gNB arrival; PROBLEM_v1 §2 specifies release'}, reading_level: targeted, assumption: true, note: 'Use the same numeric budget at a different clock boundary as required by PROBLEM_v1. Sensitivity on budget values in the profile rows.'}
+  max_packet_bytes: {value: 1500, range: [1200,1500], unit: B per simulated packet, source: {url: 'https://www.etsi.org/deliver/etsi_tr/126900_126999/126926/18.02.00_60/tr_126926v180200p.pdf', locator: '§6.4, Table 6.4-1 profiles VR2-1/3/5/6/7; PROBLEM_v1 §2'}, reading_level: targeted, assumption: false, note: 'This is a packet size cap. Mapping it to payload bytes without protocol headers is a model convention; 1200 is sensitivity.'}
+  split_render_content_rates: {value: {content_mbps: [30,45], example_max_burst_mbps: [45,67.5]}, unit: Mbit/s, source: {url: 'https://www.etsi.org/deliver/etsi_tr/126900_126999/126926/18.02.00_60/tr_126926v180200p.pdf', locator: '§6.4 and Table 6.4-1, p. 41'}, reading_level: targeted, assumption: false, note: 'Alternative split rendering packet traces use VBR/CBR slices and pacing. Do not overlay the 1.5x factor on 38.838 workload unless opting into this separate profile.'}
+
+competitors:
+  second_xr_profile: {value: cg_8_mbps_60_fps_15_ms, range: [cg_8_mbps_60_fps_15_ms, cg_30_mbps_60_fps_15_ms, vr_ar_30_mbps_60_fps_10_ms], unit: profile, source: *xr_cg, reading_level: targeted, assumption: true, note: 'Reuse the frame, jitter, and segmentation settings, with independent phases/seeds and no cutover. VR/AR alternative from TR 38.838 Table 5.3.1-1.'}
+  count: {value: 2, range: [1,2,3,4], unit: UE, source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: '§7.2.2, multi-UE capacity; 1–4 competitors from PROBLEM_v1 §8'}, reading_level: targeted, assumption: true}
+  ftp3_file_bytes: {value: 500000, range: [100000,500000], unit: B per file, source: &ftp {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.864/38864-i00.zip', locator: 'TR 38.864 V18.0.0, Annex A and Table A-2; decimal MB convention'}, reading_level: targeted, assumption: false, note: '100000 is a different FTP3 IM profile, paired with 2000 ms, not an independent default.'}
+  ftp3_interarrival_mean_ms: {value: 200, range: [200,2000], unit: ms per file per UE, source: *ftp, reading_level: targeted, assumption: false, note: 'FTP: 0.5 MB per 200 ms, 20 Mbit/s offered mean. IM: 0.1 MB per 2 s, 0.4 Mbit/s (calculations).'}
+  ftp3_arrival_process: {value: poisson_per_ue, unit: distribution, source: {url: 'https://atisorg.s3.amazonaws.com/archive/3gpp-documents/Rel16/ATIS.3GPP.38.812.V1600.pdf', locator: '3GPP TR 38.812 V16.0.0, Annex A §A.3.2, DL option 1 FTP Model 3 with Poisson arrival'}, reading_level: targeted, assumption: false}
+  full_buffer: {value: always_backlogged, unit: source state, source: {url: 'https://arxiv.org/abs/2301.08489', locator: 'Paymard et al., VTC2023-Spring, §II.A best-effort eMBB, p. 2'}, reading_level: targeted, assumption: false, note: 'Use only for saturated best-effort sensitivity. Exclude from a finite offered-load ratio or deadline metric; report throughput/allocated capacity.'}
+  voip:
+    value: {codec_kbps: 12.2, talk_packet_bytes_air: 40, talk_interval_ms: 20, silence_sid_bytes_air: 15, silence_sid_interval_ms: 160, voice_activity_factor: 0.5, state_switch_probability_per_20ms: 0.01, max_bundle_packets_optional: 2}
+    unit: 'codec kbit/s; packet B; intervals ms; probabilities fraction'
+    source: {url: 'https://www.3gpp.org/ftp/tsg_ran/WG1_RL1/TSGR1_48/Docs/R1-070674.zip', locator: 'Appendix A, Main parameters and Detailed description; TR 38.864 Table A-2 for max bundling'}
+    reading_level: targeted
+    assumption: false
+    note: '40 and 15 B are over-air accounting including indicated overhead. This legacy traffic model is an alternative, not the default XR competitor.'
+
+cutover:
+  g1_eas_relocation: {value: local_psa_change_and_traffic_steering, unit: mechanism, source: &eas {url: 'https://www.etsi.org/deliver/etsi_ts/123500_123599/123548/18.09.00_60/ts_123548v180900p.pdf', locator: '§§6.3.1, 6.3.3 and 6.3.5, EAS relocation, anchor change and target buffering'}, reading_level: targeted, assumption: false}
+  split_render_path_example_ms: {value: {minimum_example: 3, maximum_example: 10, typical_example: 11}, unit: ms one way encoder-to-gNB, source: &path {url: 'https://www.etsi.org/deliver/etsi_tr/126900_126999/126926/18.02.00_60/tr_126926v180200p.pdf', locator: '§6.4, p. 41, text following Table 6.4-1'}, reading_level: targeted, assumption: false, note: 'Illustrative standard report components (not a paired field measurement); the listed typical component exceeds the listed max-case component, so do not interpret as percentiles or physical bounds.'}
+  measured_rtt_edge_cloud_ms: {value: {edge: 18.1, cloud1: 22.8, cloud2: 49.5, cloud3: 60.8}, unit: ms RTT averaged across sites, source: {url: 'https://xumengwei.github.io/files/IMC21-edge.pdf', locator: 'Xu et al., ACM IMC 2021, Table 5, QoE test endpoints'}, reading_level: targeted, assumption: false, note: 'End-to-end 5G RTT including radio. Do not halve to assign replica-to-gNB delay.'}
+  measured_command_dl_to_ue_ms: {value: {private_mec_p10_p50_p90: [9.786,9.867,9.916], commercial_mec_p10_p50_p90: [16.405,17.617,20.121]}, unit: ms one way MEC-to-UE, source: {url: 'https://arxiv.org/pdf/2403.19729', locator: 'Candal-Ventureira et al., Table 7, command downlink, private SA and commercial NSA'}, reading_level: targeted, assumption: false, note: 'Includes RAN/device; setups differ. This gives transport context without isolating the gNB ingress.'}
+  measured_nonran_rtt_breakdown_ms:
+    value: {wireless_lab_edge: 10.25, local_zone: 30.81, regional: 35.82}
+    unit: ms mean round-trip Core+Internet component
+    source: {url: 'https://ahmadhassandebugs.github.io/assets/pdf/5Gmmwavelatency_pam23.pdf', locator: 'Hassan et al., PAM 2023, §7.1, Table 2 and Fig. 20'}
+    reading_level: targeted
+    assumption: false
+    note: 'Instrumented mmWave experiment. The component is round-trip, includes core and Internet, and is obtained from a timing decomposition.'
+  modeled_transport_ms:
+    value: {mec_at_gnb: [0.402,0.908], metro: [0.835,1.856], central: [2.355,2.402]}
+    unit: ms range of model-reported mean TN latencies
+    source: {url: 'https://uwicore.umh.es/files/paper/2023_internacional/Model5Ge2eV2X_TVT_UMHToyota_webUwicore.pdf', locator: 'Coll-Perales et al., End-to-End V2X Latency Modeling and Analysis in 5G Networks, §XII.B/Table VI'}
+    reading_level: targeted
+    assumption: false
+    note: 'Published model outcomes for valid alpha load/capacity settings, TN term sums UL and DL transport. They support sensitivity scale only.'
+  g1_delta_a_ms: {value: 6, range: [3,6,10], unit: ms one way old replica-to-gNB, source: *path, reading_level: targeted, assumption: true}
+  g1_delta_b_ms: {value: 3, range: [0.5,1,3,6], unit: ms one way new replica-to-gNB, source: *path, reading_level: targeted, assumption: true}
+  g1_delta_constraint: {value: 'delta_A > delta_B for overlap; include equality as a zero-overlap control', unit: rule, source: *eas, reading_level: targeted, assumption: true, range: [none_equal_paths, positive_delay_difference], note: 'Byte and packet arrivals may fail to overlap even when the intervals intersect. Compare frame phase/arrival order.'}
+  common_path_ms: {value: 3, range: [0.5,1,3,6], unit: ms one way, source: *path, reading_level: targeted, assumption: true, note: 'For G2–G4 and rival UEs unless a separate path is declared.'}
+  g2_network_duplication: {value: {ssc3: make_before_break, pdcp: duplicate_and_discard}, unit: mechanism, source: {url: 'https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/18.09.00_60/ts_123501v180900p.pdf', locator: '§§5.6.4.3, 5.6.9.2.3 for SSC mode 3; TS 23.502 §4.3.5.2 for procedure; TS 38.323 §§5.2.2 and 5.11 for distinct PDCP functionality'}, reading_level: targeted, assumption: false}
+  g2_overlap_ms: {value: 5, range: [0,2.5,5,10,20], unit: ms, source: *eas, reading_level: targeted, assumption: true, note: 'Dual EAS DL emission into one gNB RLC model is an assumption. No measured W_o at this boundary. Count physical duplicate bytes and score logical packets once, earliest copy wins.'}
+  g2_copies_per_logical_packet: {value: 2, range: [1,2], unit: copies, source: {url: 'https://www.etsi.org/deliver/etsi_ts/138300_138399/138323/18.05.00_60/ts_138323v180500p.pdf', locator: '§§5.2.2, 5.11: radio-layer duplication/discard as mechanism analogue'}, reading_level: targeted, assumption: true}
+  measured_edgewarp_blocking_ms:
+    value: {carmap_baseline: [82.4,134.2,158.9], carmap_presync: [6.8,45.5,62.8], emp_baseline: [77,89,145], emp_presync: [0.04,28,59]}
+    unit: ms (mean blocking state migration per state profile)
+    source: &warp {url: 'https://arxiv.org/pdf/2412.10927', locator: 'EdgeWarp, §§6.3–6.4.2, Tables 4–5, preprint PDF pp. 10–11; SEC 2025 DOI 10.1145/3769102.3770610'}
+    reading_level: targeted
+    assumption: false
+  measured_industrial_process_downtime_ms: {value: {approx_median_mean: 0.2, reported_less_than: 1}, unit: ms, source: {url: 'https://arxiv.org/pdf/2203.12935', locator: 'Gundall et al., §VII-D and Fig. 4, industrial control process downtime; peer-reviewed ETFA 2022'}, reading_level: targeted, assumption: false, note: 'Process interruption during a prepared experiment. Complete migration with this approach takes substantially longer.'}
+  g3_break_ms: {value: 7, range: [0,0.5,7,28,45.5,62.8,82.5,159], unit: ms, source: *warp, reading_level: targeted, assumption: true, note: '7 ms rounds 6.8 ms to the 0.5 ms grid. Sensitivity rounds only where needed. CarMap/EMP mobility measurements are anchors for W_b, not timed XR catch-up releases. Report expired-in-break outcomes in the offered denominator.'}
+  g3_catchup_fps: {value: 120, range: [60,120,240,burst], unit: frames/s, source: *warp, reading_level: targeted, assumption: true, note: 'Pacer for previously generated unexpired frames; burst means infinity. Exact eligible frames come from release times, not W_b*fps rounded.'}
+  measured_smec_ar_inference_p95_ms: {value: [15.731,33.025,38.343,43.610], unit: ms by contention level 0/20/40/60, source: &smecar {url: 'https://github.com/smec-project/auto-evaluation/tree/ef885cf7ff5bc6d81555131c03fb09b16f6eb1f4/measurements/e2e-results-compute-contention/ar/Dallas', locator: 'shm_yolo logs, 7196 observations per level after warm-up; SMEC Appendix A.2 Fig. 25 and SYS5 smec_profile.json'}, reading_level: targeted, assumption: false, basis: calculation, note: 'Compute-time scale, neither queue waiting time nor depth of finished results. SMEC is a 30 fps, 100 ms request-response workload.'}
+  g4_sender_proxy_buffer_reference: {value: encoded_frame_accumulation_under_congestion, unit: mechanism, source: {url: 'https://www.usenix.org/system/files/conference/nsdi26/nsdi26spring_wang-jing_prepub.pdf', locator: 'Wang et al., NSDI 2026, §6.1 Adaptive frame synchronization and nested congestion control'}, reading_level: targeted, assumption: false, note: 'Cloud-gaming proxy egress buffer observed in production. No cutover queue-depth or release pacing measured for G4.'}
+  g4_hold_ms: {value: 20, range: [0,5,10,20,40,66.5], unit: ms, source: *smecar, reading_level: targeted, assumption: true, note: 'Hold completed old-replica outputs on egress during a finite pre-cutover window. The queue must accrue from generated results. The SMEC source gives magnitude context, not the egress timing.'}
+  g4_q_a_cap_frames: {value: 2, range: [0,1,2,4], unit: frames, source: *smecar, reading_level: targeted, assumption: true, note: 'This is an egress cap, not an initial backlog. Report realized Q_A at the cutover; 0–4 frames represent about 0–66.7 ms at source rate 60 fps (calculation).'}
+  g4_mu_a_fps: {value: 120, range: [90,120,240], unit: frames/s, source: *smecar, reading_level: targeted, assumption: true, note: 'Egress release after cutover, faster than 60 fps source. No finished-result drain measurement was located.'}
+
+scheduler:
+  srsran_dl_fairness_exponent: {value: 2.0, unit: exponent, source: {url: 'https://github.com/srsran/srsRAN_Project/blob/4bf1543936d062686d64c10724d2f27a9854f065/include/srsran/scheduler/config/scheduler_expert_config.h#L59-L65', locator: 'scheduler_expert_config.h:59–65; scheduler_time_qos.cpp:106–124 for rate/avg^beta'}, reading_level: targeted, assumption: false}
+  srsran_dl_ewma_alpha: {value: 0.01, unit: fraction per slot update, source: {url: 'https://github.com/srsran/srsRAN_Project/blob/4bf1543936d062686d64c10724d2f27a9854f065/lib/scheduler/policy/scheduler_time_qos.h#L58-L70', locator: 'scheduler_time_qos.h:58–70; .cpp:378–389 handles skipped slots through push_zeros'}, reading_level: targeted, assumption: false}
+  srsran_dl_ewma_efold_ms: {value: 49.7495812367, unit: ms at 30 kHz SCS, source: {url: 'https://github.com/srsran/srsRAN_Project/blob/4bf1543936d062686d64c10724d2f27a9854f065/lib/scheduler/policy/scheduler_time_qos.cpp#L378-L389', locator: 'scheduler_time_qos.cpp:378–389 and .h:62'}, reading_level: targeted, assumption: false, basis: 'calculation -0.5/log(1-0.01); not a fixed hard window'}
+  srsran_dl_buffer_aware: {value: true, unit: boolean, source: {url: 'https://github.com/srsran/srsRAN_Project/blob/4bf1543936d062686d64c10724d2f27a9854f065/lib/scheduler/policy/scheduler_time_qos.cpp#L281-L312', locator: 'scheduler_time_qos.cpp:281–312; intra_slice_scheduler.cpp:482–492 and 702–733; ue_cell_grid_allocator.cpp:137–150'}, reading_level: targeted, assumption: false}
+  oai_dl_fairness_exponent: {value: 1.0, unit: exponent, source: &oai_dl {url: 'https://github.com/OPENAIRINTERFACE/openairinterface5g/blob/62a0a27fb4172bf314f7e32a840c1b32b765bc43/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch.c#L582-L588', locator: 'gNB_scheduler_dlsch.c:582–588, 1-PRB TBS divided by EWMA with denominator floor'}, reading_level: targeted, assumption: false}
+  oai_dl_ewma_alpha: {value: 0.01, unit: fraction per DL scheduler call, source: {url: 'https://github.com/OPENAIRINTERFACE/openairinterface5g/blob/62a0a27fb4172bf314f7e32a840c1b32b765bc43/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch.c#L431-L457', locator: 'gNB_scheduler_dlsch.c:431–457 (0.001 is display only); :715–730 call site'}, reading_level: targeted, assumption: false}
+  oai_dl_ewma_efold_updates: {value: 99.4991624734, unit: DL scheduler calls, source: *oai_dl, reading_level: targeted, assumption: false, basis: 'calculation -1/log(1-0.01) from line 451; wall time depends on TDD call cadence'}
+  oai_dl_buffer_aware: {value: true, unit: boolean, source: {url: 'https://github.com/OPENAIRINTERFACE/openairinterface5g/blob/62a0a27fb4172bf314f7e32a840c1b32b765bc43/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch_default_policies.c#L185-L210', locator: 'gNB_scheduler_dlsch_default_policies.c:185–210 and 269–322, type-1 allocation sizes grants using pending bytes and redistributes excess'}, reading_level: targeted, assumption: false}
+  model_pf_fairness_exponent: {value: 2, range: [1,2], unit: exponent, source: {url: 'https://github.com/srsran/srsRAN_Project/blob/4bf1543936d062686d64c10724d2f27a9854f065/include/srsran/scheduler/config/scheduler_expert_config.h#L59-L65', locator: 'srsRAN default, model uses pure PF without QoS multipliers'}, reading_level: targeted, assumption: false}
+  model_pf_update_alpha: {value: 0.01, range: [0.001,0.005,0.01,0.02], unit: fraction per model slot, source: {url: 'https://github.com/srsran/srsRAN_Project/blob/4bf1543936d062686d64c10724d2f27a9854f065/lib/scheduler/policy/scheduler_time_qos.h#L58-L70', locator: 'srsRAN default and E4 tuning grid (assumption)'}, reading_level: targeted, assumption: true}
+
+load:
+  dl_prb_utilization_definition: {value: '100*DL_PRBs_used/DL_PRBs_available in the measurement interval', unit: percent, source: {url: 'https://www.etsi.org/deliver/etsi_ts/128500_128599/128552/18.11.00_60/ts_128552v181100p.pdf', locator: '§§5.1.1.2.1 and 5.1.1.2.3, DL total PRB usage and distribution'}, reading_level: targeted, assumption: false}
+  measured_prb_low_load_reference: {value: approximately_3_percent_density_peak, unit: percent, source: {url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13696700/', locator: 'Lehoczký et al. (2026), Tables 2 and 5, Technical Validation, Fig. 2(b), pooled 5G sector utilization at 15 min resolution'}, reading_level: targeted, assumption: false, basis: 'graphical reading, not a raw-data quantile or direction-specific n78 statistic'}
+  measured_dl_prb_precommercial_p95: {value: 3.70, unit: percent used DL PRBs, source: {url: 'https://fenix.tecnico.ulisboa.pt/downloadFile/1970719973968404/IST_ResumoAlargado_SaraRHenriques_81261.pdf', locator: 'Henriques, MSc extended summary, §VII and Fig. 10, observed pre-commercial DL cell; 14.99% is modeled'}, reading_level: targeted, assumption: false}
+  evaluation_utilization_bins: {value: {idle: [0,0], low: [0,15], light: [15,30], medium: [30,50]}, unit: percent physical resources assigned to UE-specific PDSCH/PUSCH, source: *ftp, reading_level: targeted, assumption: false, note: 'Annex A Table A-1; non-idle lower bounds are open. Evaluation categories, not observations.'}
+  offered_load_definition: {value: 'offered bytes before cutover / mean solo full-cell protected-UE capacity on a common no-cutover trace, same slot mask and PHY', range: [solo_protected_reference, per_ue_prb_demand_sensitivity], unit: fraction, source: {url: 'https://www.etsi.org/deliver/etsi_ts/128500_128599/128552/18.11.00_60/ts_128552v181100p.pdf', locator: '§5.1.1.2.3 defines the distinct observed PRB KPI; normalization specified here for PROBLEM_v1 §8'}, reading_level: targeted, assumption: true, note: 'Report both metrics. The reference is fixed before policy evaluation and includes UL zeros. For mixed channels the ratio is not utilization or a universal overload criterion.'}
+  e3_offered_load_sweep: {value: [0.5,0.6,0.7,0.8,0.9,1.0,1.1,1.2], range: [0.2,1.2], unit: fraction of reference capacity, source: *ftp, reading_level: targeted, assumption: true, note: '0.5–1.2 primary from PROBLEM_v1 exploration (including overload), optional separate low-load controls 0.2/0.35 if feasible with fixed XR traffic. Adjust added BE demand, do not distort the XR frame profile. Report unattainable cells.'}
+
+regimes:
+  common:
+    value:
+      band: n78
+      scs_khz: 30
+      carrier_ghz: 3.5
+      rank: 1
+      mcs_table: 1
+      rbg_configuration: 1
+      bwp_start_prb: 0
+      control_symbols: 2
+      dmrs_re_per_prb: 12
+      xoverhead_re_per_prb: 0
+      ut_height_m: 1.5
+      speed_mps: 0.8333333333
+      noise_figure_db: 9
+      ue_gain_dbi: 0
+      inr_db: 6
+      cqi_margin_db: 0
+      cqi_floor: 2
+      harq_enabled: false
+      max_packet_bytes: 1500
+      pf_beta: 2
+      pf_ewma_alpha: 0.01
+    range: {harq_enabled: [false,true], cqi_margin_db: [-3,0,3], inr_db: [-10,0,6,12]}
+    unit: mixed configuration
+    source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'Annex A (FR1 evaluation context); per-key radio and modelling evidence is in nr_cell, channel, xr, scheduler'}
+    reading_level: targeted
+    assumption: true
+  urban_micro_cg_g1:
+    value:
+      bandwidth_mhz: 40
+      prbs: 106
+      tdd: tdd_dddsu
+      channel: umi_nlos
+      bs_height_m: 10
+      eirp_dbm: 44
+      ue_distances_m: {protected: 100, competitor_pool: [120,85,135,95]}
+      protected: {profile: CG, bitrate_mbps: 30, fps: 60, release_deadline_ms: 15}
+      rival: {profile: CG, bitrate_mbps: 8, fps: 60, release_deadline_ms: 15, nominal_count: 1}
+      generator: G1
+      cutover: {delta_a_ms: 6, delta_b_ms: 3, other_ue_path_ms: 3}
+    range: {protected_distance_m: [60,150], rival_count: [1,2,3,4], delta_a_ms: [3,6,10], delta_b_ms: [0.5,1,3,6]}
+    unit: mixed configuration
+    source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'Table 5.4.1-1 and Annex A Tables A.1-1/A.1-3; transport scale TR 26.926 §6.4; path loss TR 38.901 Table 7.4.1-1'}
+    reading_level: targeted
+    assumption: true
+    note: 'Select rival distances in listed order as count grows. Geometry and the paired one-way delay are model assignments.'
+  urban_macro_vr_g3:
+    value:
+      bandwidth_mhz: 100
+      prbs: 273
+      tdd: tdd_7ds2u
+      channel: uma_nlos
+      bs_height_m: 25
+      eirp_dbm: 52
+      ue_distances_m: {protected: 250, competitor_pool: [180,225,275,210]}
+      protected: {profile: VR, bitrate_mbps: 45, fps: 60, release_deadline_ms: 10}
+      rival: {profile: CG, bitrate_mbps: 8, fps: 60, release_deadline_ms: 15, nominal_count: 2}
+      generator: G3
+      cutover: {path_ms: 3, break_ms: 7, catchup_fps: 120}
+    range: {protected_distance_m: [150,350], rival_count: [1,2,3,4], break_ms: [0,0.5,7,28,45.5,62.8,82.5,159], catchup_fps: [60,120,240,burst]}
+    unit: mixed configuration
+    source: {url: 'https://arxiv.org/pdf/2412.10927', locator: 'EdgeWarp Table 4 for interruption scale; TR 38.838 Table 5.3.1-1, TR 38.901 Table 7.4.1-1 and TS 38.521-1 Table A.3.3.1-1 for XR/radio'}
+    reading_level: targeted
+    assumption: true
+    note: 'Separate observed mobility-downtime scales from the unobserved XR release rule. Score packets expiring during the break as misses.'
+  n78_smec_tdd_cg_g2_g4:
+    value:
+      bandwidth_mhz: 80
+      prbs: 217
+      tdd: tdd_smec
+      channel: umi_los
+      bs_height_m: 10
+      eirp_dbm: 44
+      ue_distances_m: {protected: 80, competitor_pool: [95,110,125,140]}
+      protected: {profile: CG, bitrate_mbps: 30, fps: 60, release_deadline_ms: 15}
+      rival: {profile: VR, bitrate_mbps: 30, fps: 60, release_deadline_ms: 10, nominal_count: 2}
+      generators: [G2,G4]
+      cutover: {path_ms: 3, g2_overlap_ms: 5, g2_copies: 2, g4_hold_ms: 20, g4_q_cap_frames: 2, g4_release_fps: 120}
+    range: {protected_distance_m: [60,150], rival_count: [1,2,3,4], overlap_ms: [0,2.5,5,10,20], hold_ms: [0,5,10,20,40,66.5], q_cap_frames: [0,1,2,4], release_fps: [90,120,240]}
+    unit: mixed configuration
+    source: {url: 'https://www.usenix.org/system/files/nsdi26-zhang-xiao.pdf', locator: 'SMEC §7.1, 80 MHz testbed, plus pinned tdd_smec entry; TS 23.548 §6.3 for relocation, and SMEC App. A.2 only for a different AR compute workload'}
+    reading_level: targeted
+    assumption: true
+    note: 'Run G2 and G4 separately. This is a sensitivity-only testbed-timing family: the two EAS mechanisms and magnitudes are not calibrated.'

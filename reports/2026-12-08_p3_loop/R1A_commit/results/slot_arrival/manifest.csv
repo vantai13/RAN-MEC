@@ -1,0 +1,2 @@
+cell,region,mb,dynamic,gb_s,overhead,fps,budget,load,rivals,trigger,penalty,limit,dirty,update_hz,clock,engine,train,test,oracle
+2.3_0.041_1_5_90_10_0.9_1_mobility_5_50_uniform_50,source_anchored_scenario,2.3,0.041,1,5,90,10,0.9,1,mobility,5,50,uniform,50,arrival,slot,10,10,1

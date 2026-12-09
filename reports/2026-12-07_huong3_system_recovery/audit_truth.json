@@ -1,0 +1,155 @@
+{
+  "arm_episodes": 720,
+  "activation_by_arm": {
+    "stock_burst7": 65,
+    "immediate_burst7": 65,
+    "delay3_burst7": 65,
+    "stock": 0
+  },
+  "comparisons": {
+    "stock vs stock_burst7": {
+      "won": 0,
+      "lost": 0,
+      "pass_difference": 0.0,
+      "exact_p_one_sided": 1.0,
+      "old_reversals": 0,
+      "pairs_old_harmed": 0,
+      "old_recovered": 0,
+      "bg_delivered_delta": -227,
+      "bg_miss_delta": 37,
+      "bg_pairs_harmed": 32
+    },
+    "stock vs immediate_burst7": {
+      "won": 0,
+      "lost": 43,
+      "pass_difference": -0.2388888888888889,
+      "exact_p_one_sided": 1.0,
+      "old_reversals": 12,
+      "pairs_old_harmed": 6,
+      "old_recovered": 0,
+      "bg_delivered_delta": -810,
+      "bg_miss_delta": 142,
+      "bg_pairs_harmed": 33
+    },
+    "stock vs delay3_burst7": {
+      "won": 0,
+      "lost": 42,
+      "pass_difference": -0.23333333333333334,
+      "exact_p_one_sided": 1.0,
+      "old_reversals": 7,
+      "pairs_old_harmed": 6,
+      "old_recovered": 0,
+      "bg_delivered_delta": -808,
+      "bg_miss_delta": 142,
+      "bg_pairs_harmed": 34
+    },
+    "stock_burst7 vs stock": {
+      "won": 0,
+      "lost": 0,
+      "pass_difference": 0.0,
+      "exact_p_one_sided": 1.0,
+      "old_reversals": 0,
+      "pairs_old_harmed": 0,
+      "old_recovered": 0,
+      "bg_delivered_delta": 227,
+      "bg_miss_delta": -37,
+      "bg_pairs_harmed": 0
+    },
+    "stock_burst7 vs immediate_burst7": {
+      "won": 0,
+      "lost": 43,
+      "pass_difference": -0.2388888888888889,
+      "exact_p_one_sided": 1.0,
+      "old_reversals": 12,
+      "pairs_old_harmed": 6,
+      "old_recovered": 0,
+      "bg_delivered_delta": -583,
+      "bg_miss_delta": 105,
+      "bg_pairs_harmed": 33
+    },
+    "stock_burst7 vs delay3_burst7": {
+      "won": 0,
+      "lost": 42,
+      "pass_difference": -0.23333333333333334,
+      "exact_p_one_sided": 1.0,
+      "old_reversals": 7,
+      "pairs_old_harmed": 6,
+      "old_recovered": 0,
+      "bg_delivered_delta": -581,
+      "bg_miss_delta": 105,
+      "bg_pairs_harmed": 34
+    },
+    "immediate_burst7 vs stock": {
+      "won": 43,
+      "lost": 0,
+      "pass_difference": 0.2388888888888889,
+      "exact_p_one_sided": 1.1368683772161603e-13,
+      "old_reversals": 0,
+      "pairs_old_harmed": 0,
+      "old_recovered": 12,
+      "bg_delivered_delta": 810,
+      "bg_miss_delta": -142,
+      "bg_pairs_harmed": 0
+    },
+    "immediate_burst7 vs stock_burst7": {
+      "won": 43,
+      "lost": 0,
+      "pass_difference": 0.2388888888888889,
+      "exact_p_one_sided": 1.1368683772161603e-13,
+      "old_reversals": 0,
+      "pairs_old_harmed": 0,
+      "old_recovered": 12,
+      "bg_delivered_delta": 583,
+      "bg_miss_delta": -105,
+      "bg_pairs_harmed": 0
+    },
+    "immediate_burst7 vs delay3_burst7": {
+      "won": 1,
+      "lost": 0,
+      "pass_difference": 0.005555555555555556,
+      "exact_p_one_sided": 0.5,
+      "old_reversals": 0,
+      "pairs_old_harmed": 0,
+      "old_recovered": 5,
+      "bg_delivered_delta": 2,
+      "bg_miss_delta": 0,
+      "bg_pairs_harmed": 1
+    },
+    "delay3_burst7 vs stock": {
+      "won": 42,
+      "lost": 0,
+      "pass_difference": 0.23333333333333334,
+      "exact_p_one_sided": 2.2737367544323206e-13,
+      "old_reversals": 0,
+      "pairs_old_harmed": 0,
+      "old_recovered": 7,
+      "bg_delivered_delta": 808,
+      "bg_miss_delta": -142,
+      "bg_pairs_harmed": 0
+    },
+    "delay3_burst7 vs stock_burst7": {
+      "won": 42,
+      "lost": 0,
+      "pass_difference": 0.23333333333333334,
+      "exact_p_one_sided": 2.2737367544323206e-13,
+      "old_reversals": 0,
+      "pairs_old_harmed": 0,
+      "old_recovered": 7,
+      "bg_delivered_delta": 581,
+      "bg_miss_delta": -105,
+      "bg_pairs_harmed": 0
+    },
+    "delay3_burst7 vs immediate_burst7": {
+      "won": 0,
+      "lost": 1,
+      "pass_difference": -0.005555555555555556,
+      "exact_p_one_sided": 1.0,
+      "old_reversals": 5,
+      "pairs_old_harmed": 5,
+      "old_recovered": 0,
+      "bg_delivered_delta": -2,
+      "bg_miss_delta": 0,
+      "bg_pairs_harmed": 1
+    }
+  }
+}

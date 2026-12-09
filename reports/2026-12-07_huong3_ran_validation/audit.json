@@ -1,0 +1,54 @@
+{
+  "test": {
+    "checks": {
+      "approvals": 1920,
+      "labels": 240,
+      "eligible/1": 10056,
+      "eligible/0": 25800
+    },
+    "paired_safe_phase_then_flat": {
+      "11": 103
+    },
+    "unadjusted_score_cut_0.05_diagnostic": {
+      "grant/safe": 101,
+      "knn_simple/safe": 55,
+      "knn_telemetry/safe": 52,
+      "shadow_adjusted/safe": 98,
+      "shadow_flat/safe": 97,
+      "shadow_phase12/safe": 97,
+      "shadow_phase4/safe": 97,
+      "grant/unsafe": 5,
+      "shadow_adjusted/unsafe": 6,
+      "shadow_flat/unsafe": 6,
+      "shadow_phase12/unsafe": 6,
+      "shadow_phase4/unsafe": 6
+    }
+  },
+  "stress": {
+    "checks": {
+      "approvals": 768,
+      "labels": 96,
+      "eligible/1": 3312,
+      "eligible/0": 10944
+    },
+    "paired_safe_phase_then_flat": {
+      "11": 36
+    },
+    "unadjusted_score_cut_0.05_diagnostic": {
+      "grant/safe": 36,
+      "knn_simple/safe": 22,
+      "knn_telemetry/safe": 22,
+      "shadow_adjusted/safe": 36,
+      "shadow_flat/safe": 35,
+      "shadow_phase12/safe": 35,
+      "shadow_phase4/safe": 35,
+      "grant/unsafe": 7,
+      "shadow_adjusted/unsafe": 7,
+      "shadow_flat/unsafe": 7,
+      "shadow_phase12/unsafe": 7,
+      "shadow_phase4/unsafe": 7,
+      "knn_simple/unsafe": 1,
+      "knn_telemetry/unsafe": 1
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "calibration": {
+    "episodes": 240,
+    "ranks": {
+      "primary": 229,
+      "distance_le_360": 160
+    },
+    "match": true
+  }
+}

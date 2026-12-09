@@ -1,0 +1,159 @@
+{
+  "sha256": {
+    "2026-12-07_huong3_long_paper/holdout.jsonl": "6e0291e9c1b3a97507494b1f37388dbf1d6ffbe05ef231b4deee358b666ecdbc",
+    "2026-12-07_huong3_long_paper/holdout_allocation.jsonl": "1b51b0e3a5ea9c735209b48e5424c248a6905668040e44079289b50179139965",
+    "2026-12-07_huong3_long_paper/holdout_summary.json": "e685031336480697b3218dcf591f2a07135961581118ace442b7ce976f2da44b",
+    "2026-12-07_huong3_ran_validation/allocation_ceiling.json": "f3eab8ac566ce260ecd927e1e882da3829a7ac99fe642a6917aeb82499e58d94",
+    "2026-12-07_huong3_ran_validation/test_summary.json": "e230c81e88184f7066f49bcc5817721f37c04124e22790a756ab6672bdc8707f",
+    "2026-12-07_huong3_ran_validation/stress_summary.json": "c7cd07ca80ce9bc6760d5094683406d9f5e187d86fdd656031917181677f3e83",
+    "2026-12-07_huong3_ran_validation/calibration.json": "424cd7a28b18f208b013395688be362656568857e04d4f1fabae07f268a0439f",
+    "2026-12-07_huong3_ran_validation/v3_summary.json": "6e28aafd9830194684dd2c98603b6226be8c569b2eff76fc64592bc79e71027a",
+    "2026-12-07_huong3_ran_validation/test_decisions.csv": "a16a769ef3839047bcb901456d8533f02db3658ee68d48150f9eb0bded00659e"
+  },
+  "approved_pair_counts": {
+    "hybrid_vs_bucket_2_4": {
+      "11": 309,
+      "10": 13,
+      "01": 0,
+      "00": 228
+    },
+    "hybrid_2_4_vs_3_3": {
+      "11": 281,
+      "10": 41,
+      "01": 0,
+      "00": 228
+    },
+    "bucket_2_4_vs_3_3": {
+      "11": 269,
+      "10": 40,
+      "01": 3,
+      "00": 238
+    }
+  },
+  "family_safe_bucket_hybrid": {
+    "aligned": [
+      140,
+      98,
+      100
+    ],
+    "oscillation": [
+      159,
+      77,
+      80
+    ],
+    "service_lag": [
+      138,
+      76,
+      83
+    ],
+    "short_burst": [
+      113,
+      58,
+      59
+    ]
+  },
+  "both_compact_abstain_full_approves": 166,
+  "example": {
+    "id": 1,
+    "family": "aligned",
+    "count_floor": 150,
+    "realized_count": 175,
+    "true_miss": 0,
+    "bound_3_3": 24,
+    "bound_2_4": 3,
+    "offset": 0,
+    "marks": [
+      16,
+      27
+    ]
+  },
+  "epa_decisions": {
+    "goodput": {
+      "coverage_safe": 0.9805825242718447,
+      "false_approval_rate": 0.051094890510948905,
+      "false_approve": 7,
+      "safe": 103,
+      "supported_approvals": 108,
+      "true_approve": 101,
+      "unsafe": 137
+    },
+    "grant": {
+      "coverage_safe": 1.0,
+      "false_approval_rate": 0.11678832116788321,
+      "false_approve": 16,
+      "safe": 103,
+      "supported_approvals": 119,
+      "true_approve": 103,
+      "unsafe": 137
+    },
+    "knn_simple": {
+      "coverage_safe": 1.0,
+      "false_approval_rate": 0.072992700729927,
+      "false_approve": 10,
+      "safe": 103,
+      "supported_approvals": 113,
+      "true_approve": 103,
+      "unsafe": 137
+    },
+    "knn_telemetry": {
+      "coverage_safe": 1.0,
+      "false_approval_rate": 0.08029197080291971,
+      "false_approve": 11,
+      "safe": 103,
+      "supported_approvals": 114,
+      "true_approve": 103,
+      "unsafe": 137
+    },
+    "shadow_adjusted": {
+      "coverage_safe": 1.0,
+      "false_approval_rate": 0.08759124087591241,
+      "false_approve": 12,
+      "safe": 103,
+      "supported_approvals": 115,
+      "true_approve": 103,
+      "unsafe": 137
+    },
+    "shadow_flat": {
+      "coverage_safe": 1.0,
+      "false_approval_rate": 0.08029197080291971,
+      "false_approve": 11,
+      "safe": 103,
+      "supported_approvals": 114,
+      "true_approve": 103,
+      "unsafe": 137
+    },
+    "shadow_phase12": {
+      "coverage_safe": 1.0,
+      "false_approval_rate": 0.08029197080291971,
+      "false_approve": 11,
+      "safe": 103,
+      "supported_approvals": 114,
+      "true_approve": 103,
+      "unsafe": 137
+    },
+    "shadow_phase4": {
+      "coverage_safe": 1.0,
+      "false_approval_rate": 0.072992700729927,
+      "false_approve": 10,
+      "safe": 103,
+      "supported_approvals": 113,
+      "true_approve": 103,
+      "unsafe": 137
+    }
+  },
+  "decision_recount": [
+    [
+      101,
+      7
+    ],
+    [
+      103,
+      11
+    ],
+    [
+      103,
+      10
+    ]
+  ],
+  "tolerance_rank": 226
+}

@@ -1,0 +1,5 @@
+d88e0d86d0075e1a4342bedc95556cb5165d78a44a107c7e9958f24f40488bb6  ../../2026-12-07_huong3_sys1/experiment/reserved.cc
+fd585eb0d287a531634c44a64ce4de08616b2fa48613fb9356c70efdecefd136  ../../2026-12-07_huong3_sys1/experiment/summary.json
+5661dbf1f0d44818673584de70809457f2aacb712237f20b2a021617fa3f96c1  /home/vantai/research/simulators/ns-3-dev/build/lib/libns3.47-lte-default.so
+8c61ecdbf0fc7faa7cac2491a2d1f2038cd884ebecc6eae79436c922dfd053a4  /home/vantai/research/simulators/ns-3-dev/src/lte/model/fading-traces/fading_trace_EPA_3kmph.fad
+22ea331d2e77d1e1790df96003378cace72c8cbee50b666989e06b5979077aca  /home/vantai/research/simulators/ns-3-dev/src/lte/model/fading-traces/fading_trace_EVA_60kmph.fad

@@ -1,0 +1,214 @@
+{
+ "mac_confirm": {
+  "radio3_now": {
+   "n": 108,
+   "compliant": 53,
+   "misses": 7473,
+   "declined": 252,
+   "offered": 23328,
+   "inherited_reversal": 0,
+   "inherited_recovery": 0,
+   "competing_reversal": 0,
+   "competing_recovery": 0,
+   "post_switch_cohort_reversal": 0,
+   "gained_vs_incumbent": 0,
+   "lost_vs_incumbent": 0,
+   "bg_late": 11523,
+   "bg_n": 22896,
+   "bg_rx": 21950,
+   "gate_open": 36,
+   "compliant_gate_open": 14,
+   "first_loan_median": null,
+   "first_loan_n": 0,
+   "first_before_last_burst": 0,
+   "request_bytes_min": 0,
+   "request_bytes_max": 0,
+   "prb_protected": 127150,
+   "prb_competing": 124850
+  },
+  "ack1000_g4_r16": {
+   "n": 108,
+   "compliant": 56,
+   "misses": 6888,
+   "declined": 252,
+   "offered": 23328,
+   "inherited_reversal": 0,
+   "inherited_recovery": 0,
+   "competing_reversal": 0,
+   "competing_recovery": 0,
+   "post_switch_cohort_reversal": 0,
+   "gained_vs_incumbent": 3,
+   "lost_vs_incumbent": 0,
+   "bg_late": 11523,
+   "bg_n": 22896,
+   "bg_rx": 21950,
+   "gate_open": 36,
+   "compliant_gate_open": 17,
+   "first_loan_median": 345.5,
+   "first_loan_n": 36,
+   "first_before_last_burst": 8,
+   "request_bytes_min": 280,
+   "request_bytes_max": 496,
+   "prb_protected": 130498,
+   "prb_competing": 121502
+  },
+  "mac0_g4": {
+   "n": 108,
+   "compliant": 56,
+   "misses": 6740,
+   "declined": 252,
+   "offered": 23328,
+   "inherited_reversal": 0,
+   "inherited_recovery": 0,
+   "competing_reversal": 0,
+   "competing_recovery": 0,
+   "post_switch_cohort_reversal": 0,
+   "gained_vs_incumbent": 3,
+   "lost_vs_incumbent": 0,
+   "bg_late": 11523,
+   "bg_n": 22896,
+   "bg_rx": 21950,
+   "gate_open": 36,
+   "compliant_gate_open": 17,
+   "first_loan_median": 342.0,
+   "first_loan_n": 36,
+   "first_before_last_burst": 16,
+   "request_bytes_min": 0,
+   "request_bytes_max": 0,
+   "prb_protected": 131026,
+   "prb_competing": 120974
+  },
+  "mac2000_g4": {
+   "n": 108,
+   "compliant": 56,
+   "misses": 6865,
+   "declined": 252,
+   "offered": 23328,
+   "inherited_reversal": 0,
+   "inherited_recovery": 0,
+   "competing_reversal": 0,
+   "competing_recovery": 0,
+   "post_switch_cohort_reversal": 0,
+   "gained_vs_incumbent": 3,
+   "lost_vs_incumbent": 0,
+   "bg_late": 11523,
+   "bg_n": 22896,
+   "bg_rx": 21950,
+   "gate_open": 36,
+   "compliant_gate_open": 17,
+   "first_loan_median": 344.0,
+   "first_loan_n": 36,
+   "first_before_last_burst": 9,
+   "request_bytes_min": 0,
+   "request_bytes_max": 0,
+   "prb_protected": 130654,
+   "prb_competing": 121346
+  },
+  "_ack_vs_incumbent_label_changes": [
+   {
+    "id": 50,
+    "meta": {
+     "distance": 360,
+     "background": 0,
+     "prefill": 2,
+     "rate": 4,
+     "run": 926050
+    },
+    "inc_late": 13,
+    "ack_late": 7,
+    "offered": 216,
+    "post_new_late": 0,
+    "post_recovered": 6
+   },
+   {
+    "id": 85,
+    "meta": {
+     "distance": 650,
+     "background": 0,
+     "prefill": 2,
+     "rate": 3,
+     "run": 926085
+    },
+    "inc_late": 23,
+    "ack_late": 8,
+    "offered": 168,
+    "post_new_late": 0,
+    "post_recovered": 15
+   },
+   {
+    "id": 87,
+    "meta": {
+     "distance": 650,
+     "background": 0,
+     "prefill": 2,
+     "rate": 4,
+     "run": 926087
+    },
+    "inc_late": 141,
+    "ack_late": 7,
+    "offered": 216,
+    "post_new_late": 0,
+    "post_recovered": 134
+   }
+  ],
+  "_strata_compliant": {
+   "radio3_now": {
+    "rate3": 30,
+    "d120": 24,
+    "bg0": 26,
+    "pre0": 20,
+    "rate4": 23,
+    "rate5": 0,
+    "pre1": 19,
+    "pre2": 14,
+    "bg1": 27,
+    "d360": 21,
+    "d650": 8
+   },
+   "ack1000_g4_r16": {
+    "rate3": 31,
+    "d120": 24,
+    "bg0": 29,
+    "pre0": 20,
+    "rate4": 25,
+    "rate5": 0,
+    "pre1": 19,
+    "pre2": 17,
+    "bg1": 27,
+    "d360": 22,
+    "d650": 10
+   }
+  },
+  "_incumbent_protected_tbs_by_distance": {
+   "120": {
+    "n": 1722,
+    "mean": 2253.951219512195,
+    "median": 2196.0
+   },
+   "360": {
+    "n": 1712,
+    "mean": 2254.0689252336447,
+    "median": 2196.0
+   },
+   "650": {
+    "n": 1627,
+    "mean": 2244.567916410572,
+    "median": 2196
+   }
+  },
+  "_incumbent_protected_prb_by_distance": {
+   "120": {
+    "mean": 24.613240418118465,
+    "median": 24.0
+   },
+   "360": {
+    "mean": 24.614485981308412,
+    "median": 24.0
+   },
+   "650": {
+    "mean": 24.602335586969883,
+    "median": 24
+   }
+  }
+ }
+}

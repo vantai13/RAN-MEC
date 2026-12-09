@@ -1,0 +1,151 @@
+{
+  "semantic_model": "two inherited packets, integer deadlines 1..4, reassembly times 0..5 or missing, first action 1..6, skew in {-1,0,+1}",
+  "exhaustive": {
+    "common_prefix_pairs": 44128,
+    "valid_reply_checks": 26647,
+    "action_at_deadline_checks": 2049,
+    "expiry_checks": 5774,
+    "late_or_lost_reply_checks": 5774,
+    "violations": 0
+  },
+  "counterexamples": [
+    {
+      "removed_assumption": "expiry without sufficient clock-skew allowance",
+      "deadlines": [
+        4
+      ],
+      "incumbent_completions": [
+        4
+      ],
+      "changed_completions": [
+        5
+      ],
+      "action_time": 3,
+      "common_strict_prefix": true,
+      "incumbent_on_time": [
+        true
+      ],
+      "changed_on_time": [
+        false
+      ]
+    },
+    {
+      "removed_assumption": "stale or cross-epoch reply accepted",
+      "deadlines": [
+        4
+      ],
+      "incumbent_completions": [
+        4
+      ],
+      "changed_completions": [
+        null
+      ],
+      "action_time": 3,
+      "common_strict_prefix": true,
+      "incumbent_on_time": [
+        true
+      ],
+      "changed_on_time": [
+        false
+      ]
+    },
+    {
+      "removed_assumption": "request omits an inherited admitted packet",
+      "deadlines": [
+        4,
+        4
+      ],
+      "incumbent_completions": [
+        2,
+        4
+      ],
+      "changed_completions": [
+        2,
+        5
+      ],
+      "action_time": 3,
+      "common_strict_prefix": true,
+      "incumbent_on_time": [
+        true,
+        true
+      ],
+      "changed_on_time": [
+        true,
+        false
+      ]
+    },
+    {
+      "removed_assumption": "earlier data-path change already altered classification",
+      "deadlines": [
+        3
+      ],
+      "incumbent_completions": [
+        3
+      ],
+      "changed_completions": [
+        5
+      ],
+      "action_time": 4,
+      "common_strict_prefix": false,
+      "incumbent_on_time": [
+        true
+      ],
+      "changed_on_time": [
+        false
+      ]
+    },
+    {
+      "removed_assumption": "expiry at equality before boundary reassembly",
+      "deadlines": [
+        4
+      ],
+      "incumbent_completions": [
+        4
+      ],
+      "changed_completions": [
+        5
+      ],
+      "action_time": 4,
+      "common_strict_prefix": true,
+      "incumbent_on_time": [
+        true
+      ],
+      "changed_on_time": [
+        false
+      ]
+    }
+  ],
+  "reply_state_machine": {
+    "gate_state_checks": 15360,
+    "violations": 0
+  },
+  "round_trip_net_effect_in_this_model": {
+    "same_epoch_duplicate": "no state transition after first acceptance",
+    "stale_reply": "rejected by epoch and request binding",
+    "lost_reply": "local expiry remains valid under its own clock bound"
+  },
+  "raw_v07": {
+    "truth_epa": {
+      "independent_baselines": 162,
+      "feedback_trace_checks": 486,
+      "request_count_consistent_with_admitted_ids": 486,
+      "reply_prerequisite_checks": 23910,
+      "first_enabled_request_checks": 162,
+      "prefix_checks_at_first_enabled_request_or_end": 486,
+      "inherited_id_outcome_comparisons": 86766,
+      "inherited_status_changes": 0,
+      "inherited_reversals": 0
+    },
+    "truth_eva": {
+      "independent_baselines": 162,
+      "feedback_trace_checks": 486,
+      "request_count_consistent_with_admitted_ids": 486,
+      "reply_prerequisite_checks": 23946,
+      "first_enabled_request_checks": 162,
+      "prefix_checks_at_first_enabled_request_or_end": 486,
+      "inherited_id_outcome_comparisons": 86802,
+      "inherited_status_changes": 0,
+      "inherited_reversals": 0
+    }
+  }
+}

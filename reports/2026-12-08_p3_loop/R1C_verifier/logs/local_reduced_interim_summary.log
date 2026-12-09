@@ -1,0 +1,12 @@
+loss timing unordered H<0.5 9 / 32 loss cells 0 oracle qualifies 0
+loss procedure unordered H<0.5 4 / 4 loss cells 0 oracle qualifies 0
+loss procedure in_order H<0.5 4 / 4 loss cells 0 oracle qualifies 0
+loss_charged timing unordered H<0.5 9 / 32 loss cells 0 oracle qualifies 0
+loss_charged procedure unordered H<0.5 4 / 4 loss cells 0 oracle qualifies 0
+loss_charged procedure in_order H<0.5 4 / 4 loss cells 0 oracle qualifies 0
+m10_lookback_loss timing unordered H<0.5 9 / 32 loss cells 0 oracle qualifies 0
+m10_lookback_loss procedure unordered H<0.5 4 / 4 loss cells 0 oracle qualifies 0
+m10_lookback_loss procedure in_order H<0.5 4 / 4 loss cells 0 oracle qualifies 0
+trigger_window_loss timing unordered H<0.5 32 / 32 loss cells 0 oracle qualifies 0
+trigger_window_loss procedure unordered H<0.5 4 / 4 loss cells 0 oracle qualifies 0
+trigger_window_loss procedure in_order H<0.5 4 / 4 loss cells 0 oracle qualifies 0

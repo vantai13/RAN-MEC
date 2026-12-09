@@ -1,0 +1,11 @@
+('distance', 120) {'n': 80, 'zero_floor_rank': 1, 'invalid_k1': 1, 'invalid_l3': 2}
+('distance', 360) {'n': 87, 'zero_floor_rank': 12, 'invalid_k1': 12, 'invalid_l3': 13}
+('distance', 650) {'n': 73, 'zero_floor_rank': 25, 'invalid_k1': 25, 'invalid_l3': 26}
+('prefill', 0) {'n': 87, 'zero_floor_rank': 12, 'invalid_k1': 12, 'invalid_l3': 12}
+('prefill', 1) {'n': 66, 'zero_floor_rank': 11, 'invalid_k1': 11, 'invalid_l3': 11}
+('prefill', 2) {'n': 87, 'zero_floor_rank': 15, 'invalid_k1': 15, 'invalid_l3': 18}
+('rate', 1) {'n': 67, 'zero_floor_rank': 10, 'invalid_k1': 10, 'invalid_l3': 12}
+('rate', 4) {'n': 86, 'zero_floor_rank': 10, 'invalid_k1': 10, 'invalid_l3': 11}
+('rate', 7) {'n': 87, 'zero_floor_rank': 18, 'invalid_k1': 18, 'invalid_l3': 18}
+episode failures {'floor': 38, 'tail': 41, 'zero_choice': 38}
+top issues Counter()

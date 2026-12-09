@@ -1,0 +1,60 @@
+[
+  {
+    "id": 0,
+    "ns3_run": 736000,
+    "command": [
+      "/home/vantai/brainstorm_idea/r2/reports/2026-12-07_huong3_sys2_loop/telemetry/ue_ceiling/native",
+      "--distance=120",
+      "--rate=4",
+      "--background=0",
+      "--prefill=0",
+      "--shared=0",
+      "--bandwidth=25",
+      "--phyErrors=1",
+      "--harq=1",
+      "--scheduler=rr",
+      "--run=736000",
+      "--rngSeed=742206",
+      "--fading=/home/vantai/research/simulators/ns-3-dev/src/lte/model/fading-traces/fading_trace_EPA_3kmph.fad",
+      "--ueMetricsPath=/home/vantai/brainstorm_idea/r2/reports/2026-12-07_huong3_sys2_loop/telemetry/ue_ceiling/pilot/000.telemetry.csv"
+    ],
+    "stdout_verified": true,
+    "original_stdout_sha256": "2c96153483a4a89b68d7d8a0f3ee9d437480e196cede688e738b176211903855",
+    "stdout_sha256": "2c96153483a4a89b68d7d8a0f3ee9d437480e196cede688e738b176211903855",
+    "telemetry": "000.telemetry.csv",
+    "telemetry_sha256": "3957b4711e448afe2097cee52efdd059b37587280b3c40cecca27b2805b1fe53",
+    "rows": 80,
+    "first_ns": 230214285,
+    "last_ns": 309214285,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "id": 1,
+    "ns3_run": 736001,
+    "command": [
+      "/home/vantai/brainstorm_idea/r2/reports/2026-12-07_huong3_sys2_loop/telemetry/ue_ceiling/native",
+      "--distance=650",
+      "--rate=7",
+      "--background=0",
+      "--prefill=2",
+      "--shared=0",
+      "--bandwidth=25",
+      "--phyErrors=1",
+      "--harq=1",
+      "--scheduler=rr",
+      "--run=736001",
+      "--rngSeed=742206",
+      "--fading=/home/vantai/research/simulators/ns-3-dev/src/lte/model/fading-traces/fading_trace_EPA_3kmph.fad",
+      "--ueMetricsPath=/home/vantai/brainstorm_idea/r2/reports/2026-12-07_huong3_sys2_loop/telemetry/ue_ceiling/pilot/001.telemetry.csv"
+    ],
+    "stdout_verified": true,
+    "original_stdout_sha256": "4f0e4c6b043b67150dea91c5ddfc0471d0b99d0e461b5d5d082a02c8a7d7119d",
+    "stdout_sha256": "4f0e4c6b043b67150dea91c5ddfc0471d0b99d0e461b5d5d082a02c8a7d7119d",
+    "telemetry": "001.telemetry.csv",
+    "telemetry_sha256": "e857525f3e908c8e43819cd2d35df7cbd47422a33c2bee2560f8225342a10343",
+    "rows": 80,
+    "first_ns": 230214285,
+    "last_ns": 309214285,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

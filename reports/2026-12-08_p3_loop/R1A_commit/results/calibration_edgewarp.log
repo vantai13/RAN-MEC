@@ -1,0 +1,7 @@
+{'size_mb': 2.3, 'dynamic_fraction': 0.041, 'phase': 'reactive', 'fit': True, 'observed_ms': 82.4, 'fitted_ms': 82.4, 'error_ms': 0.0}
+{'size_mb': 2.3, 'dynamic_fraction': 0.041, 'phase': 'presync', 'fit': True, 'observed_ms': 6.8, 'fitted_ms': 6.8, 'error_ms': 0.0}
+{'size_mb': 4.3, 'dynamic_fraction': 0.471, 'phase': 'reactive', 'fit': False, 'observed_ms': 134.2, 'fitted_ms': 150.9496667724532, 'error_ms': 16.749666772453224}
+{'size_mb': 4.3, 'dynamic_fraction': 0.471, 'phase': 'presync', 'fit': False, 'observed_ms': 45.5, 'fitted_ms': 72.98470326880356, 'error_ms': 27.484703268803557}
+{'size_mb': 5.4, 'dynamic_fraction': 0.573, 'phase': 'reactive', 'fit': False, 'observed_ms': 158.9, 'fitted_ms': 188.6519834973025, 'error_ms': 29.75198349730249}
+{'size_mb': 5.4, 'dynamic_fraction': 0.573, 'phase': 'presync', 'fit': False, 'observed_ms': 62.8, 'fitted_ms': 109.62107267534117, 'error_ms': 46.82107267534117}
+fitted_BW_Gb_s 0.23340740740740737 fitted_overhead_ms 3.5678832116788315

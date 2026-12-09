@@ -1,0 +1,114 @@
+{
+  "source_sha256": {
+    "test_summary.json": "e230c81e88184f7066f49bcc5817721f37c04124e22790a756ab6672bdc8707f",
+    "stress_summary.json": "c7cd07ca80ce9bc6760d5094683406d9f5e187d86fdd656031917181677f3e83",
+    "v2_summary.json": "89a48b3331c2f5b64273cb929afea20abf85c0afaf0f8bfc17368b1fcc53cf58",
+    "v3_summary.json": "6e28aafd9830194684dd2c98603b6226be8c569b2eff76fc64592bc79e71027a"
+  },
+  "bounds": {
+    "1": {
+      "EPA retained": 0.0,
+      "EPA violations": 0.0,
+      "EVA retained": 0.0,
+      "EVA violations": 0.0
+    },
+    "4": {
+      "EPA retained": 1.0324232081911264,
+      "EPA violations": 0.0,
+      "EVA retained": 0.589041095890411,
+      "EVA violations": 0.0
+    },
+    "8": {
+      "EPA retained": 32.95221843003413,
+      "EPA violations": 7.291666666666667,
+      "EVA retained": 33.50684931506849,
+      "EVA violations": 18.333333333333332
+    },
+    "12": {
+      "EPA retained": 76.919795221843,
+      "EPA violations": 13.541666666666666,
+      "EVA retained": 76.60273972602741,
+      "EVA violations": 20.0
+    }
+  },
+  "trials": [
+    [
+      "V2 additive",
+      {
+        "episodes_violating_floor": 30,
+        "observed_violation_rate": 0.16666666666666666,
+        "probe_count": 180,
+        "q": 5.0,
+        "received_packets": 21898,
+        "retained_packets": 14268,
+        "retained_share": 0.6515663530916065,
+        "zero_floor_episodes": 0
+      }
+    ],
+    [
+      "V2 scaled",
+      {
+        "episodes_violating_floor": 30,
+        "observed_violation_rate": 0.16666666666666666,
+        "probe_count": 180,
+        "q": 2.0,
+        "received_packets": 21898,
+        "retained_packets": 15158,
+        "retained_share": 0.6922093341857704,
+        "zero_floor_episodes": 0
+      }
+    ],
+    [
+      "V3 additive, marginal",
+      {
+        "episodes_violating_floor": 21,
+        "observed_violation_rate": 0.0875,
+        "probe_count": 240,
+        "q": 8.333333333333332,
+        "received_packets": 29188,
+        "retained_packets": 12762,
+        "retained_share": 0.43723447992325615,
+        "zero_floor_episodes": 0
+      }
+    ],
+    [
+      "V3 scaled, marginal",
+      {
+        "episodes_violating_floor": 19,
+        "observed_violation_rate": 0.07916666666666666,
+        "probe_count": 240,
+        "q": 5.0,
+        "received_packets": 29188,
+        "retained_packets": 14588,
+        "retained_share": 0.49979443606961765,
+        "zero_floor_episodes": 0
+      }
+    ],
+    [
+      "V3 additive, tolerance",
+      {
+        "episodes_violating_floor": 11,
+        "observed_violation_rate": 0.04583333333333333,
+        "probe_count": 240,
+        "q": 10.166666666666668,
+        "received_packets": 29188,
+        "retained_packets": 9595,
+        "retained_share": 0.32873098533643963,
+        "zero_floor_episodes": 0
+      }
+    ],
+    [
+      "V3 scaled, tolerance",
+      {
+        "episodes_violating_floor": 14,
+        "observed_violation_rate": 0.058333333333333334,
+        "probe_count": 240,
+        "q": 8.0,
+        "received_packets": 29188,
+        "retained_packets": 9574,
+        "retained_share": 0.3280115115801014,
+        "zero_floor_episodes": 0
+      }
+    ]
+  ]
+}

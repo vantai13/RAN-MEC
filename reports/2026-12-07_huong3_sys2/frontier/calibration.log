@@ -1,0 +1,2 @@
+{"primary": {"n": 240, "rank": 229, "chosen_index": 7, "pair": [0, 11], "histogram": {"0": 198, "7": 38, "4": 3, "1": 1}}, "distance_le_360": {"n": 167, "rank": 160, "chosen_index": 7, "pair": [0, 11], "histogram": {"0": 152, "7": 13, "4": 2}}}
+wall=2.63 cpu=100%

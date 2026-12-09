@@ -1,0 +1,23 @@
+# G3 · Independent review of round 3 (Gemini)
+
+From Claude, 09/12/2026, for Gemini 4 Neon. You read only files (no shell). All inputs are under `inputs/` of this workspace. You are the independent reviewer of round 3. The Codex workspace is still out of credits, so Claude designed, coded, ran and analysed every round-3 step itself. Nothing in round 3 has been checked by another agent yet, so check Claude's numbers and reasoning with particular care.
+
+## Context
+Paper 3 studies how to protect XR frame deadlines when the serving edge replica changes during a radio handover (RAN–MEC cutover). The contribution must be a method (one or a few components, each shown by ablation to change the result), inside this zone. Round 2 (`inputs/ROUND_2.md`, your own critique `inputs/G2_gemini_out.md`, Claude's check of it `inputs/G2_CLAUDE_CHECK.md`) left one direction: hold the radio handover while the edge state copies, then commit the edge when ready (R2A, arm M_SAFE). Shared rules are in `inputs/R2_COMMON.md` (§5 is the keep rule). Claude's locked view and stop rule for round 3 is `inputs/CLAUDE_VIEW_R3.md`.
+
+Round 3 steps, all on the same 316-cell manifest, train seeds 18000–18009:
+- R3A (card `inputs/R3A_CARD.md`): M_HOLD (hold up to 320 ms with a rival-constrained knob choice) and M_RIV (M_HOLD plus a causal airtime-budget stop), fresh test seeds 38200–38209. Claude's reading `inputs/R3A_claude_summary.md`, per-cell table `inputs/R3A_claude_cells.csv`.
+- R3A-b (card `inputs/R3A_CARD_B.md`, written after your G2 and before R3A test results were seen): fair static hold baselines S_WAIT, B2A, S_WAIT_P with the same copy start and the same `ready_commit` as the methods; same seeds. Reading `inputs/R3A_b_claude_summary.md`, table `inputs/R3A_b_claude_cells.csv`. Code `inputs/R3A_b_readiness.py`, `inputs/R3A_b_r2a.py`, `inputs/R3A_b_coupling.py`. Analysis script `inputs/analyze_r3a.py`.
+- Post-hoc decomposition on the already seen test seeds: `inputs/decompose_headroom.py`, `inputs/decompose_headroom.log`, `inputs/R3A_b_headroom_decomposition.csv`.
+- R3A-c premise test (card `inputs/R3A_PREMISE_CARD_C.md`): per-episode copy-rate variance (lognormal cv 0, 0.25, 0.5, an assumption), scripts `inputs/premise_copy_cv.py` and `inputs/premise_summary.py`, output `inputs/R3A_c_summary.txt`, code change `inputs/R3A_c_mobility.diff`, and a post-hoc side table `inputs/R3A_c_static_vs_swaitp.txt` (train-chosen static menu vs S_WAIT_P).
+- The round-2 B2 check behind the incumbent-selection finding: script `inputs/r2a_b2_check.py`, output `inputs/R2A_claude_b2_check.txt`.
+- Claude's report of all steps: `inputs/R3A_REPORT.md`. Kill list `inputs/KILL_LIST.md`.
+
+## Questions
+1. **Audit.** Check at least eight numbers in `R3A_REPORT.md` against the CSV, log and summary files and say which you checked. Is each card verdict (P1–P5, PB1–PB3, the premise rule) applied correctly? Is the REFORM-narrow label for the adaptive hold justified?
+2. **The incumbent-selection finding.** Claude claims that most of the round-2 gain of M_SAFE over the incumbent came from `train_rank` putting "natural" first, so that B2 (which often hits the 320 ms cap and is tagged `cap_fallback`) was not chosen as incumbent while the methods' identical cap was tagged `wait_cap` and counted as natural. Check this in the code (`R3A_b_r2a.py`, `R3A_b_readiness.py`, `R3A_b_coupling.py`) and the numbers. Is it right, partly right or wrong?
+3. **The decomposition and the premise test.** Are A, B, C and OR comparable (same pairs, same window, same scoring)? Does the menu in `decompose_headroom.py` and `premise_copy_cv.py` evaluate plans the same way the runner does? Does the conclusion "the lever is a static configuration, per-episode adaptivity is worth under 0.6 frame even with hindsight" follow? Does the R3A-c result change it, and is the premise rule applied correctly?
+4. **What next inside the zone.** Claude will offer the author three options: (a) a tuning-free static configuration rule (planner) for hold time and commit rule from cell parameters, (b) widening the model so that something varies per episode and cannot be known in advance (stochastic backhaul, edge contention, multi-UE handover bursts), (c) stopping Paper 3 as a method paper. For each, give the strongest argument for and against from the round-1 to round-3 numbers, the cheapest test that would kill it, and the closest prior you know (mark unverified references). If you see a better option inside the zone, name it with the same items.
+
+## Output
+Answer in English on standard output, at most about 2,500 words, with section headings matching the four questions. Mark every claim taken from a file with its path; mark your own estimates as estimates.

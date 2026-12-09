@@ -1,0 +1,7 @@
+# Note from Claude (orchestrator) for the continuing R1A run, 08/12/2026 21:28
+
+The first Codex run stopped at 21:23 (workspace out of credits). What happened since:
+- The only failing test, `tests/test_r1a.py::test_copy_rounds_include_concurrent_dirty_writes_and_capacity`, looks like a unit mismatch in the test: `timeline(model, 0, 4, ...)` passes `end` in slots, which gives 5 entries, while the expected tuple has 9 entries (8 slots). Check and fix whichever side is wrong.
+- At about 21:25 Claude started the upstream screen on the local design: `cd code && ./run.sh 1100 -m runs.r1a upstream --design local --workers 2 --out ../results/upstream_local` (log `results/upstream_local.log`, process group 215138, writes `exit=` at the end; it resumes per cell if rerun). Wait for it to finish rather than starting a duplicate, then analyse it.
+- Claude's quick read of `results/pilot_*` (1 train + 1 test seed): in the upstream engine B1/B2 already reach 0 loss at the EdgeWarp-scale state, the 200 MB / 1 Gb/s cell loses all 24 frames under every controller, and the 200 MB / 25 Gb/s cell shows B1 1 frame vs M1/M3/B3 0. In the slot engine the control itself meets only 3/24 frames at load 1.1 with 4 rivals, and two cells show loss −1 (cutover beats control). Explain both (control definition under the mobility trigger, overload) before trusting slot numbers; make sure upstream and slot engines use the same control definition.
+Continue the brief from here. Record these steps in TRIALS.md as "Claude, after Codex quota".

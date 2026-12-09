@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\tikzset{block/.style={draw,rounded corners=2pt,align=center,minimum width=3.05cm,minimum height=9mm}, path/.style={thick,->}}
+\node[block,fill=blue!9] (edge) at (0,0) {MEC replicas\\Fixed packet releases};
+\node[block,fill=blue!9] (ran) at (5.15,0) {RAN scheduler\\Protected and competing queues};
+\node[block,fill=blue!9] (ue) at (10.35,0) {Receiver\\Packet reassembly};
+\node[block,fill=green!11] (control) at (5.15,-2.15) {Cutover controller\\Route commit and loan gate};
+\draw[path] (edge.east) -- node[above] {Active route} (ran.west);
+\draw[path] (ran.east) -- node[above] {Downlink} (ue.west);
+\draw[path] (edge.south) |- node[near start,left,align=center] {Plan and inherited\\identifiers} (control.west);
+\draw[path] ([xshift=-6mm]ran.south) -- node[left] {Queue report} ([xshift=-6mm]control.north);
+\draw[path] ([xshift=6mm]control.north) -- node[right] {RBG loan} ([xshift=6mm]ran.south);
+\draw[path] (ue.south) |- node[near start,right,align=center] {Retirement\\notice} (control.east);
+\end{tikzpicture}

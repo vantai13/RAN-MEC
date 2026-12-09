@@ -1,0 +1,2 @@
+PASS 12 pages, vector Fig. 1 on page 2, all expected labels, 10 references, no LaTeX layout warnings
+PASS v03 comparison: the LaTeX source diff is the Fig. 1 path

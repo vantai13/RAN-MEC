@@ -1,0 +1,160 @@
+{
+  "source_sha256": {
+    "holdout_summary.json": "e685031336480697b3218dcf591f2a07135961581118ace442b7ce976f2da44b",
+    "holdout_allocation.jsonl": "1b51b0e3a5ea9c735209b48e5424c248a6905668040e44079289b50179139965"
+  },
+  "symmetric": {
+    "slot": [
+      [
+        64,
+        6.909090909090909
+      ],
+      [
+        80,
+        8.545454545454545
+      ],
+      [
+        96,
+        9.636363636363637
+      ]
+    ],
+    "segment": [
+      [
+        64,
+        11.636363636363637
+      ],
+      [
+        80,
+        17.09090909090909
+      ],
+      [
+        96,
+        23.272727272727273
+      ]
+    ],
+    "bucket": [
+      [
+        64,
+        49.45454545454545
+      ],
+      [
+        80,
+        64.0
+      ],
+      [
+        96,
+        67.63636363636364
+      ]
+    ],
+    "hybrid": [
+      [
+        64,
+        51.09090909090909
+      ],
+      [
+        80,
+        65.0909090909091
+      ],
+      [
+        96,
+        68.54545454545455
+      ]
+    ],
+    "full": [
+      [
+        64,
+        88.72727272727273
+      ],
+      [
+        80,
+        88.72727272727273
+      ],
+      [
+        96,
+        88.72727272727273
+      ]
+    ]
+  },
+  "frozen": {
+    "aligned/bucket": [
+      98,
+      140
+    ],
+    "aligned/hybrid": [
+      100,
+      140
+    ],
+    "aligned/hybrid_segment": [
+      100,
+      140
+    ],
+    "aligned/slot": [
+      20,
+      140
+    ],
+    "aligned/segment": [
+      33,
+      140
+    ],
+    "short_burst/bucket": [
+      58,
+      113
+    ],
+    "short_burst/hybrid": [
+      59,
+      113
+    ],
+    "short_burst/hybrid_segment": [
+      59,
+      113
+    ],
+    "short_burst/slot": [
+      0,
+      113
+    ],
+    "short_burst/segment": [
+      0,
+      113
+    ],
+    "service_lag/bucket": [
+      76,
+      138
+    ],
+    "service_lag/hybrid": [
+      83,
+      138
+    ],
+    "service_lag/hybrid_segment": [
+      83,
+      138
+    ],
+    "service_lag/slot": [
+      18,
+      138
+    ],
+    "service_lag/segment": [
+      31,
+      138
+    ],
+    "oscillation/bucket": [
+      77,
+      159
+    ],
+    "oscillation/hybrid": [
+      80,
+      159
+    ],
+    "oscillation/hybrid_segment": [
+      80,
+      159
+    ],
+    "oscillation/slot": [
+      0,
+      159
+    ],
+    "oscillation/segment": [
+      0,
+      159
+    ]
+  }
+}

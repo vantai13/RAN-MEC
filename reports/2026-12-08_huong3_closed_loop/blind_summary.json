@@ -1,0 +1,265 @@
+{
+  "oracles": {
+    "any_compliant": 59,
+    "joint_packet_preservation": 58,
+    "eligible": 36,
+    "gains_any": 1,
+    "gains_joint": 0
+  },
+  "overall": {
+    "radio3_now": {
+      "n": 108,
+      "compliant": 58,
+      "offered": 23328,
+      "late": 7471,
+      "wait_mean_ms": 0.0,
+      "forced": 0,
+      "bg_rx": 29057,
+      "bg_late": 23134,
+      "pairs": {
+        "queue_g3_b44_t332_fit": {
+          "gained": 0,
+          "lost": 0,
+          "comp_delta": 0.0,
+          "p_one_sided": 1.0,
+          "old_320_reversal": 0,
+          "old_336_reversal": 18
+        },
+        "blind_g2_b23_t332": {
+          "gained": 0,
+          "lost": 1,
+          "comp_delta": -0.009259259259259259,
+          "p_one_sided": 1.0,
+          "old_320_reversal": 0,
+          "old_336_reversal": 122
+        },
+        "blind_g3_b15_t332": {
+          "gained": 0,
+          "lost": 1,
+          "comp_delta": -0.009259259259259259,
+          "p_one_sided": 1.0,
+          "old_320_reversal": 0,
+          "old_336_reversal": 140
+        }
+      },
+      "packet": {
+        "bg_reversed": 0,
+        "bg_recovered": 0,
+        "target_reversed": 0,
+        "target_recovered": 0,
+        "bg_pairs_harmed": 0,
+        "old336_bg_clean_compliant": 58,
+        "commanded_loan_slot_groups": 0,
+        "competing_prb_delta": 0,
+        "protected_prb_delta": 0
+      },
+      "deadline_margin_p05_p50_p95_ms_delivered": [
+        -13.779999,
+        2.220001,
+        8.220001
+      ]
+    },
+    "queue_g3_b44_t332_fit": {
+      "n": 108,
+      "compliant": 58,
+      "offered": 23328,
+      "late": 7445,
+      "wait_mean_ms": 0.0,
+      "forced": 0,
+      "bg_rx": 29072,
+      "bg_late": 23131,
+      "pairs": {
+        "radio3_now": {
+          "gained": 0,
+          "lost": 0,
+          "comp_delta": 0.0,
+          "p_one_sided": 1.0,
+          "old_320_reversal": 0,
+          "old_336_reversal": 0
+        },
+        "blind_g2_b23_t332": {
+          "gained": 0,
+          "lost": 1,
+          "comp_delta": -0.009259259259259259,
+          "p_one_sided": 1.0,
+          "old_320_reversal": 0,
+          "old_336_reversal": 104
+        },
+        "blind_g3_b15_t332": {
+          "gained": 0,
+          "lost": 1,
+          "comp_delta": -0.009259259259259259,
+          "p_one_sided": 1.0,
+          "old_320_reversal": 0,
+          "old_336_reversal": 122
+        }
+      },
+      "packet": {
+        "bg_reversed": 0,
+        "bg_recovered": 3,
+        "target_reversed": 0,
+        "target_recovered": 26,
+        "bg_pairs_harmed": 0,
+        "old336_bg_clean_compliant": 58,
+        "commanded_loan_slot_groups": 3357,
+        "competing_prb_delta": -45,
+        "protected_prb_delta": 45
+      },
+      "deadline_margin_p05_p50_p95_ms_delivered": [
+        -13.779999,
+        2.220001,
+        8.220001
+      ]
+    },
+    "blind_g2_b23_t332": {
+      "n": 108,
+      "compliant": 59,
+      "offered": 23328,
+      "late": 6664,
+      "wait_mean_ms": 0.0,
+      "forced": 0,
+      "bg_rx": 29002,
+      "bg_late": 23604,
+      "pairs": {
+        "radio3_now": {
+          "gained": 1,
+          "lost": 0,
+          "comp_delta": 0.009259259259259259,
+          "p_one_sided": 0.5,
+          "old_320_reversal": 0,
+          "old_336_reversal": 46
+        },
+        "queue_g3_b44_t332_fit": {
+          "gained": 1,
+          "lost": 0,
+          "comp_delta": 0.009259259259259259,
+          "p_one_sided": 0.5,
+          "old_320_reversal": 0,
+          "old_336_reversal": 46
+        },
+        "blind_g3_b15_t332": {
+          "gained": 0,
+          "lost": 0,
+          "comp_delta": 0.0,
+          "p_one_sided": 1.0,
+          "old_320_reversal": 0,
+          "old_336_reversal": 19
+        }
+      },
+      "packet": {
+        "bg_reversed": 482,
+        "bg_recovered": 12,
+        "target_reversed": 54,
+        "target_recovered": 861,
+        "bg_pairs_harmed": 36,
+        "old336_bg_clean_compliant": 38,
+        "commanded_loan_slot_groups": 1656,
+        "competing_prb_delta": -4632,
+        "protected_prb_delta": 4632
+      },
+      "deadline_margin_p05_p50_p95_ms_delivered": [
+        -12.779999,
+        3.220001,
+        8.220001
+      ]
+    },
+    "blind_g3_b15_t332": {
+      "n": 108,
+      "compliant": 59,
+      "offered": 23328,
+      "late": 6810,
+      "wait_mean_ms": 0.0,
+      "forced": 0,
+      "bg_rx": 28954,
+      "bg_late": 23842,
+      "pairs": {
+        "radio3_now": {
+          "gained": 1,
+          "lost": 0,
+          "comp_delta": 0.009259259259259259,
+          "p_one_sided": 0.5,
+          "old_320_reversal": 0,
+          "old_336_reversal": 45
+        },
+        "queue_g3_b44_t332_fit": {
+          "gained": 1,
+          "lost": 0,
+          "comp_delta": 0.009259259259259259,
+          "p_one_sided": 0.5,
+          "old_320_reversal": 0,
+          "old_336_reversal": 45
+        },
+        "blind_g2_b23_t332": {
+          "gained": 0,
+          "lost": 0,
+          "comp_delta": 0.0,
+          "p_one_sided": 1.0,
+          "old_320_reversal": 0,
+          "old_336_reversal": 0
+        }
+      },
+      "packet": {
+        "bg_reversed": 718,
+        "bg_recovered": 10,
+        "target_reversed": 53,
+        "target_recovered": 714,
+        "bg_pairs_harmed": 36,
+        "old336_bg_clean_compliant": 38,
+        "commanded_loan_slot_groups": 1620,
+        "competing_prb_delta": -4432,
+        "protected_prb_delta": 4432
+      },
+      "deadline_margin_p05_p50_p95_ms_delivered": [
+        -12.779999,
+        3.220001,
+        8.220001
+      ]
+    }
+  },
+  "compliant_slices": {
+    "radio3_now": {
+      "3/0": 9,
+      "4/0": 8,
+      "5/0": 0,
+      "3/1": 11,
+      "4/1": 10,
+      "5/1": 0,
+      "3/2": 10,
+      "4/2": 10,
+      "5/2": 0
+    },
+    "queue_g3_b44_t332_fit": {
+      "3/0": 9,
+      "4/0": 8,
+      "5/0": 0,
+      "3/1": 11,
+      "4/1": 10,
+      "5/1": 0,
+      "3/2": 10,
+      "4/2": 10,
+      "5/2": 0
+    },
+    "blind_g2_b23_t332": {
+      "3/0": 9,
+      "4/0": 8,
+      "5/0": 0,
+      "3/1": 11,
+      "4/1": 10,
+      "5/1": 0,
+      "3/2": 10,
+      "4/2": 11,
+      "5/2": 0
+    },
+    "blind_g3_b15_t332": {
+      "3/0": 9,
+      "4/0": 8,
+      "5/0": 0,
+      "3/1": 11,
+      "4/1": 10,
+      "5/1": 0,
+      "3/2": 10,
+      "4/2": 11,
+      "5/2": 0
+    }
+  }
+}

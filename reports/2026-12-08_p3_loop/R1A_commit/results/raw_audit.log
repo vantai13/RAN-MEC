@@ -1,0 +1,5 @@
+upstream_local_rechecked: cells=1080 raw_rows=1273260 action_oracle_pairs=301260 exit=0
+upstream_deadline: cells=360 raw_rows=438680 action_oracle_pairs=100280 exit=0
+upstream_mechanisms: cells=539 raw_rows=653660 action_oracle_pairs=147000 exit=0
+slot_core: cells=9 raw_rows=15840 action_oracle_pairs=7740 exit=0
+slot_arrival: cells=1 raw_rows=1800 action_oracle_pairs=880 exit=0

@@ -1,0 +1,371 @@
+\documentclass[journal]{IEEEtran}
+\input{Definition.tex}
+\raggedbottom
+
+\begin{document}
+
+\title{\huge Budgeted Deadline Certification for Edge Cutovers under Time-Varying Radio Service}
+\author{Doan~Van~Tai%
+\thanks{Doan Van Tai is with the Faculty of Computer Networks and Communications, University of Information Technology, Vietnam National University Ho Chi Minh City, Vietnam.}}
+\maketitle
+
+\begin{abstract}
+Redirecting traffic to an edge replica can coincide with a drop in radio service. In this letter, we derive a sufficient condition for a deadline-miss target using compact arrival and service descriptions, with carried backlog and clock uncertainty. In queue simulations at 64 bytes and an 8-ms deadline, shifting one record to the radio side adds 41 compliant approvals for the hybrid code. Replacing multiple token buckets with the hybrid adds 13 at the resulting split. Simulated Long-Term Evolution probes retain about one third of saturated payload with an 8-ms service reserve.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Admission control, edge computing, network digital twin, service envelopes.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+Before planned edge maintenance, an operator can prepare a second replica, direct new sessions to it, and let existing sessions drain at the source. The transfer can still place a burst of packets into a downlink queue while radio service is low. The edge domain can bound the traffic admitted by the launch plan. The radio access network (RAN) can bound the service of the affected queue. Budgeted deadline certification uses these two descriptions to decide whether to activate the cutover.
+
+In~\cite{DoDuy:WCL:22}, a digital twin assists multi-access edge computing (MEC) offloading and server selection. In~\cite{Khaldi:OJCOMS:26}, a digital twin framework includes a MEC migration use case. Separate radio and edge scheduling can help meet application objectives~\cite{Zhang:NSDI:26}, and edge resource profiles support guarded configuration transitions~\cite{Jimenez:arXiv:26}. These studies motivate checking the impact of a change before activation. We consider a fixed dispatch plan after both replicas are ready. Here the verifier must decide whether the information supplied by the two domains suffices for approval.
+
+Network calculus bounds backlog and delay using arrival and service envelopes~\cite{LeBoudec:Book:01,Falk:RTNS:19}. Token buckets bound cumulative arrivals in deterministic networks~\cite{Finn:RFC:22}. A message containing only peak rates loses the restriction on how often the same burst can occur. A message containing only bucket parameters can lose where the burst is allowed to occur. Both must share a budget with the time-varying service description. The central question is how the content and allocation of these messages affect the fraction of compliant cutovers that can be certified.
+
+\begin{itemize}
+\item We formulate a conditional certificate for a finite-window target on the fraction of late packets. The bound uses interval arrival limits, carried backlog, and one common clock offset (Sections~\ref{sec:model} and~\ref{subsec:cohort}).
+\item We combine a time-local peak profile and a cumulative burst limit, and use the same verifier to compare encodings and record allocations. The evaluation separates changes in the miss bound from changes in the approval decision (Sections~\ref{subsec:code} and~\ref{subsec:result}).
+\item We quantify how block duration and calibration affect service reserves in packet-level radio simulations. A separate socket-to-terminal comparison tests whether preserving the service timeline improves deadline admission (Section~\ref{subsec:result}).
+\end{itemize}
+
+\section{System Model and Problem Formulation}
+\label{sec:model}
+Fig.~\ref{fig:system} shows the information available to the cutover verifier. Two ready MEC replicas serve the same application. The candidate plan redirects new sessions to the destination and leaves existing sessions at the source. The verifier evaluates one protected downlink scheduling class. Its deadline clock starts when a packet joins that queue. The arrival contract covers all packets entering the queue during the scored window, including those from existing sessions that continue to use the class. In-flight traffic is counted when it crosses that boundary.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/system.pdf}
+\caption{Pre-cutover verification from an arrival contract and a service contract for the same protected queue.}
+\label{fig:system}
+\end{figure}
+
+\subsection{Queue and deadline objective}
+Let $T$ be the number of eligible arrival slots. For $0\le t<T$, let $a_t$ count equal-size eligible packets arriving at the beginning of slot $t$, and let $q_t$ denote backlog immediately before those arrivals. A lossless, work-conserving first-in, first-out (FIFO) queue evolves as
+\begin{align}
+q_{t+1}=[q_t+a_t-s_t]^+,
+\label{eq:queue}
+\end{align}
+where $s_t$ is the number of packets that can finish service in slot $t$ and $[x]^+=\max(x,0)$. A packet arriving at $t$ is late if it remains unserved at the end of slot $t+D-1$, where $D$ is the positive integer deadline in slots. The service horizon therefore includes slot $T+D-2$. The initial backlog $q_0$ consumes service. The score counts only eligible arrivals, with $M$ late packets out of $N=\sum_{t=0}^{T-1}a_t$. A cutover is compliant when $N>0$ and $M/N\le\epsilon$, where $\epsilon$ is the allowed late fraction.
+
+\subsection{Boundary contracts and message budget}
+The edge domain supplies an arrival upper bound $C(u,v)$ for every interval $[u,v)$ with $0\le u<v\le T$, and a lower bound $N_{\min}$ on the eligible count:
+\begin{align}
+\sum_{t=u}^{v-1}a_t &\le C(u,v), & 0<N_{\min}&\le N .
+\label{eq:arr-contract}
+\end{align}
+A shaper at the queue boundary can enforce the upper limits. If shaping takes place upstream, any change in burst size on the intervening path must be covered by the limits used at the queue.
+
+The RAN supplies $q_{\max}\ge q_0$ and a service floor for the protected class. Let $\ell_i^{(j)}$ denote the advertised floor mapped onto arrival slot $i$ under clock offset $j$. The contract requires a single offset $j^\star$ from a known finite set $\mathcal J$ such that $s_i\ge\ell_i^{(j^\star)}$ in every service slot. The verifier receives the two messages within $B$ application-layer bytes. The cutover plan, protected class, and deadline policy are shared in advance.
+
+Given a candidate cutover, the verifier must certify the deadline target for every trace covered by its messages or abstain. We compare the fraction of compliant cutovers that can be approved at the same $B$. Section~\ref{sec:bound} derives the decision rule and specifies which information each domain sends.
+
+\section{Proposed Solution}
+\label{sec:bound}
+Section~\ref{subsec:cohort} derives the late-packet bound for a shared clock offset. Section~\ref{subsec:code} gives the encodings and the verification procedure.
+
+\subsection{Cohort bounds and joint arrival limits}
+\label{subsec:cohort}
+For offset $j$, define cumulative service $L_j(t)=\sum_{i=0}^{t-1}\ell_i^{(j)}$. Let $X_t=q_t+a_t$ be the workload just after slot $t$ arrivals. To bound $X_t$, expand~\eqref{eq:queue} over every possible busy interval and substitute the advertised bounds. For $j=j^\star$, this gives $X_t\le Q_j(t)$, where
+\begin{align}
+Q_j(t)=\max\bigl\{&
+q_{\max}+C(0,t+1)-L_j(t),\nonumber\\
+&\max_{0\le u\le t}
+\{C(u,t+1)-L_j(t)+L_j(u)\}\bigr\}.
+\label{eq:backlog}
+\end{align}
+The first term includes initial backlog. The second considers each start $u$ after an empty queue, including the arrivals at $u=t$. Arrivals after slot $t$ join behind its cohort. Define the cohort cap
+\begin{align}
+z_j(t)=\min\!\left\{
+C(t,t+1),[Q_j(t)-L_j(t+D)+L_j(t)]^+
+\right\}.
+\label{eq:cohort}
+\end{align}
+The first term caps misses by the cohort's arrival count. The second bounds the work remaining at its deadline using the service floor.
+
+\begin{proposition}[Admission bound]
+\label{prop:cert}
+Set $U_j(0)=0$ for every $j\in\mathcal J$. Let $G_j(u,v)$ bound late packets arriving in $[u,v)$:
+\begin{align}
+G_j(u,v)&=\min\!\left\{C(u,v),\sum_{t=u}^{v-1}z_j(t)\right\},\nonumber\\
+U_j(v)&=\min_{0\le u<v}\{U_j(u)+G_j(u,v)\}.
+\label{eq:aggregate}
+\end{align}
+Here $U_j(v)$ bounds late packets arriving in $[0,v)$. Under the contracts in Section~\ref{sec:model}, the cutover is compliant if
+\begin{align}
+\max_{j\in\mathcal J} U_j(T) \le \epsilon N_{\min}.
+\label{eq:decision}
+\end{align}
+\end{proposition}
+
+\begin{IEEEproof}
+Use the actual offset $j^\star$. If any packet of the cohort from slot $t$ remains at its deadline, the workload ahead of and including that cohort consumed all available service through the deadline. Subtracting the cumulative floor from~\eqref{eq:backlog} bounds the remaining workload. The cohort size gives the other cap in~\eqref{eq:cohort}. In every arrival interval, the count of late packets is bounded both by its arrival count and by the sum of its cohort caps. Thus any partition of $[0,T)$ gives an upper bound on $M$, and~\eqref{eq:aggregate} minimizes this bound over partitions. Consequently $M\le U_{j^\star}(T)\le \max_{j\in\mathcal J}U_j(T)$. Equation~\eqref{eq:decision} and $0<N_{\min}\le N$ give $M/N\le\epsilon$.
+\end{IEEEproof}
+
+The partition step can exploit a burst allowance shared across slots. Consider two slots that each permit a peak of six packets, with service of two packets per slot, no initial backlog, and a one-slot deadline. The separate cohort caps sum to eight. A cumulative limit of six arrivals across both slots caps their combined misses at six. Allowing longer intervals cannot increase the bound because the partition into single slots is still available.
+
+\subsection{Compact descriptions and verification}
+\label{subsec:code}
+The hybrid edge message combines a piecewise constant peak $p_i$ with a token-bucket rate $r$ in packets per slot and burst allowance $b$ in packets:
+\begin{align}
+C(u,v)=\min\!\left\{\sum_{i=u}^{v-1}p_i,\ r(v-u)+b\right\}.
+\label{eq:codec}
+\end{align}
+The RAN encodes its service floor as a piecewise constant lower profile. For a given segment count, each domain chooses boundaries by dynamic programming to minimize total slotwise slack relative to its planned profile. Known cutover marks break ties between segmentations with the same slack. The edge transmits the largest planned peak in each segment, and the RAN transmits the smallest planned service floor. A record stores an end slot and its value, or a bucket rate and burst. Each record uses four bytes. The two 20-byte headers carry episode and horizon information, the offset radius, and either $N_{\min}$ or $q_{\max}$. Thus a 64-byte budget leaves six records for the domains.
+
+We also encode adaptive peaks alone and multiple buckets. The latter takes the minimum of several affine upper bounds on interval volume as a function of interval length. For $K\ge2$ bucket records, one slope is the contract refill rate. The others are the rounded values $iP/(K-1)$ for $i=0,\ldots,K-2$, where $P$ is the largest planned peak. Each intercept is the smallest that covers the contracted count in every interval for its slope. Two further variants encode per-segment peaks and totals, either alone or with a global bucket. A segment total bounds arrivals in any part of that segment and can be combined with the sum of allowed peaks over the same part.
+
+Bucket parameters alone cannot always identify when service is needed. For example, take two slots with service capacities of six and zero packets and a one-slot deadline. In one trace, six packets arrive in the first slot. In the other, they arrive in the second. For both traces, the maximum arrival count at each interval length and the total count are identical. A verifier with only those inputs and the common service profile must abstain on both if it is to avoid approving the second trace under a zero-miss target. Adding the occupied slot to the message resolves this pair. The example concerns summaries that depend on duration alone. The evaluation compares adaptive peak locations against an informed multiple-bucket baseline at the same byte cost.
+
+Algorithm~\ref{alg:verify} applies the same calculation to each message pair. Before calculating misses, the verifier replaces each $C(u,v)$ by the minimum sum of the decoded bounds over partitions of $[u,v)$, including the undivided interval. Every such sum bounds arrivals over the same interval. This interval closure costs $O(T^3)$ time and $O(T^2)$ memory. After closure, prefix sums give each interval service or cohort-cap sum in constant time. The workload and miss calculations then cost $O(|\mathcal J|T^2)$ time for one deadline.
+
+\begin{algorithm}[t]
+\caption{Verify a planned cutover}
+\label{alg:verify}
+\begin{algorithmic}[1]
+\REQUIRE Edge and RAN messages within $B$ bytes, deadline $D$, target $\epsilon$
+\ENSURE Approve or abstain
+\STATE Decode $C$, $N_{\min}$, $q_{\max}$, $\mathcal J$, and the service profile
+\STATE Compute the interval closure of $C$
+\FOR{each offset $j\in\mathcal J$}
+\STATE Build $L_j$ on the arrival clock
+\STATE Compute $Q_j(t)$ and $z_j(t)$ for $0\le t<T$
+\STATE Compute $U_j(T)$ using~\eqref{eq:aggregate}
+\ENDFOR
+\STATE Approve if~\eqref{eq:decision} holds, and abstain otherwise
+\end{algorithmic}
+\end{algorithm}
+
+\section{Simulation Results and Discussion}
+\label{sec:results}
+We first evaluate the certificate in a FIFO model with valid input contracts. We then use packet-level radio simulation to examine what the RAN can infer from probes and what that information adds to an empirical admission rule.
+
+\subsection{Simulation settings}
+\label{subsec:settings}
+\subsubsection{Queue simulation}
+Table~\ref{tab:settings} gives the FIFO parameters. The episode patterns include aligned traffic and service changes, short bursts, lagged service changes, and repeated oscillations. The arrival generator enforces a token bucket and slot-specific caps. The required workload yields $N_{\min}$. The realized service is at least the planned floor at one offset drawn from the declared range. The simulation extends either end of the floor profile with its endpoint value and uses the measured initial backlog as $q_{\max}$.
+
+\begin{table}[t]
+\caption{Parameters of the FIFO evaluation.}
+\label{tab:settings}
+\centering\footnotesize
+\begin{tabular}{ll}
+\hline
+Parameter & Value \\
+\hline
+Slot duration & 1 ms \\
+Arrival / service slots & $48$ / $60$ \\
+Clock offset radius & $0$, $1$, or $3$ slots \\
+Queue deadlines & $4$, $8$, and $12$ ms \\
+Allowed late fraction & $5\%$ \\
+Total message budget & $64$, $80$, and $96$ bytes \\
+Development / evaluation episodes & $324$ / $648$ \\
+\hline
+\end{tabular}
+\end{table}
+
+For the primary 64-byte, 8-ms comparison we choose each code's allocation from $(2,4)$, $(3,3)$, and $(4,2)$ edge and RAN records on the development episodes. Evaluation uses different random seeds, with varying cutover marks, bucket depths, and service floors. The symmetric allocations remain fixed across the budget and deadline sweep. A packet-level FIFO replay of realized arrivals and service labels each episode. A second reference uses uncompressed \emph{planning} bounds and the same certificate, so it measures the effect of encoding under the tested verifier. We report approvals among compliant episodes and false approvals among noncompliant episodes separately.
+
+\subsubsection{Packet-level radio simulation}
+We use ns-3 to simulate one 25-resource-block Long-Term Evolution (LTE) cell with a target terminal and a competing terminal. The scheduler is round-robin or proportional-fair. Competing demand either remains steady or rises near the source switch. Two User Datagram Protocol (UDP) sources connect to the packet gateway through paths with 0.4 and 0.9~ms propagation delays. The target terminal stays on the same bearer when the source changes at 336~ms. The launch window begins at 320~ms and spans 48~ms. Here the deadline runs from the sending socket to the receiving terminal, and a missing packet counts as late.
+
+We use separately generated overload probes to forecast payload completions. They offer 30 packets of 500~bytes per millisecond. In 12 matched discovery placements, doubling that load leaves the number of deliveries unchanged in every placement. Medium access control (MAC) grant bytes exceed received payload bytes in all 96 reference overload probes. We therefore reserve received payload counts. This proxy includes effects between the two sockets and expresses the delivery of the probed load. The reference setting uses Extended Pedestrian A (EPA) fading. The transfer setting changes both the fading trace to Extended Vehicular A (EVA) and the target distances.
+
+\subsection{Numerical results}
+\label{subsec:result}
+\subsubsection{Admission at equal message size}
+Fig.~\ref{fig:admission} compares the hybrid and multiple buckets across record splits at 64 bytes and an 8-ms queue deadline. With the selected two-edge/four-RAN split, the hybrid certifies 322 of 550 compliant episodes and multiple buckets certify 309. All 309 are also certified by the hybrid. With an even split, the respective counts are 281 and 272. Moving one record from edge to RAN thus adds 41 and 37 approvals for the two codes, while changing the arrival code at the selected split adds 13. At their own selected splits, adaptive peaks certify 38, segment totals certify 64, and hybrid with segment totals certifies 322. The uncompressed reference certifies 488. No verifier approves any of the 98 noncompliant episodes under the valid input contracts.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/admission.pdf}
+\caption{Certified compliant episodes at 64 bytes and an 8-ms queue deadline for each edge-to-RAN record split.}
+\label{fig:admission}
+\end{figure}
+
+\subsubsection{Effect of cumulative limits and partitioning}
+Using only the slot peaks implied by the same hybrid message reduces approvals from 281 to 11 under the even split. The per-slot interpretation allows one burst allowance to be repeated across slots. Both the hybrid and multiple buckets restrict that repetition. With the cumulative limits in place, the partition step reduces the sum of excess miss bounds over realized misses from 107{,}872 to 68{,}657 packets, while the number of compliant approvals stays at 281. This separates the value of a tighter miss bound from its effect on a fixed admission threshold.
+
+\subsubsection{Deadline and budget sensitivity}
+Table~\ref{tab:sensitivity} gives the symmetric-budget comparisons. The hybrid approves more compliant episodes at the tested 8- and 12-ms deadlines. At a 4-ms deadline, multiple buckets approve more at 80 and 96 bytes. For the 64-byte, 8-ms comparison, we also count the compliant episodes that at least one of the three splits can certify. This offline upper bound is 322 for the hybrid and 313 for multiple buckets. A per-episode split can therefore add no approvals for the hybrid and at most four for multiple buckets on this panel.
+
+\begin{table}[t]
+\caption{Certified episodes under symmetric allocations as multiple buckets / hybrid, with compliant counts by deadline.}
+\label{tab:sensitivity}
+\centering\footnotesize
+\begin{tabular}{rrrrr}
+\hline
+Deadline & Compliant & 64 bytes & 80 bytes & 96 bytes \\
+\hline
+4 ms & 391 & 117 / 118 & 152 / 146 & 164 / 163 \\
+8 ms & 550 & 272 / 281 & 352 / 358 & 372 / 377 \\
+12 ms & 624 & 436 / 443 & 485 / 497 & 507 / 512 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Replica replay}
+We use local Transmission Control Protocol (TCP) connections to replay 12 FIFO schedules through two application replicas and a receiver. The receiver obtains 4{,}528 frames in sequence, including 4{,}485 eligible responses and 43 initial backlog frames. Their logical service schedule reproduces the 421 deadline misses of the simulated queue. The replay exercises dispatch and packet tracking. Its deadline is scored on the imposed queue clock, while TCP and host delays are recorded separately.
+
+\subsubsection{Block service reserves}
+We divide each probe timeline into blocks of width $w$. Let $\hat y_k$ be the predicted number of deliveries in block $k$, taken as the mean across discovery probes matched by scheduler, competing demand, and distance. The final block uses its actual duration. We compare forecasts against observed counts $y_k$ on a separate calibration set, recording one score $\max_k(\hat y_k-y_k)$ per probe. We subtract the score at rank $\lceil(n+1)(1-\alpha)\rceil$ from each block forecast, truncate at zero, and round down. Here $n=96$ and $\alpha=0.10$. Under exchangeability, split conformal calibration~\cite{Angelopoulos:FTML:23} bounds the marginal probability that at least one block falls below its reserve. The joint event over blocks is covered by the maximum, even when blocks within a probe are dependent.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/service.pdf}
+\caption{Retained saturated payload and probes with at least one block below its reserve, by block width and fading setting.}
+\label{fig:service}
+\end{figure}
+
+Fig.~\ref{fig:service} reports the sum of block reserves divided by total received payload and the share of probes that fall below at least one reserve. In EPA, the 1-ms reserve is zero in all 96 probes. At 8~ms, it retains 33.0\% of delivered payload and is violated in seven of 96 probes. At the same width, 11 of 60 EVA probes fall below the reserve. This transfer changes both channel and distance, so the comparison cannot separate their effects. Longer blocks aggregate deliveries across short gaps. For a deadline inside such a block, its total reserve supplies no lower bound on the fraction delivered by that deadline.
+
+\subsubsection{Sensitivity to calibration}
+We compare the additive mean reserve with a scaled minimum reserve. In each block, the latter uses the minimum discovery count as its center if it is at least two packets, and a center of zero otherwise. The scale is the range of those counts with a minimum of one. Each calibration score is the maximum over blocks of the center minus the observed count, divided by the block's scale. The reserve subtracts the calibrated score times that scale before clipping and rounding. On 180 separate test probes, the scaled minimum retains 69.2\% of payload at 8~ms and the additive mean retains 65.2\%. Each has 30 probe violations.
+
+A marginal bound over calibration and test draws can coexist with an elevated violation rate on a particular test set. We also use a one-sided binomial tolerance limit to control the probability of drawing an insufficient calibration cutoff. We take the smallest rank $k$ with $\Pr\{\mathrm{Bin}(n,0.9)\ge k\}\le0.025$, where $\mathrm{Bin}(n,0.9)$ is a binomial count on $n$ trials. For each fixed reserve rule, the resulting cutoff bounds the probability of a probe violation by $0.10$ with confidence at least $97.5\%$ over independent calibration draws from the reference population. By a union bound, the joint confidence for the two rules is at least $95\%$ at 8~ms. Table~\ref{tab:tolerance} compares this limit with marginal calibration on the same fresh set of 240 probes, after fitting the cutoffs on a separate set of 240. Under the tolerance rule, the retained shares are nearly equal, while the additive mean has fewer observed violations.
+
+\begin{table}[t]
+\caption{Retained payload and probe violations at 8 ms under marginal and tolerance calibration.}
+\label{tab:tolerance}
+\centering\footnotesize
+\begin{tabular}{llrr}
+\hline
+Reserve & Calibration & Retained & Violations \\
+\hline
+Additive mean & Marginal & $43.7\%$ & $21/240$ \\
+Additive mean & Tolerance & $32.9\%$ & $11/240$ \\
+Scaled minimum & Marginal & $50.0\%$ & $19/240$ \\
+Scaled minimum & Tolerance & $32.8\%$ & $14/240$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Approvals by compliance status at the 20-ms socket-to-terminal deadline in the EPA evaluation.}
+\label{tab:socket}
+\centering\footnotesize
+\begin{tabular}{lrr}
+\hline
+Service forecast & Compliant & Noncompliant \\
+\hline
+Recent payload goodput & $101/103$ & $7/137$ \\
+Flat probe profile & $103/103$ & $11/137$ \\
+Four-slot probe profile & $103/103$ & $10/137$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Socket-to-terminal decisions}
+We use a 20-ms deadline for the admission task. In discovery, the 8-ms socket-to-terminal deadline yielded no compliant episodes at the $5\%$ late-fraction target. The 20-ms setting provides compliant and noncompliant episodes for comparison. We compute a risk score from a queue forecast that uses the planned arrivals, pre-cutover outstanding packets, a lag estimated from recent delays, and predicted payload service. The score sums the predicted late fraction and $0.01$ times the mean predicted delay normalized by the forecast horizon. The four-slot and flat profiles share the same discovery probe data. The four-slot profile retains block averages, while the flat profile uses the average over the whole window. A separate baseline uses recent payload goodput as the service rate.
+
+For a given score, let $n_{\mathrm{bad}}$ be the number of noncompliant calibration episodes and $b_i$ their scores. With lower scores representing lower predicted risk, a candidate with score $x$ is approved if
+\begin{align}
+\frac{1+\#\{i:b_i\le x\}}{n_{\mathrm{bad}}+1}\le0.10 .
+\label{eq:rank}
+\end{align}
+Here $n_{\mathrm{bad}}=95$. Under exchangeability conditional on noncompliance for the fixed score, the inclusive rank controls the probability of approval of a noncompliant episode, marginally over calibration. This is a probability over episodes. The target $M/N\le\epsilon$ is a packet fraction within one episode.
+
+Table~\ref{tab:socket} shows that both probe profiles approve all 103 compliant episodes at 20~ms. The four-slot rule approves ten noncompliant episodes and the flat rule approves eleven. Using recent payload goodput yields fewer false approvals and misses two compliant episodes. On the transfer data, the unfiltered four-slot rule approves seven of 60 noncompliant episodes, while a gate restricted to the calibrated domain abstains. The 8-ms socket-to-terminal sensitivity still has no compliant episode. The FIFO results at an 8-ms queue deadline concern the shorter queue boundary in Section~\ref{sec:model}.
+
+\subsection{Deployment conditions}
+\label{subsec:discussion}
+The deterministic certificate requires a bound on available service while the named queue is backlogged. The radio probes measure completed payload under the offered load. Using a reserve from those probes as a service floor requires evidence that the reserve applies to the protected class at the queue boundary and at its deadline resolution. The floor must cover the initial backlog and continue through the last eligible deadline. The offset model assumes one clock shift during the episode. In operation, the service description needs explicit coverage over the entire shift range, including the head and tail. These conditions determine when the verifier can certify a cutover from the two messages.
+
+\section{Conclusion}
+\label{sec:conclusion}
+Budgeted deadline certification combines arrival and service bounds for a planned edge cutover with time-varying radio service. In the FIFO evaluation, removing the cumulative arrival limits from the same hybrid message sharply reduces approval coverage. At the primary setting, assigning an extra record to the service message adds more approvals than changing the arrival code. The LTE simulations show that coarse blocks retain more probe payload. In the evaluated socket-to-terminal setting, the four-slot and flat service forecasts approve the same compliant episodes. Before activation, operators can check whether the published service floor covers the protected queue through every deadline. Future work will measure that floor during instrumented edge cutovers.
+
+\bibliographystyle{IEEEtran}
+\bibliography{IEEEabrv,ref}
+\end{document}
+# Long paper RAN–MEC và kết quả vòng hai
+
+Người phụ trách **Doan Van Tai**. Codex thực hiện ngày 07/12/2026 theo yêu cầu mở rộng hướng 3. [Bản thảo long paper](/home/vantai/brainstorm_idea-h3-paper/LONG_PAPER.pdf) · [Thiết kế](DESIGN.md) · [Đăng ký trước tập đánh giá](HOLDOUT.md)
+
+## Quyết định khoa học
+
+Giữ bài toán **kiểm trước cutover bằng dữ liệu biên giới hạn byte**. Chuyển phương án nghiên cứu từ mốc pha cố định sang đường bao có cả thông tin thời gian cục bộ và cận burst tích lũy, và giữ multi-bucket làm đối chứng chính. Trên 648 ca tổng hợp seed mới, cùng 64 byte và 8 ms, hybrid duyệt đúng **322/550** còn multi-bucket duyệt đúng **309/550**. Chênh **+2,36 điểm phần trăm**, dưới ngưỡng 5 điểm đã ghi trước. Xếp hạng trong panel ủng hộ chuyển sang interface có cận tích lũy. Quy mô chênh với multi-bucket chưa đủ để làm claim chính về ưu thế lớn. Dữ liệu hiện hành thích hợp cho bản thảo nghiên cứu cơ chế. [Kết quả phân bổ đã khóa](holdout_allocation.json)
+
+## Việc đã thử và kết quả
+
+| Phép thử | Phạm vi và số đo |
+|---|---|
+| Kiểm cơ học | FIFO nhỏ với 11.673 lịch arrival khả thi qua vét cạn, phép đóng interval và các bất biến kỹ thuật trong engine. |
+| Khám phá | 324 ca, seed 71620261. Slot, segment, multi-bucket, hybrid. Thêm phép đóng chung và biến thể hybrid có tổng theo đoạn. Cả hai hybrid bằng nhau về duyệt đúng ở điểm chính. |
+| Tuning cùng ngân sách | Thử cả 3 cách phân chia 6 record giữa hai miền cho mọi codec trên 324 ca đã thấy. Ở 64 byte/8 ms, hybrid đổi 3/3 sang 2/4 tăng 216 lên 233, multi-bucket tăng 212 lên 228. Chọn trước khi sinh tập đánh giá. |
+| Tập đánh giá | 648 ca, seed 71620262, mốc chuyển thay đổi, phạm vi bucket khác và dao động service floor. 550 ca đạt SLO và 98 ca vi phạm tại 8 ms. |
+| Kiểm TCP | 12 case ID đã định trước. 4.485 gói thuộc các phiên mới cộng 43 gói backlog được chuyển qua TCP loopback với đủ sequence ID. Kết quả đối chiếu khớp 421 gói trễ trên đồng hồ logic. |
+
+Trong lần chạy khám phá đầu, một assert cho thấy cận segment đã có thể suy thêm từ phân hoạch, còn tham chiếu thô chưa có phép đóng đó. Dừng khi chưa có case đầu ra, lưu file thất bại, rồi sửa tham chiếu bằng phép đóng và chạy lại **khám phá**. Vòng tiếp theo dùng phép đóng cho mọi codec, và so thêm phân bổ byte hai miền. Chỉ sau các bước đó mới khóa tập đánh giá. [Khóa](holdout.lock.json) · [Lựa chọn phân bổ](selection.json) · [Kết quả discovery](explore_allocation.json)
+
+## Kết quả chính trên tập mới
+
+| Phương pháp | Record edge/RAN | Duyệt đúng trên 550 ca an toàn | Duyệt sai trên 98 ca vi phạm | Chưa đủ căn cứ trên 648 ca |
+|---|---:|---:|---:|---:|
+| Chia thích nghi với đỉnh từng slot | 3/3 | 38 · 6,91% | 0 | 610 |
+| Cận theo tổng đoạn | 3/3 | 64 · 11,64% | 0 | 584 |
+| Nhiều token bucket | 2/4 | 309 · 56,18% | 0 | 339 |
+| Hybrid cận burst và đỉnh địa phương | 2/4 | 322 · 58,55% | 0 | 326 |
+| Hybrid có tổng đoạn | 2/4 | 322 · 58,55% | 0 | 326 |
+
+Ghép cặp cho thấy 309 ca cùng duyệt, 13 ca chỉ hybrid duyệt và 228 ca cùng chưa đủ căn cứ trên tập an toàn. Trong 13 ca, 7 ở họ service đổi trễ, 3 ở họ dao động, 2 khớp mốc và 1 có burst ngắn. Chuyển một record từ edge sang RAN giúp hybrid tăng 281 lên 322 và multi-bucket tăng 272 lên 309 so với chia đều 3/3 trên holdout. Phần tăng từ phân bổ thông tin vì vậy lớn hơn chênh giữa hai giao diện arrival. Full predictive hợp lệ duyệt 488/550. [Chấm ghép cặp](audit.json) · [Tổng hợp độ nhạy](holdout_summary.json)
+
+Tắt cận tích lũy ở chính thông điệp hybrid chia 3/3 còn 11/550, so với 281/550 khi dùng đủ thông tin. Giữ cận tích lũy và bỏ quy hoạch phân hoạch vẫn duyệt 281/550, dù tổng excess-miss bound trên các ca tăng từ 68.657 lên 107.872 gói. Ở deadline 4 ms, multi-bucket duyệt nhiều hơn hybrid tại 80 và 96 byte. Tại 8 và 12 ms, hybrid hơn nhẹ ở ba mức ngân sách đối xứng đã kiểm. Điều đó xác định lợi ích chính đến từ việc giữ ràng buộc nhiều slot, còn cải thiện độ chặt không nhất thiết đổi quyết định ở ngưỡng SLO đang xét. [Bảng số liệu tái tạo](/home/vantai/brainstorm_idea-h3-paper/NUMBERS.md)
+
+## Chạy, kiểm và tái lập
+
+- Chạy `python3 -B experiment.py selfcheck`, `python3 -B experiment.py run explore`, rồi chạy `experiment_v2.py` cho vòng khám phá có phép đóng chung. Dùng `python3 -B allocate.py explore` để so phân bổ và ghi `selection.json`.
+- Sau khóa, chạy `python3 -B experiment_v2.py run holdout`, `sha256sum -c holdout.sha256`, `python3 -B experiment_v2.py summarize holdout` và `python3 -B allocate.py holdout`. Thời gian wall-clock sinh tập giữ lại 77,01 giây, tái chấm theo cấu hình phân bổ đã chọn 26,57 giây trên máy local.
+- `python3 -B audit.py` tái tính 1.944 nhãn theo lịch FIFO từng gói, đối chiếu 787.320 trường CSV và tính độc lập lại 144 cận từ wire. Không phát hiện lệch. `python3 -B tcp_replay.py` chạy qua hai replica và một receiver trên TCP loopback thật. Cả 12 ca logic khớp.
+- `python3 ledger.py` trong thư mục paper kiểm số headline, bảng độ nhạy và replay TCP. Hình và bảng có artifact gốc. [Mã đánh giá](experiment_v2.py) · [Mã chọn phân bổ](allocate.py) · [Audit](audit.py) · [Mã TCP](tcp_replay.py)
+
+Raw giữ nguyên tại [holdout.jsonl](holdout.jsonl). Bảng ca và log ở [holdout_scores.csv](holdout_scores.csv), [holdout_allocation.jsonl](holdout_allocation.jsonl), [holdout_summary.log](holdout_summary.log), [audit.log](audit.log) và [tcp_replay.json](tcp_replay.json).
+
+## Điều kiện để mở đánh giá RAN thực
+
+Số duyệt sai bằng 0 trong panel có điều kiện trên giới hạn tải và phục vụ đã được bảo đảm bởi trình sinh. TCP replay cung cấp tích hợp ứng dụng và trình tự gói. Nó dùng lịch phục vụ tổng hợp và đồng hồ logic, nên không đo khả năng chuỗi RAN đáp ứng cận đã khai báo. Việc còn thiếu để phát triển thành submission là dữ liệu/thử nghiệm RAN–MEC độc lập có log chung packet ID, thời điểm áp cutover, backlog đầu kỳ và service khi backlogged. Kết quả hiện tại chỉ ra ưu tiên đo chất lượng cận service và trade-off phân bổ byte trước khi thêm thuật toán phức tạp. [Rà dữ liệu đã có](../2026-12-07_huong3_feasibility/DATA_AUDIT.md)
+# Kiểm mức phục vụ RAN và cập nhật long paper
+
+Người phụ trách **Doan Van Tai**. Codex thiết kế, chạy và tổng hợp ngày 07/12/2026 sau yêu cầu tự cải thiện hướng 3. [Bản thảo long paper có phần LTE](/home/vantai/brainstorm_idea-h3-paper/LONG_PAPER_RAN.pdf) · [Bản thảo chỉnh sửa](/home/vantai/brainstorm_idea-h3-paper/MAIN_RAN.md)
+
+## Kết luận khoa học
+
+**Mức ỔN.** Đã mở rộng bài từ lịch phục vụ tổng hợp sang mô phỏng gói LTE/EPC và đo được đánh đổi giữa thời gian, lượng dành trước và tỷ lệ vượt cận. Ba điểm kiểm chính đều thiếu bằng chứng để nâng lên TỐT cho claim hiệu quả. Dự báo theo pha không tăng độ phủ trên ca an toàn. Chia byte theo từng ca có trần lợi ích gần 0 trên panel FIFO đã có. Hiệu chỉnh theo đặc trưng từng khối mất lợi thế khi áp mức tin cậy theo từng lần calibration. Long paper hiện có đóng góp về điều kiện và giới hạn chứng nhận. Claim ưu thế triển khai cần bằng chứng khác về cơ chế phục vụ và ít nhất một phép đo triển khai độc lập phù hợp với cutover.
+
+## RAN LTE và quyết định cutover
+
+- ns-3.47 LTE/EPC, một eNB, một UE mục tiêu, một UE cạnh tranh, hai replica UDP, 25 PRB. Đo ở tầng ứng dụng từ replica đến UE, giữ grant MAC/TBS, mã gói và thời điểm nhận. Hai thử nghiệm áp cùng lớp bearer, chưa có handover UE. Độ trễ chính 20 ms chọn trên discovery sau khi 0/96 ca đạt mốc 8 ms. Giữ mức trễ gói tối đa 5% và công bố độ nhạy 8/12/20/25 ms trên ca mới.
+- EPA test 240 ca ở 20 ms, 103 ca an toàn và 137 vi phạm. Profile theo pha 4 ms và đối chứng probe phẳng cùng duyệt đúng **103/103** ca an toàn. Số duyệt sai tương ứng **10/137** và **11/137**. KNN chỉ dùng thông tin kịch bản cũng đạt 103/103 và 10/137. Với 8/12/25 ms, số ca đạt lần lượt 0/31/109 trên 240. Dùng profile theo pha đạt 0 điểm phần trăm tăng duyệt đúng, dưới ngưỡng đã khóa 5 điểm.
+- Khi mang rule EPA sang EVA và khoảng cách khác, áp trực tiếp rule profile 4 ms dẫn tới duyệt sai **7/60** ca vi phạm. Rule vận hành có kiểm metadata abstain ở toàn bộ 96 ca EVA ngoại miền. Kết quả mạng thật vẫn mở. [Thiết kế và khóa](DESIGN.md) · [EPA](test_summary.json) · [EVA](stress_summary.json) · [Kiểm nhãn và quyết định](audit.json)
+
+## Cận payload dưới probe bão hòa
+
+Tăng tải probe từ 30 lên 60 gói mỗi ms trên 12 điều kiện development ghép cặp. Số gói nhận trong cửa sổ bằng nhau theo từng ca, tổng **1.471** ở cả hai mức. Grant MAC/TBS lớn hơn payload hoàn thành trong **96/96** probe EPA và **60/60** probe EVA. Các cận bên dưới theo payload nhận ở UE khi overload. Chiều đúng của cận dịch vụ cho traffic chưa bão hòa cần điều kiện bổ sung. [Kiểm bão hòa](saturation.json)
+
+| Bề rộng khối danh nghĩa | Lượng giữ được trong EPA | EPA có khối vượt cận | Lượng giữ được trong EVA | EVA có khối vượt cận |
+|---:|---:|---:|---:|---:|
+| 1 ms | 0% | 0/96 | 0% | 0/60 |
+| 4 ms | 1,03% | 0/96 | 0,59% | 0/60 |
+| 8 ms | 32,95% | 7/96 | 33,51% | 11/60 |
+| 12 ms | 76,92% | 13/96 | 76,60% | 12/60 |
+
+Cận 1 ms rỗng trên mỗi ca vì phải bù mất phục vụ ở một số tick của episode. Nới block gom được các lượt truyền lại hoặc các khoảng trống ngắn trong lượng nhận hoàn thành. Vi phạm đo được khác nhau giữa độ rộng vì mỗi độ rộng được hiệu chỉnh bằng một phân phối residual riêng. Cận 12 ms cũng không bảo đảm service trong một deadline ngắn hơn chính khối. Giữ cả hai trục khi diễn giải. [EPA](test_summary.json) · [EVA](stress_summary.json)
+
+### Các cải tiến đã chạy
+
+1. **V2** dùng minimum và scale theo mức dao động của probe discovery, và chuẩn hóa residual của mọi khối trước khi lấy cực đại theo episode. Trên 120 probe calibration và 180 probe test riêng, cận 8 ms giữ **69,22%** so với **65,16%**, cả hai vượt cận **30/180**. Kết quả +4,06 điểm phần trăm và 16,67% vi phạm dưới tiêu chí đã chốt. [Thiết kế](SERVICE_V2.md) · [Số liệu](v2_summary.json)
+2. **V3** dùng ngưỡng dung sai nhị thức một phía. Giữ cùng target miscoverage 10%, dùng rank **226/240**, kiểm hai phương pháp với cùng 240 probe calibration và 240 probe test độc lập. Marginal calibration cho phương án scale giữ 49,98% và mean 43,72%, với lần lượt 19/240 và 21/240 vi phạm. Tolerance calibration cho phương án scale giữ **32,80%** và mean **32,87%**, với lần lượt **14/240** và **11/240** vi phạm. Chênh **−0,07 điểm phần trăm**, dưới ngưỡng tăng 10 điểm đã khóa. Rủi ro thấp hơn ở panel này đi kèm phần service cam kết giảm. Độ tin cậy 95% là phát biểu về calibration cho hai rule 8 ms dưới giả thiết IID, không suy từ tần suất quan sát của một panel. [Thiết kế](SERVICE_V3.md) · [Số liệu](v3_summary.json) · [Chấm lại từ raw](audit_service.json)
+3. **Trần phân bổ động** vét hết ba split 2/4, 3/3, 4/2 của 64 byte trên 648 ca FIFO đã thấy. Kể cả có đầy đủ kết quả giải mã để chọn split mỗi ca, hybrid duyệt tối đa 322/550, bằng split cố định 2/4. Multi-bucket duyệt tối đa 313/550, hơn cố định 309/550 đúng bốn ca, hay 0,73 điểm phần trăm. Chẩn đoán hậu kiểm này giới hạn cơ hội trong lưới codec hiện tại và không phải thuật toán thực thi. [Phép vét cạn](allocation_ceiling.json)
+
+## Chạy và xác minh
+
+- `g++ -std=c++23` build runner liên kết ns-3.47, revision `e2c9e30c6ebdfd534aa7e30f6324b5674d138b9f`. `python3 -B capture.py` thu development, calibration, EPA test và EVA stress. `python3 -B analyze.py` thực hiện check, chọn rule, calibrate và chấm. Thử 8 ms lúc khám phá làm bộ chọn phân hạng gặp lớp dương rỗng, chuyển 20 ms trước khi khóa và ghi rõ trong thiết kế. [Mã mô phỏng](lte_cutover.cc) · [Runner](capture.py) · [Bộ chấm](analyze.py) · [Log build](build.log)
+- `python3 -B service_v2.py` và `python3 -B tolerance.py` chạy các panel probe mới. Tổng **1.728 lần chạy mô phỏng** trong các panel chính, thêm 12 ca kiểm saturation và hai ca smoke. Lượt capture dài nhất **37,69 giây** wall-clock. Đã xem `gcp-runs` và giữ local, không bật VM. [Hiệu chỉnh V2](service_v2.py) · [Hiệu chỉnh V3](tolerance.py)
+- `python3 -B audit.py` kiểm độc lập **336 nhãn episode**, **2.688 quyết định** và **50.112** gói đủ điều kiện ở EPA/EVA, khớp hết. `python3 -B audit_service.py` dùng số học phân số để kiểm sáu kết quả biên chính của V2/V3 và rank nhị thức. [Log nhãn](audit.log) · [Log cận](audit_service.log)
+- Hash các khóa thiết kế, receipt calibration và các file nén kiểm trước khi đọc. Raw chính gồm [EPA UDP](test.jsonl.gz) · [EPA probe](test_probe.jsonl.gz) · [EVA UDP](stress.jsonl.gz) · [EVA probe](stress_probe.jsonl.gz) · [V2 probe](v2_test.jsonl.gz) · [V3 probe](v3_test.jsonl.gz)
+
+## Đường phát triển còn có căn cứ
+
+Kiểm dữ liệu công bố theo schema, chưa đưa vào thực nghiệm. Colosseum có MGEN từng gói và log giao thức, là đầu mối để tái lập phân tích thời gian cục bộ. Hồ sơ công bố mô tả cấu hình cố định, chưa thấy thao tác MEC cutover cùng ID ở hai biên. RANalyzer có log OAI và đo downlink qua sóng thật, tập iPerf3 công bố thường gom một giây. Hai nguồn này có thể đối chiếu từng thành phần nếu xác minh được raw khớp, còn phép xác nhận chính cần cùng môi trường ghi scheduler, backlog và mốc điều khiển. GCP có thể giảm thời gian mô phỏng, nhưng không cung cấp các trường đo còn thiếu. [Colosseum](https://github.com/wineslab/open-ran-commercial-traffic-twinning-dataset) · [RANalyzer](https://github.com/wineslab/RANalyzer-Dataset/blob/main/README.md)

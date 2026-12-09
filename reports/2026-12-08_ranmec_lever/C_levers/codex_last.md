@@ -1,0 +1,10 @@
+Đã hoàn tất Brief C. **6/9 quyết định được xếp LEVER** trong điều kiện cụ thể, **3/9 được xếp WEAK**. Riêng đổi mốc cutover giữa hai replica đã sẵn sàng trên cùng bearer được xếp **NO LEVER** trong cấu hình mô phỏng trước. Xếp hạng ưu tiên bằng chứng can thiệp trực tiếp có số đo p95.
+
+- **Đổi cấu hình DNN** đứng đầu. Trong ARMA với 4 UE qua sóng thật, LiteReconfig giảm khoảng **95–115 ms E2E p95** so với Static, trên SLO **150 ms**. Điều khiển chung ứng dụng–RAN–GPU giảm **193,80 → 138,81 ms** so với VideoEdge. [ARMA, §8.2.1 và Hình 15](https://daehyeok.kim/assets/papers/arma-mobisys25.pdf#page=10)
+- **SMEC AR Dallas** ở SLO **100 ms** có E2E p95 tăng từ **90,965 ms** ở `nostress` lên **238,882 ms** ở `sm-60`. Tỷ lệ đạt SLO trên phản hồi ghi log giảm từ **6.892/7.104 (97,02%)** xuống **3.993/7.103 (56,22%)**. [CSV AR Dallas](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_ranmec_lever/C_levers/smec_ar_dallas.csv)
+
+**Kiểm chứng PASS.** Đã chạy `python3 C_levers/check_smec.py | tee C_levers/verification.log` và tính lại p50, p95, SLO-hit từ log gốc bằng phép nội suy riêng. Đã sửa parser cũ bỏ mẫu đầu của mỗi log UL, khôi phục **18 probe**, đưa tổng lên **12.363 probe từ 36 log**. Kết quả AR khớp trên **48 log và 28.138 phản hồi E2E**. Workspace hiện tại không có thư mục `C_levers/claude/`.
+
+**Tệp kết quả** · [Báo cáo xếp hạng](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_ranmec_lever/C_levers/REPORT.md) · [Bảng chi tiết, nguồn và dataset](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_ranmec_lever/C_levers/LEVERS.md) · [Mã tính](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_ranmec_lever/C_levers/check_smec.py) · [CSV UL/DL](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_ranmec_lever/C_levers/smec_direction.csv) · [Log kiểm chứng](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_ranmec_lever/C_levers/verification.log).
+
+Brief C xác nhận thang độ trễ để sàng lọc ứng viên. Ngưỡng giữ ứng viên của COMMON, **oracle tăng ít nhất 10 điểm phần trăm SLO-hit so với chính sách đơn giản tốt nhất**, vẫn chưa được kiểm chứng.

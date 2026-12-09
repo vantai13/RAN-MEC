@@ -1,0 +1,14 @@
+{
+  "fit_dev": {
+    "audited": 648,
+    "matched_cases": 54,
+    "observations": 648,
+    "radio_activation": 198
+  },
+  "fit2_dev": {
+    "audited": 486,
+    "matched_cases": 54,
+    "observations": 486,
+    "radio_activation": 162
+  }
+}

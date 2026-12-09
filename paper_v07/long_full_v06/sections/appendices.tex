@@ -1,0 +1,45 @@
+\appendices
+\section{Workload recurrence and missed packet counts}
+\label{app:algebra}
+For a realized arrival sequence, let $A(u,v)=\sum_{i=u}^{v-1}a_i$ and let $S(u,v)=\sum_{i=u}^{v-1}s_i$. With $X_t=q_t+a_t$, unrolling~\eqref{eq:queue} gives
+\begin{align}
+X_t=\max\bigl\{q_0+A(0,t+1)-S(0,t),\nonumber\\
+\max_{0\le u\le t}\{A(u,t+1)-S(u,t)\}\bigr\}.
+\label{eq:workloadexact}
+\end{align}
+At $t=0$ this gives $q_0+a_0$, since the second term is $a_0$. To advance one slot, subtract $s_t$ from each candidate, take a maximum with zero, and add $a_{t+1}$. Each old interval then gains the new arrivals and the new preceding service. The zero candidate gives the newly possible busy start at $u=t+1$. This verifies~\eqref{eq:workloadexact} by induction.
+
+The service positions of the cohort from slot $t$ follow exactly the $q_t$ packets ahead of it. Let $m_t$ be the number of its late packets. Then
+\begin{align}
+m_t
+&=a_t-\min\{a_t,[S(t,t+D)-q_t]^+\}\nonumber\\
+&=\min\{a_t,[X_t-S(t,t+D)]^+\}.
+\label{eq:exactcohort}
+\end{align}
+If cumulative service before the deadline falls short of the older backlog, the entire cohort is late. At the other extreme, service may clear all older work and the cohort. The expression covers both cases. Arrivals behind the cohort may use service after it has finished without changing the miss count. Substituting the valid upper bounds on $a_t$ and $X_t$ and the lower bound on $S(t,t+D)$ proves~\eqref{eq:cohort}. The realized queue evaluator sums~\eqref{eq:exactcohort} over eligible slots, and the independent packet evaluator compares each service time with that packet's deadline.
+
+To obtain the aggregate certificate, define a directed edge from $u$ to $v$ on the time grid whenever $u<v$. Assign it the cost $G_j(u,v)$ from~\eqref{eq:aggregate}. Every path from zero to $T$ partitions arrivals by disjoint intervals, and the sum of its edge costs bounds the number of late packets. The minimum path cost is computed in topological order. If an interval crossing a cut makes a bound tighter, the path may use that interval directly. All adjacent-slot paths remain feasible, so the minimum cannot exceed the sum of the cohort caps. This additive graph uses no independence between arrivals or their misses.
+
+The closure step uses a graph with the same vertices and the raw interval bounds as edge costs. If $\widetilde C$ denotes its minimum path cost on every interval, then
+\begin{align}
+\widetilde C(u,v)
+=\min_{u<w\le v}\{C(u,w)+\widetilde C(w,v)\},
+\qquad \widetilde C(v,v)=0 .
+\label{eq:closure}
+\end{align}
+Taking the direct edge shows $\widetilde C\le C$. Joining two paths shows that $\widetilde C$ is subadditive across cuts. Validity follows because all its partitions upper-bound the same arrival sum. Any subadditive upper-bound matrix below $C$ is bounded from above by these minimum partition costs. This last property identifies the ordering used for comparison with the uncompressed reference. Closure is applied to all decoded arrival descriptions ahead of the cohort calculation.
+
+\section{Probability of contract violations}
+\label{app:prob}
+Let $\mathcal E$ be the event that traffic, count and backlog satisfy their bounds and that a declared clock offset gives a valid service lower bound. Proposition~\ref{prop:cert} implies
+\begin{align}
+\Pr(\mathrm{approve},\mathrm{noncompliant})
+\le \Pr(\mathcal E^{\rm c}).
+\end{align}
+With marginal failure bounds for the separate assertions, a union bound applies. Probabilities conditional on noncompliance or approval use their respective event probabilities as denominators. The probe analysis measures completions for a specific workload. The available service stipulated by $\mathcal E$ requires an independent argument.
+
+\section{Evaluation and reproduction details}
+\label{app:repro}
+The FIFO generator crosses four workload families with nominal loads of 5, 8, and 11 packets per slot and service margins of $-1$, 0, and 2 packets per slot. Development marks occur at slots 12 and 28. Evaluation draws the first mark from slots 8--16 and the second from 25--34. The lagged family shifts a scheduled service change by three to six slots. Generation starts with burst tokens and replenishes at slot boundaries. It checks a minimum scheduled count in every slot and uses its sum as the count floor. Initial backlog is zero to eight packets. Service realization stays above the floor with one shift throughout the horizon.
+
+The queue verification exhaustively checks 11{,}673 small schedules. A separate audit reconstructs 1{,}944 labels and verifies 144 serialized bounds. Native traces retain offered releases, refusals, ingress, fragments, DCI grants and both protected and competing completions. We score each fixed fresh panel from its checksum-verified traces and reproduce counts with an independent timestamp pass. Application cohort membership is based on the scheduled ingress bucket, which is set before the cutover. The deadline of every member uses its application release time, including refused packets. All primary native comparisons use the same paired configuration and release timestamps.

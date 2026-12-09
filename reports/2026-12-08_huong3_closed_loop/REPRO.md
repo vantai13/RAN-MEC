@@ -1,0 +1,12 @@
+# Reproduce RAN–MEC closed-loop and PRB lending
+Doan Van Tai, 08 Dec 2026. The LTE simulator is ns-3.47. The four isolated native variants are native, loan, fit and fit2. Each folder has build.sh and compiled local binaries. All patched ns-3 code retains upstream license headers. Build in a separate copy if re-running a locked panel. The causal decision helper is native/controller.h, copied in the three variants. Top-level Python uses standard libraries.
+
+Commands actually used:
+- bash native/build.sh and compile native/controller_test.cc and native/route_cli.cc with C++23, -Wall -Wextra -Werror. Run native/controller_test and python3 loopback.py. The loopback JSON records both server destinations, a stale observation and an explicit deadline-forced commit.
+- python3 experiment.py capture dev --first 810000 --workers 8 and python3 experiment.py score dev. Independent replay python3 audit.py dev.
+- bash loan/build.sh, python3 loan_study.py capture loan_dev --first 820000 --workers 10 and python3 loan_study.py score loan_dev. The automated response uses output files dev separated from final validation. The first fit compile checked FAIL for a mismatched function-pointer signature in the patch calling code. Recompilation with the correct signature succeeded before any fit simulation.
+- bash fit2/build.sh and python3 fit2_study.py capture fit2_dev --first 820000 --workers 10 with the fixed nine arm names reconstructed by fit2_dev/manifest.json. Score with python3 fit2_study.py score fit2_dev, then python3 audit.py fit_dev fit2_dev.
+- sha256sum -c truth.sha256. The final two native batches use python3 fit2_study.py capture truth_epa --first 840000 --repeat 2 --workers 6 --lock truth.sha256 or capture truth_eva --first 850000 --repeat 2 --channel EVA --workers 4 --lock truth.sha256, with CONFIRM.md's six declared arms. Score each with fit2_study.py score PANEL --lock truth.sha256.
+- Result validation uses python3 loan_validation.py PANEL queue_g3_b44_t324_fit fixed_g3_b44_t324_fit. Each manifest includes native seed, coordinates, arm and SHA-256 for every raw CSV. Audit directly checks RLC completion outcome, endpoint application release signature, selected site, pre-action qTX and no mid-episode route reversal. Separate packet-count code verifies competing deadlines and comparisons across arms.
+
+Working logs and outputs remain outside the paper folder. No commit, push, VM, or live RAN changes are needed to read them.

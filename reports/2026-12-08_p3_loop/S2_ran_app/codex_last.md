@@ -1,0 +1,5 @@
+Đã hoàn tất khảo sát S2. Sàng lọc **111 bản ghi, 108 tiêu đề khác nhau**, giữ **23 bài** gồm 22 bài đọc theo phần và một bài đọc abstract. [Báo cáo](S2_ran_app/REPORT.md) · [Bảng dữ liệu](S2_ran_app/TABLE.csv)
+
+- **Kết quả đối chiếu.** SMEC đạt **91,2%** AR đúng SLO so với **60,4%** của Tutti trên testbed tải động. QCON đạt **38 so với 8 FPS ở p01** khi replay trace OpX, so với 5QI. [SMEC](https://www.usenix.org/conference/nsdi26/presentation/zhang-xiao) · [QCON](https://www.usenix.org/conference/nsdi26/presentation/lee)
+- **Paper 3 v07.** Chưa xác nhận được benchmark công khai ghép đổi replica/PSA trong cùng bearer với deadline của từng frame cũ và mới. Đã đối chiếu clause Rel-18/19, so sánh năm công trình gần nhất và đặc tả bốn kill test. Các kill test chưa chạy. [TREND.md](S2_ran_app/TREND.md)
+- **Kiểm chứng.** `render_tables.py` và `validate.py` đều PASS. Đã lưu **21 PDF**, gồm 14 PDF bài báo và 7 PDF tiêu chuẩn. Các lỗi truy cập và bài cần lấy qua thư viện đã được ghi lại. [Log kiểm chứng](S2_ran_app/VALIDATION.log) · [Danh mục PDF](S2_ran_app/PDF_MANIFEST.csv) · [Nhật ký tìm kiếm](S2_ran_app/SEARCH_LOG.md) · [Bài cần truy cập](S2_ran_app/PAYWALLED.md)

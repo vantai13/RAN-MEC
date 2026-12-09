@@ -1,0 +1,7 @@
+# SYS2 · Đọc guard RSRP phía thu
+
+Người phụ trách **Doan Van Tai**, 07/12/2026. Quy tắc từ exploration calibration cũ là min RSRP protected UE trong [290,310] ms ≥−88 dBm, ít nhất bốn mẫu. Decision 320 ms. FIXED k=3 SDU/opportunity, L=3 ms. Thiết kế thử ước lượng độ trễ báo cáo 10 ms bằng cutoff trên timestamp. Không dùng khoảng cách hay nhãn sau cutover. Voice of scope là UE receiver-derived, chưa có đường báo cáo tương đương được xác nhận trên eNB.
+
+Old heldout raw đã mở trước vòng này. Chỉ replay đúng seed/cấu hình và yêu cầu raw stdout retest giống từng byte. Đánh giá đúng cặp đã chọn. Nếu dữ liệu exposed không đạt support ≥24 với hai lớp trong issued, số đúng có premise ≥25% trên toàn compliant, invalid/issued ≤5%, và không có duyệt sai dưới premise thì dừng scope. Không dùng nó để chỉnh ngưỡng tiếp. Tách hai lớp khái niệm performance observed và coverage confidence interval.
+
+Nếu old đủ tiêu chí, xác nhận một lần với EPA fresh 240 ca. Nhánh EVA 120 giữ nguyên phạm vi khoảng cách, tải, prefill và scheduler để mô tả transfer. Các split không có dữ liệu outcome mở trước quyết định này. Cần kể riêng false approvals và contract violations kể cả ca đúng nhãn. Thử nghiệm giữ simulator và semantics, không đánh đồng risk thống kê với chứng nhận deterministic. So sánh trên cùng ca với SYS1, cặp (3,3) không guard, và guard khoảng cách lab 120 m. AUC của bộ lọc đã khám phá chỉ mô tả discriminative signal. Cực tiểu RSRP có thể là proxy của path loss và không chứng minh causality độc lập với distance.

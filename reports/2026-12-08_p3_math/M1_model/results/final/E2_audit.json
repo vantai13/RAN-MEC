@@ -1,0 +1,18 @@
+{
+  "experiment": "E2",
+  "scenarios": 320,
+  "policy_episodes": 10880,
+  "checks": 4526080,
+  "summary_rows": 544,
+  "oracle_violations": 0,
+  "oracle_milp_scenarios": 40,
+  "elapsed_seconds": 138.18946670100013,
+  "workers": 4,
+  "shard": 0,
+  "shards": 1,
+  "pf": {
+    "exponent": 2.0,
+    "efold_ms": 99.49916247342216,
+    "source": "M2:scheduler.model_pf_fairness_exponent,model_pf_update_alpha"
+  }
+}

@@ -1,0 +1,113 @@
+cell,oracle,seed,branch,window_ms,offered,choice_v5,choice_v5b,met_v5,met_v5b,oracle_upper_bound_v5,oracle_upper_bound_v5b,oracle_exact_v5,oracle_exact_v5b
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving,copy_based_oracle,88100,correct,100,71,L0:4/0,L0:4/0,69,69,69,69,True,True
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving,copy_based_oracle,88100,correct,200,80,L0:4/0,L0:4/0,78,78,78,78,True,True
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving,copy_based_oracle,88100,wrong,100,71,L0:4/0,L0:4/0,69,69,69,69,True,True
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving,copy_based_oracle,88100,wrong,200,80,L0:4/0,L0:4/0,78,78,78,78,True,True
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving,copy_based_oracle,88101,correct,100,71,L4:3/40,L4:3/40,66,66,66,66,True,True
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving,copy_based_oracle,88101,correct,200,81,L4:3/40,L4:3/40,76,76,76,76,True,True
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving,copy_based_oracle,88101,wrong,100,71,L0:3/0,L0:3/0,65,65,66,66,False,False
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving,copy_based_oracle,88101,wrong,200,81,L2:3/40/2,L2:3/40/2,75,75,76,76,False,False
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving,extended_oracle,88100,correct,100,71,L0:4/0,L0:4/0,69,69,69,69,True,True
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving,extended_oracle,88100,correct,200,80,L0:4/0,L0:4/0,78,78,78,78,True,True
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving,extended_oracle,88100,wrong,100,71,L0:4/0,L0:4/0,69,69,69,69,True,True
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving,extended_oracle,88100,wrong,200,80,L0:4/0,L0:4/0,78,78,78,78,True,True
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving,extended_oracle,88101,correct,100,71,L4:3/40,L5:3/0/10,66,69,66,69,True,True
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving,extended_oracle,88101,correct,200,81,L4:3/40,L5:3/0/10,76,79,76,79,True,True
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving,extended_oracle,88101,wrong,100,71,L0:3/0,L0:3/0,65,65,66,66,False,False
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving,extended_oracle,88101,wrong,200,81,L2:3/40/2,L2:3/40/2,75,75,76,76,False,False
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,copy_based_oracle,88100,correct,100,47,L4:3/0,L4:3/0,21,21,21,21,True,True
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,copy_based_oracle,88100,correct,200,53,L4:3/0,L4:3/0,21,21,21,21,True,True
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,copy_based_oracle,88100,wrong,100,47,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,21,21,21,21,True,True
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,copy_based_oracle,88100,wrong,200,53,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,21,21,21,21,True,True
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,copy_based_oracle,88101,correct,100,48,L4:3/0,L4:3/0,43,43,43,43,True,True
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,copy_based_oracle,88101,correct,200,54,L4:3/0,L4:3/0,47,47,47,47,True,True
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,copy_based_oracle,88101,wrong,100,48,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,43,43,43,43,True,True
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,copy_based_oracle,88101,wrong,200,54,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,47,47,47,47,True,True
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,extended_oracle,88100,correct,100,47,L4:3/0,L4:3/0,21,21,21,21,True,True
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,extended_oracle,88100,correct,200,53,L4:3/0,L4:3/0,21,21,21,21,True,True
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,extended_oracle,88100,wrong,100,47,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,21,21,21,21,True,True
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,extended_oracle,88100,wrong,200,53,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,21,21,21,21,True,True
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,extended_oracle,88101,correct,100,48,L4:3/0,L4:3/0,43,43,43,43,True,True
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,extended_oracle,88101,correct,200,54,L4:3/0,L4:3/0,47,47,47,47,True,True
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,extended_oracle,88101,wrong,100,48,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,43,43,43,43,True,True
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,extended_oracle,88101,wrong,200,54,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,47,47,47,47,True,True
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,copy_based_oracle,88100,correct,100,71,L0:3/0,L0:3/0,66,66,66,66,True,True
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,copy_based_oracle,88100,correct,200,80,L0:3/0,L0:3/0,75,75,75,75,True,True
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,copy_based_oracle,88100,wrong,100,71,L0:3/0,L0:3/0,66,66,66,66,True,True
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,copy_based_oracle,88100,wrong,200,80,L0:3/0,L0:3/0,75,75,75,75,True,True
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,copy_based_oracle,88101,correct,100,71,L0:4/40,L0:4/40,1,1,4,4,False,False
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,copy_based_oracle,88101,correct,200,81,L0:4/40,L0:4/40,1,1,4,4,False,False
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,copy_based_oracle,88101,wrong,100,71,L0:4/40,L0:4/40,1,1,4,4,False,False
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,copy_based_oracle,88101,wrong,200,81,L0:4/40,L0:4/40,1,1,4,4,False,False
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,extended_oracle,88100,correct,100,71,L0:3/0,L0:3/0,66,66,66,66,True,True
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,extended_oracle,88100,correct,200,80,L0:3/0,L0:3/0,75,75,75,75,True,True
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,extended_oracle,88100,wrong,100,71,L0:3/0,L0:3/0,66,66,66,66,True,True
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,extended_oracle,88100,wrong,200,80,L0:3/0,L0:3/0,75,75,75,75,True,True
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,extended_oracle,88101,correct,100,71,L0:4/40,L0:4/40,1,1,4,4,False,False
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,extended_oracle,88101,correct,200,81,L0:4/40,L0:4/40,1,1,4,4,False,False
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,extended_oracle,88101,wrong,100,71,L0:4/40,L0:4/40,1,1,4,4,False,False
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,extended_oracle,88101,wrong,200,81,L0:4/40,L0:4/40,1,1,4,4,False,False
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,copy_based_oracle,88100,correct,100,77,L0:4/0,L0:4/0,75,75,75,75,True,True
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,copy_based_oracle,88100,correct,200,86,L0:4/0,L0:4/0,84,84,84,84,True,True
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,copy_based_oracle,88100,wrong,100,77,L0:4/0,L0:4/0,75,75,75,75,True,True
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,copy_based_oracle,88100,wrong,200,86,L0:4/0,L0:4/0,84,84,84,84,True,True
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,copy_based_oracle,88101,correct,100,78,L4:3/0,L4:3/0,73,73,73,73,True,True
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,copy_based_oracle,88101,correct,200,87,L4:3/0,L4:3/0,82,82,82,82,True,True
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,copy_based_oracle,88101,wrong,100,78,L2:3/40/1,L2:3/40/1,70,70,71,71,False,False
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,copy_based_oracle,88101,wrong,200,87,L2:3/40/1,L2:3/40/1,79,79,80,80,False,False
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,extended_oracle,88100,correct,100,77,L0:4/0,L0:4/0,75,75,75,75,True,True
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,extended_oracle,88100,correct,200,86,L0:4/0,L0:4/0,84,84,84,84,True,True
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,extended_oracle,88100,wrong,100,77,L0:4/0,L0:4/0,75,75,75,75,True,True
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,extended_oracle,88100,wrong,200,86,L0:4/0,L0:4/0,84,84,84,84,True,True
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,extended_oracle,88101,correct,100,78,L4:3/0,L4:3/0,73,73,73,73,True,True
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,extended_oracle,88101,correct,200,87,L4:3/0,L4:3/0,82,82,82,82,True,True
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,extended_oracle,88101,wrong,100,78,L2:3/40/1,L2:3/40/1,70,70,71,71,False,False
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,extended_oracle,88101,wrong,200,87,L2:3/40/1,L2:3/40/1,79,79,80,80,False,False
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,copy_based_oracle,88100,correct,100,47,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,37,37,39,39,False,False
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,copy_based_oracle,88100,correct,200,53,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,41,41,43,43,False,False
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,copy_based_oracle,88100,wrong,100,47,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,37,37,39,39,False,False
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,copy_based_oracle,88100,wrong,200,53,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,41,41,43,43,False,False
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,copy_based_oracle,88101,correct,100,48,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,35,35,37,37,False,False
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,copy_based_oracle,88101,correct,200,54,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,39,39,41,41,False,False
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,copy_based_oracle,88101,wrong,100,48,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,35,35,37,37,False,False
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,copy_based_oracle,88101,wrong,200,54,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,39,39,41,41,False,False
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,extended_oracle,88100,correct,100,47,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,37,37,39,39,False,False
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,extended_oracle,88100,correct,200,53,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,41,41,43,43,False,False
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,extended_oracle,88100,wrong,100,47,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,37,37,39,39,False,False
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,extended_oracle,88100,wrong,200,53,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,41,41,43,43,False,False
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,extended_oracle,88101,correct,100,48,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,35,35,37,37,False,False
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,extended_oracle,88101,correct,200,54,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,39,39,41,41,False,False
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,extended_oracle,88101,wrong,100,48,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,35,35,37,37,False,False
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,extended_oracle,88101,wrong,200,54,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,39,39,41,41,False,False
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,copy_based_oracle,88100,correct,100,71,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,66,66,66,66,True,True
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,copy_based_oracle,88100,correct,200,80,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,75,75,75,75,True,True
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,copy_based_oracle,88100,wrong,100,71,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,66,66,66,66,True,True
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,copy_based_oracle,88100,wrong,200,80,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,75,75,75,75,True,True
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,copy_based_oracle,88101,correct,100,72,copy-based oracle menu:320.0/-45.0,copy-based oracle menu:320.0/-45.0,63,63,64,64,False,False
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,copy_based_oracle,88101,correct,200,81,copy-based oracle menu:320.0/-45.0,copy-based oracle menu:320.0/-45.0,66,66,68,68,False,False
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,copy_based_oracle,88101,wrong,100,72,copy-based oracle menu:320.0/-45.0,copy-based oracle menu:320.0/-45.0,63,63,64,64,False,False
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,copy_based_oracle,88101,wrong,200,81,copy-based oracle menu:320.0/-45.0,copy-based oracle menu:320.0/-45.0,66,66,68,68,False,False
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,extended_oracle,88100,correct,100,71,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,66,66,66,66,True,True
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,extended_oracle,88100,correct,200,80,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,75,75,75,75,True,True
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,extended_oracle,88100,wrong,100,71,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,66,66,66,66,True,True
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,extended_oracle,88100,wrong,200,80,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,75,75,75,75,True,True
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,extended_oracle,88101,correct,100,72,copy-based oracle menu:320.0/-45.0,L5:5/100/3,63,64,64,64,False,True
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,extended_oracle,88101,correct,200,81,copy-based oracle menu:320.0/-45.0,L5:5/100/3,66,67,68,68,False,False
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,extended_oracle,88101,wrong,100,72,copy-based oracle menu:320.0/-45.0,copy-based oracle menu:320.0/-45.0,63,63,64,64,False,False
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,extended_oracle,88101,wrong,200,81,copy-based oracle menu:320.0/-45.0,copy-based oracle menu:320.0/-45.0,66,66,68,68,False,False
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,copy_based_oracle,88100,correct,100,77,L4:3/0,L4:3/0,68,68,68,68,True,True
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,copy_based_oracle,88100,correct,200,86,L4:3/0,L4:3/0,77,77,77,77,True,True
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,copy_based_oracle,88100,wrong,100,77,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,68,68,68,68,True,True
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,copy_based_oracle,88100,wrong,200,86,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,77,77,77,77,True,True
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,copy_based_oracle,88101,correct,100,78,L4:3/0,L4:3/0,60,60,69,69,False,False
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,copy_based_oracle,88101,correct,200,87,L4:3/0,L4:3/0,64,64,78,78,False,False
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,copy_based_oracle,88101,wrong,100,78,copy-based oracle menu:0.0/-99.0,copy-based oracle menu:0.0/-99.0,57,57,68,68,False,False
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,copy_based_oracle,88101,wrong,200,87,copy-based oracle menu:0.0/-99.0,copy-based oracle menu:0.0/-99.0,61,61,77,77,False,False
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,extended_oracle,88100,correct,100,77,L4:3/0,L4:3/0,68,68,68,68,True,True
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,extended_oracle,88100,correct,200,86,L4:3/0,L4:3/0,77,77,77,77,True,True
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,extended_oracle,88100,wrong,100,77,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,68,68,68,68,True,True
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,extended_oracle,88100,wrong,200,86,copy-based oracle menu:0.0/-100.0,copy-based oracle menu:0.0/-100.0,77,77,77,77,True,True
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,extended_oracle,88101,correct,100,78,L4:3/0,L4:3/0,60,60,69,69,False,False
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,extended_oracle,88101,correct,200,87,L4:3/0,L4:3/0,64,64,78,78,False,False
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,extended_oracle,88101,wrong,100,78,copy-based oracle menu:0.0/-99.0,copy-based oracle menu:0.0/-99.0,57,57,68,68,False,False
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving,extended_oracle,88101,wrong,200,87,copy-based oracle menu:0.0/-99.0,copy-based oracle menu:0.0/-99.0,61,61,77,77,False,False

@@ -1,0 +1,4 @@
+cell,panel,part,weight,slot_runs,cpu_s,wall_s,mb,dynamic,bw,overhead,cv,fps,app,load,rivals,trigger,x,limit,hold,profile,warm,region,reviewer,change_bound_ms,signature
+09b72c1e10421538,core,premise,1,1028,105.02650161099999,105.0884264510023,2.3,0.041,1,10,0.25,60,15,0.7,1,mobility,5,50,10,urban_micro_cg_g1,5,source_anchored,1,133,60365e6191fdb8e863844f92e8de777b721dc92ef191bcba0daa28962eb6beb0
+30c2dfb142f9a98c,core,premise,1,973,79.108372412,79.10900472699723,2.3,0.041,1,10,1,60,15,0.7,1,maintenance,0,50,10,urban_micro_cg_g1,5,source_anchored,1,128,60365e6191fdb8e863844f92e8de777b721dc92ef191bcba0daa28962eb6beb0
+7fd59dfb57db45e5,core,premise,1,1002,98.289237034,98.37386296300247,2.3,0.041,1,10,0,60,15,0.7,1,maintenance,0,50,10,urban_micro_cg_g1,5,source_anchored,1,128,60365e6191fdb8e863844f92e8de777b721dc92ef191bcba0daa28962eb6beb0

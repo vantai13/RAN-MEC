@@ -1,0 +1,6 @@
+cells 25, pairs 191
+mean met: INC 59.70  A=S_WAIT_P 69.17  M_HOLD 67.94  B=best static menu (hindsight per cell) 71.39  C=best per seed in menu 71.96  OR 72.00
+B-A (richer static grid + hindsight cell choice) 2.22; C-B (per-seed adaptivity in menu) 0.57; OR-C (outside menu) 0.04; cells with C>OR 8
+best static menu choice per cell: ['0ms/r3', '0ms/r3', '0ms/r3', '160ms/now', '180ms/now', '180ms/now', '220ms/now', '220ms/now', '220ms/r1', '240ms/r1', '280ms/now', '320ms/now', '320ms/r1', '320ms/r1', '320ms/r1', '320ms/r1', '320ms/r1', '320ms/r1', '320ms/r1', '320ms/r1', '320ms/r1', '320ms/r1', '320ms/r1', '320ms/r1', '80ms/r2']
+cells with C-B >= 0.5: 12 of 25
+587.74 s wall 14.38 s user

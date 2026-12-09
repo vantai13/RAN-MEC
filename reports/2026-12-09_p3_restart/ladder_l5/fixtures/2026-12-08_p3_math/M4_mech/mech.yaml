@@ -1,0 +1,99 @@
+# Doan Van Tai, P3-math M4. Tra nguồn và tính toán có hỗ trợ Codex, 08/12/2026.
+# value: null biểu thị đại lượng chưa xác nhận. Một danh sách biểu thị miền của cùng một tham số.
+# Với giả định, source là điểm neo kỹ thuật, còn locator ghi rõ lựa chọn M4.
+keyframe:
+  gop_frames: {value: 8, unit: frames, source: &gop {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'TR 38.838 V17.0.0 §5.1.2.1 Table 5.1.2.1-1, Option 1B'}, reading_level: AI-T, assumption: false}
+  gop_frame_rate: {value: 60, unit: fps, source: *gop, reading_level: AI-T, assumption: false}
+  gop_ip_baseline: {value: [1.5, 2], unit: I/P mean-size ratio, source: *gop, reading_level: AI-T, assumption: false}
+  gop_ip_optional: {value: 3, unit: I/P mean-size ratio, source: *gop, reading_level: AI-T, assumption: false}
+  gop_size_sd: {value: 0.105, unit: fraction of class mean before truncation, source: *gop, reading_level: AI-T, assumption: false}
+  gop_size_limits: {value: [0.5, 1.5], unit: multiples of class mean, source: *gop, reading_level: AI-T, assumption: false}
+  paired_rate_control_ip: {value: 1, unit: I/P mean-size ratio, source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: '§5.1.1 single-stream motivation, paired M4 no-size-uplift control'}, reading_level: AI-T, assumption: true}
+  cg_bitrate: {value: [8, 30], unit: Mbit/s, source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'TR 38.838 Table 5.4.1-1'}, reading_level: AI-T, assumption: false}
+  vr_bitrate: {value: [30, 45], unit: Mbit/s, source: &xrconfig {url: 'https://www.etsi.org/deliver/etsi_tr/126900_126999/126926/18.02.00_60/tr_126926v180200p.pdf', locator: 'TR 26.926 §6.4 and Table 6.4-1'}, reading_level: AI-T, assumption: false}
+  vr_intra_slices_per_eye_per_frame: {value: 1, unit: slices, source: *xrconfig, reading_level: AI-T, assumption: false}
+  vr_slices_per_eye_per_frame: {value: 8, unit: slices, source: *xrconfig, reading_level: AI-T, assumption: false}
+  cold_start_keyframe: {value: true, unit: boolean in cold encoder mode, source: {url: 'https://github.com/LizardByte/Sunshine/blob/dd2d240ce5d2ef1f01292c0175d55893803add71/src/video.cpp#L3255-L3286', locator: 'Sunshine new capture session raises IDR request, extrapolation to P3 replica change'}, reading_level: AI-T, assumption: true}
+  warm_state_carryover_extra_keyframe: {value: false, unit: boolean in paired state-preserving control, source: {url: 'https://www.rfc-editor.org/rfc/rfc6184.html#section-8.5', locator: 'RFC 6184 §8.5 decoder refresh procedures, M4 no-reset counterfactual'}, reading_level: AI-T, assumption: true}
+  vr2_5_fps: {value: 60, unit: fps, source: &vr2 {url: 'https://dash.akamaized.net/WAVE/3GPP/XRTraffic/Traces/Candidate/VR2/vr2-5_0.zip', locator: 'TR 26.926 §6.5.1.1 companion, VR2-5 user 0 encoder[0].json and S-Trace_VR2-5[0].csv; type/frame_index/buffer/size; calc_vr2.py'}, reading_level: AI-T, assumption: false}
+  vr2_5_target_rate: {value: 30, unit: Mbit/s, source: *vr2, reading_level: AI-T, assumption: false}
+  vr2_5_observed_rate: {value: 25.014328266666666, unit: Mbit/s of S-Trace payload, source: *vr2, reading_level: AI-T, assumption: false, basis: calculation}
+  vr2_5_total_count: {value: 3600, unit: stereo frames, source: *vr2, reading_level: AI-T, assumption: false, basis: calculation}
+  vr2_5_intra_count: {value: 450, unit: stereo frames, source: *vr2, reading_level: AI-T, assumption: false, basis: calculation}
+  vr2_5_inter_count: {value: 3150, unit: stereo frames, source: *vr2, reading_level: AI-T, assumption: false, basis: calculation}
+  vr2_5_intra_mean: {value: 55312.508888888886, unit: byte/stereo frame, source: *vr2, reading_level: AI-T, assumption: false, basis: calculation}
+  vr2_5_inter_mean: {value: 51656.13746031746, unit: byte/stereo frame, source: *vr2, reading_level: AI-T, assumption: false, basis: calculation}
+  vr2_5_ip_mean_ratio: {value: 1.070782904187915, unit: intra/inter ratio of means, source: *vr2, reading_level: AI-T, assumption: false, basis: calculation}
+  vr2_5_ip_median_ratio: {value: 1.008285784230646, unit: intra/inter ratio of medians, source: *vr2, reading_level: AI-T, assumption: false, basis: calculation}
+  vr2_5_first_intra_size: {value: 61531, unit: byte/stereo frame, source: *vr2, reading_level: AI-T, assumption: false, basis: calculation}
+  vr2_5_first_intra_over_mean_inter: {value: 1.1911653295267859, unit: first intra/mean inter, source: *vr2, reading_level: AI-T, assumption: false, basis: calculation}
+  typical_production_restart_ip_ratio: {value: null, unit: I/P mean-size ratio, source: {url: 'https://www.usenix.org/system/files/conference/nsdi26/nsdi26spring_wang-jing_prepub.pdf', locator: 'Tencent START §3.4 loss recovery and §6.1 deployment, no matched encoder-relocation I/P distribution'}, reading_level: AI-T, assumption: false}
+
+end_marker:
+  message_type: {value: 254, unit: GTP-U message type, source: {url: 'https://www.etsi.org/deliver/etsi_ts/129200_129299/129281/18.02.00_60/ts_129281v180200p.pdf', locator: 'TS 29.281 Table 6.1-1 and §§7.3.2.1, 7.3.2.3'}, reading_level: AI-T, assumption: false}
+  measured_or_specified_dl_hold: {value: null, unit: ms, source: &marker {url: 'https://www.etsi.org/deliver/etsi_ts/123500_123599/123502/18.09.00_60/ts_123502v180900p.pdf', locator: 'TS 23.502 §4.2.3.2 steps 6c, 7a, 8a, 9 and 10, release event without a numeric hold time'}, reading_level: AI-T, assumption: false}
+  hold_sweep: {value: [0, 1, 2, 5, 10, 20], unit: ms after first fresh PDU at gating node, source: {url: 'https://www.etsi.org/deliver/etsi_ts/123500_123599/123502/18.09.00_60/ts_123502v180900p.pdf', locator: '§4.2.3.2 steps 6c–10 motivate gate, M4 sensitivity grid rather than specified delays'}, reading_level: AI-T, assumption: true}
+  app_only_gate_enabled: {value: false, unit: boolean baseline in same-tunnel EAS-only switch, source: {url: 'https://www.etsi.org/deliver/etsi_ts/123500_123599/123548/18.09.00_60/ts_123548v180900p.pdf', locator: 'TS 23.548 §§6.3.1, 6.3.5, M4 same-tunnel control'}, reading_level: AI-T, assumption: true}
+
+pdu_set:
+  xr_vr_budget_profile: {value: 10, unit: ms at RAN frame clock, source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'TR 38.838 §§5.1.1.3–4 and Table 5.3.1-1, VR evaluation PDB'}, reading_level: AI-T, assumption: false}
+  xr_cg_budget_profile: {value: 15, unit: ms at RAN frame clock, source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'TR 38.838 §§5.1.1.3–4 and Table 5.4.1-1, CG evaluation PDB'}, reading_level: AI-T, assumption: false}
+  xr_frame_error_profile: {value: 0.01, unit: fraction of frames in XR evaluation, source: {url: 'https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip', locator: 'TR 38.838 §§5.1.1.3–4 and Tables 5.3.1-3 and 5.4.1-3, evaluation PER'}, reading_level: AI-T, assumption: false}
+  psi_codes: {value: [0, 15], unit: inclusive PSI code range, source: &pdu415 {url: 'https://www.etsi.org/deliver/etsi_ts/138400_138499/138415/18.02.00_60/ts_138415v180200p.pdf', locator: 'TS 38.415 §§6.5.3.7–6.5.3.12, 0 undefined and 1 highest / 15 lowest'}, reading_level: AI-T, assumption: false}
+  psi_no_dependents: {value: [14, 15], unit: inclusive PSI code range, source: &psi_video {url: 'https://www.etsi.org/deliver/etsi_ts/126500_126599/126522/18.02.00_60/ts_126522v180200p.pdf', locator: 'TS 26.522 §4.2.6.2.5, PDU Set dependency mapping'}, reading_level: AI-T, assumption: false}
+  psi_some_dependents_in_stream: {value: [9, 13], unit: inclusive PSI code range, source: *psi_video, reading_level: AI-T, assumption: false}
+  psi_all_dependents_in_stream: {value: [6, 8], unit: inclusive PSI code range, source: *psi_video, reading_level: AI-T, assumption: false}
+  psi_example_idr_reference: {value: 9, unit: PSI code when some sets in same stream depend on it, source: *psi_video, reading_level: AI-T, assumption: true}
+  psi_example_no_dependents: {value: 14, unit: PSI code if no other set depends on it, source: *psi_video, reading_level: AI-T, assumption: true}
+  set_number_bits: {value: 10, unit: bit, source: *pdu415, reading_level: AI-T, assumption: false}
+  packet_number_bits: {value: 8, unit: bit, source: *pdu415, reading_level: AI-T, assumption: false}
+  set_size_bits: {value: 24, unit: bit, source: *pdu415, reading_level: AI-T, assumption: false}
+  psi_hi_all_segments: {value: true, unit: boolean for all-required XR variant, source: {url: 'https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/18.09.00_60/ts_123501v180900p.pdf', locator: 'TS 23.501 §5.7.7.4, M4 explicit choice of PSIHI'}, reading_level: AI-T, assumption: true}
+  universal_psdb: {value: null, unit: ms, source: &set501 {url: 'https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/18.09.00_60/ts_123501v180900p.pdf', locator: 'TS 23.501 §§5.7.7.1–4, optional per-flow per-direction settings'}, reading_level: AI-T, assumption: false}
+  universal_pser: {value: null, unit: probability, source: *set501, reading_level: AI-T, assumption: false}
+
+scheduler:
+  exp_a_factor_examples: {value: [6, 10], unit: multiplier of inverse delay target in ms, source: &exp {url: 'https://link.springer.com/content/pdf/10.1155/2009/510617.pdf', locator: 'Sadiq, Madan and Sampath §4.2.2 Eq. (15), p. 8'}, reading_level: AI-T, assumption: false}
+  exp_a_factor_range: {value: [5, 10], unit: inclusive multiplier range of inverse delay target in ms, source: *exp, reading_level: AI-T, assumption: false}
+  exp_c: {value: 1, unit: numerical offset with HOL in ms, source: *exp, reading_level: AI-T, assumption: false}
+  exp_delay_target_percentile: {value: 99, unit: percentile, source: *exp, reading_level: AI-T, assumption: false}
+  exp_a_factor_sweep: {value: [5, 6, 8, 10], unit: multiplier of inverse nominal delay target, source: *exp, reading_level: AI-T, assumption: true}
+  mlwdf_exppf_delay_violation_sweep: {value: [0.001, 0.01, 0.05], unit: probability of exceeding configured delay threshold, source: {url: 'https://stolyar.ise.illinois.edu/varchannel_commag.pdf', locator: 'Andrews et al. pp. 151–153, gamma coefficient; M4 tuning grid'}, reading_level: AI-T, assumption: true}
+  pf_window_sweep: {value: [50, 100, 500], unit: ms e-fold nominal, source: {url: 'https://link.springer.com/content/pdf/10.1155/2009/510617.pdf', locator: 'Sadiq et al. §4.2.1 Eq. (11), 500 subframes filter reference; M4 shared grid'}, reading_level: AI-T, assumption: true}
+  srs_pf_exponent: {value: 2, unit: exponent, source: {url: 'https://github.com/srsran/srsRAN_Project/blob/4bf1543936d062686d64c10724d2f27a9854f065/include/srsran/scheduler/config/scheduler_expert_config.h#L53-L68', locator: 'lines 53–68, time_qos defaults'}, reading_level: AI-T, assumption: false}
+  oai_pf_exponent: {value: 1, unit: exponent, source: {url: 'https://github.com/OPENAIRINTERFACE/openairinterface5g/blob/62a0a27fb4172bf314f7e32a840c1b32b765bc43/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch.c#L580-L589', locator: 'lines 580–589, inspected DL default weight'}, reading_level: AI-T, assumption: false}
+
+pdcp_discard:
+  base_enum: {value: [10, 20, 30, 40, 50, 60, 75, 100, 150, 200, 250, 300, 500, 750, 1500, infinity], unit: ms or infinity, source: &pdcp331 {url: 'https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/18.06.00_60/ts_138331v180600p.pdf', locator: 'TS 38.331 §6.3.2, PDCP-Config ASN.1 and field descriptions'}, reading_level: AI-T, assumption: false}
+  ext_r16_enum: {value: [0.5, 1, 2, 4, 6, 8], unit: ms, source: *pdcp331, reading_level: AI-T, assumption: false}
+  ext2_r17_enum: {value: 2000, unit: ms, source: *pdcp331, reading_level: AI-T, assumption: false}
+  low_importance_r18_enum: {value: [0, 2, 4, 6, 8, 10, 12, 14, 18, 22, 26, 30, 40, 50, 75, 100], unit: ms, source: *pdcp331, reading_level: AI-T, assumption: false}
+  low_importance_max_drbs: {value: 8, unit: DRBs, source: *pdcp331, reading_level: AI-T, assumption: false}
+  srs_example_5qi82: {value: 10, unit: ms, source: {url: 'https://github.com/srsran/srsRAN_Project/blob/4bf1543936d062686d64c10724d2f27a9854f065/configs/qos.yml#L465-L472', locator: 'lines 465–472, example config 5QI 82'}, reading_level: AI-T, assumption: false}
+  srs_example_5qi83: {value: 10, unit: ms, source: {url: 'https://github.com/srsran/srsRAN_Project/blob/4bf1543936d062686d64c10724d2f27a9854f065/configs/qos.yml#L492-L499', locator: 'lines 492–499, example config 5QI 83'}, reading_level: AI-T, assumption: false}
+  srs_example_5qi84: {value: 30, unit: ms, source: {url: 'https://github.com/srsran/srsRAN_Project/blob/4bf1543936d062686d64c10724d2f27a9854f065/configs/qos.yml#L519-L526', locator: 'lines 519–526, example config 5QI 84'}, reading_level: AI-T, assumption: false}
+  srs_example_5qi85: {value: 10, unit: ms, source: {url: 'https://github.com/srsran/srsRAN_Project/blob/4bf1543936d062686d64c10724d2f27a9854f065/configs/qos.yml#L546-L553', locator: 'lines 546–553, example config 5QI 85'}, reading_level: AI-T, assumption: false}
+  srs_example_default_applicable_min: {value: 10, unit: ms, source: {url: 'https://github.com/srsran/srsRAN_Project/blob/4bf1543936d062686d64c10724d2f27a9854f065/include/srsran/pdcp/pdcp_config.h#L90-L136', locator: 'lines 90–136, enum and integer parser in inspected release'}, reading_level: AI-T, assumption: false}
+  xr_timer_sweep: {value: [4, 6, 8, 10, 20, 30, infinity], unit: ms or infinity, source: *pdcp331, reading_level: AI-T, assumption: true}
+
+signaling:
+  oran_near_rt_loop: {value: [10, 1000], unit: ms control-loop timescale, source: {url: 'https://www.etsi.org/deliver/etsi_ts/103900_103999/103982/14.00.00_60/ts_103982v140000p.pdf', locator: 'ETSI TS 103 982 §§5.2, 5.3.2, O-RAN control loops'}, reading_level: AI-T, assumption: false}
+  e2_optimization_range: {value: [10, 1000], unit: ms near-real-time optimization requirements, source: {url: 'https://www.etsi.org/deliver/etsi_ts/104000_104099/104038/04.01.00_60/ts_104038v040100p.pdf', locator: 'ETSI TS 104 038 §5.1.1, E2 interface requirements'}, reading_level: AI-T, assumption: false}
+  flexapp_report_latency_p50_p95_p99: {value: [0.11, 0.11, 0.11], unit: ms per report, source: {url: 'https://www.eurecom.fr/publication/7230/download/comsys-publi-7230.pdf', locator: 'FlexApp §V-B Table II, E2*, 100000 messages at 4000/s, indication from Near-RT RIC forwarding to xApp callback'}, reading_level: AI-T, assumption: false}
+  flexapp_control_median_rtt: {value: [0.4, 1.4], unit: approximate ms RTT for one/two abstraction levels, source: {url: 'https://www.eurecom.fr/publication/7230/download/comsys-publi-7230.pdf', locator: 'FlexApp §V-C Fig. 8, visual boxplot read-off from xApp control request to ACK in an E2-emulator test'}, reading_level: AI-T, assumption: false, basis: figure_read}
+  flexapp_report_count: {value: 100000, unit: messages, source: &flex {url: 'https://www.eurecom.fr/publication/7230/download/comsys-publi-7230.pdf', locator: 'FlexApp §V-B Table II, E2* row at 4000/s'}, reading_level: AI-T, assumption: false}
+  flexapp_report_rate: {value: 4000, unit: messages/s, source: *flex, reading_level: AI-T, assumption: false}
+  edgeric_test_bandwidth: {value: 10, unit: MHz, source: &edgeric {url: 'https://www.usenix.org/system/files/nsdi24-ko.pdf', locator: 'EdgeRIC §5.1.1 Real-time operation evaluations, proceedings p. 1320'}, reading_level: AI-T, assumption: false}
+  edgeric_test_throughput: {value: 37.5, unit: approximate Mbit/s downlink, source: *edgeric, reading_level: AI-T, assumption: false}
+  edgeric_median_rtt: {value: 0.1, unit: ms RTT, source: {url: 'https://www.usenix.org/system/files/nsdi24-ko.pdf', locator: 'EdgeRIC §5.1.1 Fig. 5 and Real-time operation evaluations, proceedings p. 1320, RT-E2 IPC test 10 MHz'}, reading_level: AI-T, assumption: false}
+  nef_subscription_mean: {value: 108.1, unit: ms observed mean API latency, source: &nef {url: 'https://docs.oracle.com/en/industries/communications/cloud-native-core/3.24.2/nef-benchmarking-guide/benchmarking-model-b1.html', locator: 'Oracle NEF Traffic Influence Model B, Tables 3-20 and 3-21, 2 replicas, 90 h'}, reading_level: AI-T, assumption: false}
+  nef_unsubscription_mean: {value: 107.9, unit: ms observed mean API latency, source: *nef, reading_level: AI-T, assumption: false}
+  nef_notification_mean: {value: 30, unit: ms observed mean API latency, source: *nef, reading_level: AI-T, assumption: false}
+  nef_subscription_rate: {value: 650, unit: transactions/s, source: *nef, reading_level: AI-T, assumption: false}
+  nef_unsubscription_rate: {value: 650, unit: transactions/s, source: *nef, reading_level: AI-T, assumption: false}
+  nef_notification_rate: {value: 1250, unit: transactions/s, source: *nef, reading_level: AI-T, assumption: false}
+  nef_duration: {value: 90, unit: h, source: *nef, reading_level: AI-T, assumption: false}
+  smec_start_estimation_p99_error: {value: 10, unit: ms absolute error, source: {url: 'https://www.usenix.org/system/files/nsdi26-zhang-xiao.pdf', locator: 'SMEC §7.6.1 Fig. 19, SS example, from UE-to-RAN control signals'}, reading_level: AI-T, assumption: false}
+  smec_direct_release_plan_latency: {value: null, unit: ms, source: {url: 'https://www.usenix.org/system/files/nsdi26-zhang-xiao.pdf', locator: 'SMEC §3.4 Fig. 5 and §5.1 Fig. 7, decoupled RAN and edge schedulers, no such message'}, reading_level: AI-T, assumption: false}
+  direct_plan_delay_sweep: {value: [0, 0.5, 1, 2, 5, 10, 20], unit: ms one-way app to scheduler, source: {url: 'https://www.usenix.org/system/files/nsdi24-ko.pdf', locator: 'EdgeRIC §5.1.1 local transport motivation, M4 hypothetical app-to-scheduler delay'}, reading_level: AI-T, assumption: true}
+  slower_plan_delay_sweep: {value: [10, 20, 50, 100, 1000], unit: ms one-way app to scheduler stress grid, source: {url: 'https://www.etsi.org/deliver/etsi_ts/103900_103999/103982/14.00.00_60/ts_103982v140000p.pdf', locator: '§5.2 RIC timescales motivate a M4 stress grid, not an AF or E2 per-message spec'}, reading_level: AI-T, assumption: true}

@@ -1,0 +1,168 @@
+\section{Deadline Certification and Information Value}
+\label{sec:bound}
+We first derive a certificate and establish its ordering under changes in the contracts. We then use an exact reference to identify the sources of conservatism and define how to compare an additional record on either side of the interface.
+
+\subsection{Cohort bounds and joint arrival limits}
+\label{subsec:cohort}
+For offset $j$, define cumulative service $L_j(t)=\sum_{i=0}^{t-1}\ell_i^{(j)}$. Let $X_t=q_t+a_t$ be the workload just after slot $t$ arrivals. To bound $X_t$, expand~\eqref{eq:queue} over every possible busy interval and substitute the advertised bounds. For $j=j^\star$, this gives $X_t\le Q_j(t)$, where
+\begin{align}
+Q_j(t)=\max\bigl\{&
+q_{\max}+C(0,t+1)-L_j(t),\nonumber\\
+&\max_{0\le u\le t}
+\{C(u,t+1)-L_j(t)+L_j(u)\}\bigr\}.
+\label{eq:backlog}
+\end{align}
+The first term includes initial backlog. The second considers each start $u$ after an empty queue, including the arrivals at $u=t$. Arrivals after slot $t$ join behind its cohort. Define the cohort cap
+\begin{align}
+z_j(t)=\min\!\left\{
+C(t,t+1),[Q_j(t)-L_j(t+D)+L_j(t)]^+
+\right\}.
+\label{eq:cohort}
+\end{align}
+The first term caps misses by the cohort's arrival count. The second bounds the work remaining at its deadline using the service floor.
+
+To see why the busy-interval maximum is sufficient, follow~\eqref{eq:queue} back from slot $t$. If initial work has carried through the window, the trajectory is bounded by initial backlog plus arrivals to $t$ minus service before $t$. If the work clears at an earlier slot, set the beginning of the next interval immediately before the arrivals there. From that start the bound adds arrivals and subtracts cumulative service with initial backlog zero. If the queue is empty immediately before the current arrivals, the relevant candidate is $u=t$. Appendix~\ref{app:algebra} gives the unrolled equation and the exact cohort count under realized inputs.
+
+\begin{proposition}[Admission bound]
+\label{prop:cert}
+Set $U_j(0)=0$ for every $j\in\mathcal J$. Let $G_j(u,v)$ bound late packets arriving in $[u,v)$:
+\begin{align}
+G_j(u,v)&=\min\!\left\{C(u,v),\sum_{t=u}^{v-1}z_j(t)\right\},\nonumber\\
+U_j(v)&=\min_{0\le u<v}\{U_j(u)+G_j(u,v)\}.
+\label{eq:aggregate}
+\end{align}
+Here $U_j(v)$ bounds late packets arriving in $[0,v)$. Under the contracts in Section~\ref{sec:model}, the cutover is compliant if
+\begin{align}
+\max_{j\in\mathcal J} U_j(T) \le \epsilon N_{\min}.
+\label{eq:decision}
+\end{align}
+\end{proposition}
+
+\begin{IEEEproof}
+Use the actual offset $j^\star$. If any packet of the cohort from slot $t$ remains at its deadline, the workload ahead of and including that cohort consumed all available service through the deadline. Subtracting the cumulative floor from~\eqref{eq:backlog} bounds the remaining workload. The cohort size gives the other cap in~\eqref{eq:cohort}. In every arrival interval, the count of late packets is bounded both by its arrival count and by the sum of its cohort caps. Thus any partition of $[0,T)$ gives an upper bound on $M$, and~\eqref{eq:aggregate} minimizes this bound over partitions. Consequently $M\le U_{j^\star}(T)\le \max_{j\in\mathcal J}U_j(T)$. Equation~\eqref{eq:decision} and $0<N_{\min}\le N$ give $M/N\le\epsilon$.
+\end{IEEEproof}
+
+The partition step can exploit a burst allowance shared across slots. Consider two slots that each permit a peak of six packets, with service of two packets per slot, no initial backlog, and a one-slot deadline. The separate cohort caps sum to eight. A cumulative limit of six arrivals across both slots caps their combined misses at six. Allowing longer intervals cannot increase the bound because the partition into single slots is still available.
+
+\subsection{Effects of information and clock uncertainty}
+\label{subsec:comparison_props}
+Smaller arrival upper bounds, larger service floors, smaller initial-backlog bounds, and larger eligible-count floors all preserve any approval already made, provided they remain valid for the realized episode. The same is true of a smaller offset set that still includes a valid offset. The result concerns the bounds supplied to the verifier. Record counts are a design choice and do not by themselves imply an ordering of all the decoded bounds.
+
+\begin{proposition}[Monotonicity of the certificate]
+\label{prop:mono}
+Fix $T$, $D$, and $\epsilon$. Suppose two valid contracts refer to the same cutover. If the second has $C'(u,v)\le C(u,v)$, $q'_{\max}\le q_{\max}$, $\mathcal J'\subseteq\mathcal J$, $\ell_i'^{(j)}\ge\ell_i^{(j)}$ for every retained offset, and $N'_{\min}\ge N_{\min}$, then every approval under the first contract is also an approval under the second.
+\end{proposition}
+
+\begin{IEEEproof}
+Every candidate in~\eqref{eq:backlog} increases with its arrival limit and decreases with service over the preceding interval. This gives $Q'_j(t)\le Q_j(t)$. Future cumulative service is also larger, so the cohort cap obeys $z'_j(t)\le z_j(t)$. Every interval cost decreases and every partition remains available, hence $U'_j(T)\le U_j(T)$. The smaller offset set retains only a subset in the maximum, and the count floor raises the admissible bound in~\eqref{eq:decision}. Interval closure preserves the ordering since it minimizes the same family of partition sums for both contracts.
+\end{IEEEproof}
+
+This monotonicity determines how to read the uncompressed reference. If closure of the original arrival contract supplies an interval bound no larger than the closed compressed bounds, and its service floor dominates the decoded service, its approvals contain those of the compressed certificates. It retains the same deadline rule and does not use the realized trace. Tightening can still leave an entire group of episodes on the same side of the decision threshold. The uncompressed result therefore separates the loss from replacing the original information by a compact message from the conservatism of certification itself.
+
+For timing uncertainty, we first compute the bound under each complete shifted profile, then take the largest result. Taking the minimum service in each slot independently can combine values from different shifts into a floor that never occurs. For example, a service pulse of two packets can fall in either of two slots, giving floors $(2,0)$ and $(0,2)$. Let one packet arrive in each slot with zero initial backlog and a one-slot deadline. Each complete profile gives one late packet. Scanning the offsets yields a bound of one. The componentwise minimum is $(0,0)$ and yields a bound of two. The order of minimization and evaluation can therefore change a certification decision under the same offset set.
+
+\subsection{Exact robust reference and conservatism}
+\label{subsec:oracle}
+Let $\mathcal A$ contain all integer arrival vectors satisfying the uncompressed $C(u,v)$ constraints and the count floor. For each vector $\mathbf a\in\mathcal A$, offset $j\in\mathcal J$, backlog $q_{\max}$, and service sequence $\boldsymbol\ell^{(j)}$, let $m(\mathbf a,j)$ be the number of late packets. This pair of backlog and service attains the worst outcome for fixed $\mathbf a$ and $j$. In FIFO order, extra initial work cannot advance any eligible completion. Increasing available capacity cannot delay a completion. The backlog bound and service floors are independent constraints conditional on $j$, so their worst values can be attained together.
+
+On a small horizon, enumeration over $\mathcal A\times\mathcal J$ yields the exact worst count $M^\star$ and worst fraction $R^\star$:
+\begin{align}
+M^\star &= \max_{\mathbf a\in\mathcal A,\,j\in\mathcal J} m(\mathbf a,j), \nonumber\\
+R^\star &= \max_{\mathbf a\in\mathcal A,\,j\in\mathcal J}
+             \frac{m(\mathbf a,j)}{\sum_t a_t}.
+\label{eq:robust_oracle}
+\end{align}
+The maximizing traces may differ. The exact reference approves if $R^\star\le\epsilon$. The verifier instead divides an upper bound on the count by the lower bound $N_{\min}$. This distinction separates the loss from using a fixed denominator from the conservatism of the count bound itself.
+
+For a realized trace inside the original contract,
+\begin{align}
+M \;\le\; M^\star \;\le\; U_{\mathrm{full}} \;\le\; U_{\mathrm{enc}},
+\label{eq:count_order}
+\end{align}
+where $U_{\mathrm{full}}$ and $U_{\mathrm{enc}}$ are the largest offset-specific certificate bounds with the full and encoded descriptions. The first inequality measures the room between one realization and the worst trace allowed by the contract. Soundness gives the second. Proposition~\ref{prop:mono} gives the third when the encoding relaxes the arrival envelope or lowers the service floor under the same clock and backlog constraints. The three differences isolate contract uncertainty, conservatism of the count bound, and information lost to encoding.
+
+\subsection{Compact descriptions and verification}
+\label{subsec:code}
+The hybrid edge message combines a piecewise constant peak $p_i$ with a token-bucket rate $r$ in packets per slot and burst allowance $b$ in packets:
+\begin{align}
+C(u,v)=\min\!\left\{\sum_{i=u}^{v-1}p_i,\ r(v-u)+b\right\}.
+\label{eq:codec}
+\end{align}
+The RAN encodes its service floor as a piecewise constant lower profile. For a given segment count, each domain chooses boundaries by dynamic programming to minimize total slotwise slack relative to its planned profile. Known cutover marks break ties between segmentations with the same slack. The edge transmits the largest planned peak in each segment, and the RAN transmits the smallest planned service floor. A record stores an end slot and its value, or a bucket rate and burst. Each record uses four bytes. The two 20-byte headers carry episode and horizon information, the offset radius, and either $N_{\min}$ or $q_{\max}$. Thus a 64-byte budget leaves six records for the domains.
+
+Table~\ref{tab:codecs} lists the edge descriptions. Multiple buckets take the minimum of affine upper bounds on arrival volume as a function of interval length. For $K\ge2$ bucket records, one slope is the contract refill rate. The others are the rounded values $iP/(K-1)$ for $i=0,\ldots,K-2$, where $P$ is the largest planned peak. If $A_0(u,v)$ denotes the uncompressed arrival cap and $\rho$ is one slope, its intercept is
+\begin{align}
+b_\rho=\max\bigl\{0,\max_{u<v}\{A_0(u,v)-\rho(v-u)\}\bigr\}.
+\label{eq:affine}
+\end{align}
+Thus each line is fitted to the full local planning envelope by the same coverage criterion. It uses information about cumulative arrivals at multiple durations, even though it does not retain their phase locations. The segment-total variants send both a peak and an upper total per encoded segment. For a query within part of a segment, the contribution is bounded by the smaller of the segment total and the peak times the overlap length. Summing these contributions and applying the global bucket, where included, bounds the full query.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Information encoded by the edge side, with four bytes per record.}
+\label{tab:codecs}
+\begin{tabular}{@{}lp{0.57\columnwidth}@{}}
+\hline
+Description & Record content \\
+\hline
+Adaptive peaks & End slot and upper packet count per slot \\
+Segment totals & End slot, upper count per slot, segment total \\
+Multiple buckets & Rate and burst intercept of one affine bound \\
+Hybrid & One bucket plus adaptive peaks \\
+Hybrid with totals & One bucket plus segment totals \\
+\hline
+\end{tabular}
+\end{table}
+
+Bucket parameters alone cannot always identify when service is needed. For example, take two slots with service capacities of six and zero packets and a one-slot deadline. In one trace, six packets arrive in the first slot. In the other, they arrive in the second. For both traces, the maximum arrival count at each interval length and the total count are identical. A verifier with only those inputs and the common service profile must abstain on both if it is to avoid approving the second trace under a zero-miss target. Adding the occupied slot to the message resolves this pair. The example concerns summaries that depend on duration alone. The evaluation compares adaptive peak locations against an informed multiple-bucket baseline at the same byte cost.
+
+Algorithm~\ref{alg:verify} applies the same calculation to each message pair. Before calculating misses, the verifier replaces each $C(u,v)$ by the minimum sum of the decoded bounds over partitions of $[u,v)$, including the undivided interval. Every such sum bounds arrivals over the same interval. This interval closure costs $O(T^3)$ time and $O(T^2)$ memory. After closure, prefix sums give each interval service or cohort-cap sum in constant time. The workload and miss calculations then cost $O(|\mathcal J|T^2)$ time for one deadline.
+
+The encoders select cuts locally. If $H$ is the number of slots on a domain timeline and $E(u,v)$ is the slack of encoding $[u,v)$ in one record, the cost for $k$ segments through slot $v-1$ is
+\begin{align}
+F_k(v)=\min_{k-1\le u<v}\bigl\{F_{k-1}(u)+E(u,v)\bigr\}.
+\label{eq:codec_dp}
+\end{align}
+The base case is $F_0(0)=0$ and $F_0(v)=+\infty$ for $v>0$. The edge cost sums the difference between the segment maximum and the original slot values. The RAN cost sums the difference between the original floor and the segment minimum. The costs for all intervals can be accumulated in $O(H^2)$ operations by fixing the start and updating the running extremum and sum. Given these costs, selecting $K$ segments takes $O(KH^2)$ operations. This objective only uses the domain's own profile. The decoder, which sees both descriptions and the deadline, can favor different segment locations. This distinction is important when deciding how to extend the interface.
+
+\begin{algorithm}[t]
+\caption{Verify a planned cutover}
+\label{alg:verify}
+\begin{algorithmic}[1]
+\REQUIRE Edge and RAN messages within $B$ bytes, deadline $D$, target $\epsilon$
+\ENSURE Approve or abstain
+\STATE Decode $C$, $N_{\min}$, $q_{\max}$, $\mathcal J$, and the service profile
+\STATE Compute the interval closure of $C$
+\FOR{each offset $j\in\mathcal J$}
+\STATE Build $L_j$ on the arrival clock
+\STATE Compute $Q_j(t)$ and $z_j(t)$ for $0\le t<T$
+\STATE Compute $U_j(T)$ using~\eqref{eq:aggregate}
+\ENDFOR
+\STATE Approve if~\eqref{eq:decision} holds, and abstain otherwise
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Marginal value under a common budget}
+\label{subsec:recordvalue}
+Let $U(b_E,b_R)$ be the encoded certificate bound when $b_E$ edge records and $b_R$ RAN records are transmitted. For a given starting split, the effects of using one more four-byte record on either side are
+\begin{align}
+V_E&=U(b_E,b_R)-U(b_E+1,b_R),\nonumber\\
+V_R&=U(b_E,b_R)-U(b_E,b_R+1).
+\label{eq:marginal}
+\end{align}
+These are reductions in the late-packet bound, with both choices using the same total bytes. A positive reduction changes the decision if it takes the bound from above $\epsilon N_{\min}$ to at or below it. Adding a record can repartition a profile, so we measure the differences for the specified encoders. The ordering in Proposition~\ref{prop:mono} applies to refinements that dominate the original contract.
+
+We also compare the best fixed split on a panel with the union of approvals across available splits at the same total budget. That union grants an offline chooser access to every candidate outcome. Its advantage bounds how many approvals an adaptive split could add on the same panel and grid. It supplies a diagnostic of the available improvement before building a selector.
+
+\subsection{Matching a block service contract to deadlines}
+\label{subsec:intervalservice}
+Some RAN interfaces report block totals. A block total alone can all occur after a deadline within the block. To use it in certification, consider a set of disjoint service blocks after applying offset $j$. For each block $W$ suppose the capacity sum is at least $g_W$, and suppose $s_i\le h_i$ for a known capacity limit at each slot. Both assertions concern available service at the protected queue. Then, for a query interval $I$, define
+\begin{align}
+S_j(I)&=\sum_W \left[g_W-\sum_{i\in W\setminus I}h_i\right]^+ .
+\label{eq:block_lift}
+\end{align}
+To prove validity, subtract the upper capacity in $W\setminus I$ from the guaranteed total in $W$ and use nonnegativity for the part in $I$. Summing over disjoint blocks cannot count service twice. The construction can enforce zero contribution from times for which there are no block claims.
+
+The workload proof only requires lower bounds on the service of individual intervals. Replacing $L_j(t)-L_j(u)$ in~\eqref{eq:backlog} by $S_j([u,t))$ and $L_j(t+D)-L_j(t)$ in~\eqref{eq:cohort} by $S_j([t,t+D))$ therefore preserves the certificate. The initial-backlog term uses $S_j([0,t))$. A consistent offset must still be used for all intervals. If the common block assertion is valid simultaneously, separate uses of the lower bound within the proof are valid on that same event.
+
+As an example, suppose a block of eight slots guarantees six packets and caps capacity at two per slot. By the end of its first six slots, at least two packets of capacity must have occurred because the last two slots can supply at most four. By the end of its first five slots, the same reasoning gives a lower bound of zero. This accounts for where service can occur without distributing a block total uniformly across slots. Given feasible totals and independent disjoint blocks with per-slot upper caps, the floor is sharp for each interval separately. In each block, allocate capacity outside $I$ up to the caps until the total is met or the outside slots are saturated. Any remaining capacity can be placed inside $I$ within its caps. This attains the stated residual in that block. The minimizing assignments may vary with the queried interval. We use the interval floor directly in the synthetic queue evaluation and assess the observation requirements separately in the radio evaluation.

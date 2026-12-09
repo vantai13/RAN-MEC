@@ -1,0 +1,53 @@
+{
+  "checks": {
+    "windows": 96,
+    "oracle_milp": 4,
+    "policy_oracle_pairs": 672,
+    "summary_policy_rows": 720
+  },
+  "all_good": {
+    "windows": 48,
+    "p1_p2_p3_equal": 47,
+    "P3_drops": 6,
+    "requests": 864
+  },
+  "diagnostics": {
+    "edaf": {
+      "nominal_max_weak_gain_pp": {
+        "P5": 0.0,
+        "P6": 0.0,
+        "O": 4.1666666666666625
+      },
+      "all_sensitivity_max_weak_gain_pp": {
+        "P5": 0.0,
+        "P6": 0.0,
+        "O": 4.1666666666666625
+      },
+      "nominal_P6": {
+        "frames": 144,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0
+      }
+    },
+    "ranalyzer": {
+      "nominal_max_weak_gain_pp": {
+        "P5": 0.0,
+        "P6": 0.0,
+        "O": 8.333333333333325
+      },
+      "all_sensitivity_max_weak_gain_pp": {
+        "P5": 6.25,
+        "P6": 2.0833333333333313,
+        "O": 12.5
+      },
+      "nominal_P6": {
+        "frames": 144,
+        "downshifted": 6,
+        "downshifted_met": 4,
+        "saved_bytes": 124998
+      }
+    }
+  },
+  "worker_cpu_s": 24.187526144
+}

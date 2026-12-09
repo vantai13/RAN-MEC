@@ -1,0 +1,739 @@
+Rc files read:
+  /etc/LatexMk
+Latexmk: This is Latexmk, John Collins, 20 November 2021, version: 4.76.
+Latexmk: making output directory 'build'
+Rule 'pdflatex': File changes, etc:
+   Changed files, or newly in use since previous run(s):
+      'main.tex'
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="build"  "main.tex"'
+------------
+Latexmk: applying rule 'pdflatex'...
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-01-21> (./IEEEtran.cls
+Document Class: IEEEtran 2007/01/11 V1.7 by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (./Definition.tex
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/setspace/setspace.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/cite/cite.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/multirow/multirow.sty)
+(/home/vantai/texmf/tex/latex/doublestroke/dsfont.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def))
+(/home/vantai/texmf/tex/latex/algorithms/algorithm.sty
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty))
+(/home/vantai/texmf/tex/latex/algorithms/algorithmic.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/was/upgreek.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/empheq.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/lipsum/lipsum.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/lipsum/lipsum.ltd.tex))
+(/home/vantai/texmf/tex/latex/rsfso/rsfso.sty
+(/usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkvutils.tex))))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(/usr/share/texlive/texmf-dist/tex/latex/sttools/flushend.sty)) (build/main.aux
+) (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(./sections/introduction.tex
+
+LaTeX Warning: Citation `DoDuy:WCL:22' on page 1 undefined on input line 8.
+
+
+LaTeX Warning: Citation `Khaldi:OJCOMS:26' on page 1 undefined on input line 8.
+
+
+
+LaTeX Warning: Citation `Zhang:NSDI:26' on page 1 undefined on input line 8.
+
+
+LaTeX Warning: Citation `Jimenez:arXiv:26' on page 1 undefined on input line 8.
+
+
+
+LaTeX Warning: Citation `Robitzsch:GCW:24' on page 1 undefined on input line 10
+.
+
+
+LaTeX Warning: Citation `Buzcu:arXiv:26' on page 1 undefined on input line 10.
+
+
+LaTeX Warning: Citation `LeBoudec:Book:01' on page 1 undefined on input line 12
+.
+
+
+LaTeX Warning: Citation `Falk:RTNS:19' on page 1 undefined on input line 12.
+
+
+LaTeX Warning: Citation `Finn:RFC:22' on page 1 undefined on input line 12.
+
+
+LaTeX Warning: Citation `Angelopoulos:FTML:23' on page 1 undefined on input lin
+e 12.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+
+LaTeX Warning: Reference `sec:model' on page 1 undefined on input line 23.
+
+
+LaTeX Warning: Reference `sec:bound' on page 1 undefined on input line 23.
+
+
+LaTeX Warning: Reference `sec:settings' on page 1 undefined on input line 23.
+
+
+LaTeX Warning: Reference `sec:results' on page 1 undefined on input line 23.
+
+) (./sections/model.tex
+
+LaTeX Warning: Reference `fig:system' on page 1 undefined on input line 3.
+
+[1{/home/vantai/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+
+LaTeX Warning: Reference `fig:system' on page 2 undefined on input line 5.
+
+[2 <./figures/system_v04.pdf>]
+
+LaTeX Warning: Reference `sec:bound' on page 3 undefined on input line 37.
+
+
+LaTeX Warning: Reference `sec:results' on page 3 undefined on input line 37.
+
+) (./sections/method.tex
+
+LaTeX Warning: Reference `eq:queue' on page 3 undefined on input line 7.
+
+
+LaTeX Warning: Reference `eq:queue' on page 3 undefined on input line 24.
+
+
+LaTeX Warning: Reference `app:algebra' on page 3 undefined on input line 24.
+
+
+LaTeX Warning: Reference `sec:model' on page 3 undefined on input line 34.
+
+
+LaTeX Warning: Reference `eq:backlog' on page 3 undefined on input line 42.
+
+
+LaTeX Warning: Reference `eq:cohort' on page 3 undefined on input line 42.
+
+
+LaTeX Warning: Reference `eq:aggregate' on page 3 undefined on input line 42.
+
+
+LaTeX Warning: Reference `eq:decision' on page 3 undefined on input line 42.
+
+
+LaTeX Warning: Reference `eq:backlog' on page 3 undefined on input line 57.
+
+
+LaTeX Warning: Reference `eq:decision' on page 3 undefined on input line 57.
+
+[3]
+
+LaTeX Warning: Reference `prop:mono' on page 4 undefined on input line 82.
+
+
+LaTeX Warning: Reference `tab:codecs' on page 4 undefined on input line 93.
+
+[4]
+
+LaTeX Warning: Reference `alg:verify' on page 5 undefined on input line 119.
+
+
+LaTeX Warning: Reference `eq:aggregate' on page 5 undefined on input line 139.
+
+
+LaTeX Warning: Reference `eq:decision' on page 5 undefined on input line 141.
+
+
+LaTeX Warning: Reference `prop:mono' on page 5 undefined on input line 153.
+
+
+LaTeX Warning: Reference `eq:backlog' on page 5 undefined on input line 166.
+
+
+LaTeX Warning: Reference `eq:cohort' on page 5 undefined on input line 166.
+
+
+LaTeX Warning: Reference `eq:block_lift' on page 5 undefined on input line 168.
+
+
+) (./sections/settings.tex [5]
+
+LaTeX Warning: Reference `eq:robust_oracle' on page 6 undefined on input line 9
+.
+
+
+LaTeX Warning: Reference `tab:settings' on page 6 undefined on input line 12.
+
+
+LaTeX Warning: Reference `app:repro' on page 6 undefined on input line 35.
+
+[6]
+
+LaTeX Warning: Citation `Angelopoulos:FTML:23' on page 7 undefined on input lin
+e 47.
+
+) (./sections/evaluation.tex (./sections/p1_results.tex
+
+LaTeX Warning: Reference `tab:p1_oracle' on page 7 undefined on input line 5.
+
+
+LaTeX Warning: Reference `eq:count_order' on page 7 undefined on input line 5.
+
+
+LaTeX Warning: Reference `subsec:oracle' on page 7 undefined on input line 24.
+
+
+LaTeX Warning: Reference `fig:p1_timing' on page 7 undefined on input line 27.
+
+
+LaTeX Warning: Reference `tab:p1_marginal' on page 7 undefined on input line 37
+.
+
+
+LaTeX Warning: Reference `eq:marginal' on page 7 undefined on input line 37.
+
+
+LaTeX Warning: Reference `fig:p1_timing' on page 7 undefined on input line 53.
+
+[7])
+
+LaTeX Warning: Reference `fig:admission' on page 8 undefined on input line 9.
+
+
+LaTeX Warning: Reference `tab:paired' on page 8 undefined on input line 11.
+
+
+LaTeX Warning: Reference `prop:mono' on page 8 undefined on input line 11.
+
+
+LaTeX Warning: Reference `tab:primary' on page 8 undefined on input line 35.
+
+
+LaTeX Warning: Reference `fig:slack' on page 8 undefined on input line 55.
+
+[8 <./figures/p1_alignment.pdf> <./figures/admission.pdf>]
+
+LaTeX Warning: Reference `subsec:p1_results' on page 9 undefined on input line 
+64.
+
+
+LaTeX Warning: Reference `tab:sensitivity' on page 9 undefined on input line 72
+.
+
+
+LaTeX Warning: Reference `fig:service' on page 9 undefined on input line 106.
+
+
+LaTeX Warning: Reference `subsec:intervalservice' on page 9 undefined on input 
+line 108.
+
+[9 <./figures/slack.pdf> <./figures/service.pdf>]
+
+LaTeX Warning: Reference `tab:tolerance' on page 10 undefined on input line 115
+.
+
+
+LaTeX Warning: Reference `tab:socket' on page 10 undefined on input line 154.
+
+
+LaTeX Warning: Reference `subsec:comparison_props' on page 10 undefined on inpu
+t line 168.
+
+[10]
+
+LaTeX Warning: Reference `app:prob' on page 11 undefined on input line 170.
+
+) (./sections/conclusion.tex) (./sections/appendices.tex
+
+LaTeX Warning: Reference `eq:queue' on page 11 undefined on input line 4.
+
+
+LaTeX Warning: Reference `eq:workloadexact' on page 11 undefined on input line 
+10.
+
+
+LaTeX Warning: Reference `eq:cohort' on page 11 undefined on input line 19.
+
+
+LaTeX Warning: Reference `eq:exactcohort' on page 11 undefined on input line 19
+.
+
+
+LaTeX Warning: Reference `eq:aggregate' on page 11 undefined on input line 21.
+
+
+LaTeX Warning: Reference `prop:cert' on page 11 undefined on input line 34.
+
+
+LaTeX Warning: Reference `eq:rank' on page 11 undefined on input line 42.
+
+
+LaTeX Warning: Reference `tab:socket' on page 11 undefined on input line 42.
+
+[11]
+
+LaTeX Warning: Reference `subsec:radio_results' on page 12 undefined on input l
+ine 44.
+
+)
+No file main.bbl.
+[12] (build/main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ ){/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/share/texliv
+e/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/share/texlive/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+mi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.p
+fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/
+texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type
+1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utm
+bi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/
+share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on build/main.pdf (12 pages, 395790 bytes).
+Transcript written on build/main.log.
+Latexmk: Missing bbl file 'build/main.bbl' in following:
+ No file main.bbl.
+Latexmk: References changed.
+Latexmk: Log file says output to 'build/main.pdf'
+Latexmk: List of undefined refs and citations:
+  Citation `Angelopoulos:FTML:23' on page 1 undefined on input line 12
+  Citation `Angelopoulos:FTML:23' on page 7 undefined on input line 47
+  Citation `Buzcu:arXiv:26' on page 1 undefined on input line 10
+  Citation `DoDuy:WCL:22' on page 1 undefined on input line 8
+  Citation `Falk:RTNS:19' on page 1 undefined on input line 12
+  Citation `Finn:RFC:22' on page 1 undefined on input line 12
+  Citation `Jimenez:arXiv:26' on page 1 undefined on input line 8
+  Citation `Khaldi:OJCOMS:26' on page 1 undefined on input line 8
+  Citation `LeBoudec:Book:01' on page 1 undefined on input line 12
+  Citation `Robitzsch:GCW:24' on page 1 undefined on input line 10
+  Citation `Zhang:NSDI:26' on page 1 undefined on input line 8
+  Reference `alg:verify' on page 5 undefined on input line 119
+  Reference `app:algebra' on page 3 undefined on input line 24
+  Reference `app:prob' on page 11 undefined on input line 170
+  Reference `app:repro' on page 6 undefined on input line 35
+  Reference `eq:aggregate' on page 11 undefined on input line 21
+  Reference `eq:aggregate' on page 3 undefined on input line 42
+  Reference `eq:aggregate' on page 5 undefined on input line 139
+  Reference `eq:backlog' on page 3 undefined on input line 42
+  Reference `eq:backlog' on page 3 undefined on input line 57
+  Reference `eq:backlog' on page 5 undefined on input line 166
+  Reference `eq:block_lift' on page 5 undefined on input line 168
+  Reference `eq:cohort' on page 11 undefined on input line 19
+  Reference `eq:cohort' on page 3 undefined on input line 42
+  Reference `eq:cohort' on page 5 undefined on input line 166
+  Reference `eq:count_order' on page 7 undefined on input line 5
+  Reference `eq:decision' on page 3 undefined on input line 42
+  Reference `eq:decision' on page 3 undefined on input line 57
+  Reference `eq:decision' on page 5 undefined on input line 141
+  Reference `eq:exactcohort' on page 11 undefined on input line 19
+  Reference `eq:marginal' on page 7 undefined on input line 37
+  Reference `eq:queue' on page 11 undefined on input line 4
+  Reference `eq:queue' on page 3 undefined on input line 24
+  Reference `eq:queue' on page 3 undefined on input line 7
+  Reference `eq:rank' on page 11 undefined on input line 42
+  Reference `eq:robust_oracle' on page 6 undefined on input line 9
+  Reference `eq:workloadexact' on page 11 undefined on input line 10
+  Reference `fig:admission' on page 8 undefined on input line 9
+  Reference `fig:p1_timing' on page 7 undefined on input line 27
+  Reference `fig:p1_timing' on page 7 undefined on input line 53
+  Reference `fig:service' on page 9 undefined on input line 106
+  Reference `fig:slack' on page 8 undefined on input line 55
+  Reference `fig:system' on page 1 undefined on input line 3
+  Reference `fig:system' on page 2 undefined on input line 5
+  Reference `prop:cert' on page 11 undefined on input line 34
+  Reference `prop:mono' on page 4 undefined on input line 82
+  Reference `prop:mono' on page 5 undefined on input line 153
+  Reference `prop:mono' on page 8 undefined on input line 11
+  Reference `sec:bound' on page 1 undefined on input line 23
+  Reference `sec:bound' on page 3 undefined on input line 37
+  Reference `sec:model' on page 1 undefined on input line 23
+  Reference `sec:model' on page 3 undefined on input line 34
+  Reference `sec:results' on page 1 undefined on input line 23
+  Reference `sec:results' on page 3 undefined on input line 37
+  Reference `sec:settings' on page 1 undefined on input line 23
+  Reference `subsec:comparison_props' on page 10 undefined on input line 168
+  Reference `subsec:intervalservice' on page 9 undefined on input line 108
+  Reference `subsec:oracle' on page 7 undefined on input line 24
+  Reference `subsec:p1_results' on page 9 undefined on input line 64
+  Reference `subsec:radio_results' on page 12 undefined on input line 44
+  Reference `tab:codecs' on page 4 undefined on input line 93
+  Reference `tab:p1_marginal' on page 7 undefined on input line 37
+  Reference `tab:p1_oracle' on page 7 undefined on input line 5
+  Reference `tab:paired' on page 8 undefined on input line 11
+  Reference `tab:primary' on page 8 undefined on input line 35
+  Reference `tab:sensitivity' on page 9 undefined on input line 72
+  Reference `tab:settings' on page 6 undefined on input line 12
+  Reference `tab:socket' on page 10 undefined on input line 154
+  Reference `tab:socket' on page 11 undefined on input line 42
+  Reference `tab:tolerance' on page 10 undefined on input line 115
+Latexmk: Examining 'build/main.log'
+=== TeX engine is 'pdfTeX'
+Latexmk: Found bibliography file(s) [IEEEabrv.bib ref.bib]
+Rule 'bibtex build/main': File changes, etc:
+   Changed files, or newly in use since previous run(s):
+      'build/main.aux'
+------------
+Run number 1 of rule 'bibtex build/main'
+------------
+Latexmk: applying rule 'bibtex build/main'...
+------------
+Running 'bibtex  "main.aux"'
+------------
+Latexmk: Change directory to 'build/'.
+To assist finding of files in document
+directory, I set
+  BIBINPUTS='/tmp/ran-mec-v04-overleaf-v5XqMK:build:'
+  BSTINPUTS='/tmp/ran-mec-v04-overleaf-v5XqMK:'.
+This is BibTeX, Version 0.99d (TeX Live 2022/dev/Debian)
+The top-level auxiliary file: main.aux
+The style file: IEEEtran.bst
+Database file #1: IEEEabrv.bib
+Database file #2: ref.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+
+Done.
+Rule 'pdflatex': File changes, etc:
+   Changed files, or newly in use since previous run(s):
+      'build/main.aux'
+      'build/main.bbl'
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="build"  "main.tex"'
+------------
+Latexmk: Change directory back to '/tmp/ran-mec-v04-overleaf-v5XqMK'
+Latexmk: applying rule 'pdflatex'...
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-01-21> (./IEEEtran.cls
+Document Class: IEEEtran 2007/01/11 V1.7 by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (./Definition.tex
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/setspace/setspace.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/cite/cite.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/multirow/multirow.sty)
+(/home/vantai/texmf/tex/latex/doublestroke/dsfont.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def))
+(/home/vantai/texmf/tex/latex/algorithms/algorithm.sty
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty))
+(/home/vantai/texmf/tex/latex/algorithms/algorithmic.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/was/upgreek.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/empheq.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/lipsum/lipsum.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/lipsum/lipsum.ltd.tex))
+(/home/vantai/texmf/tex/latex/rsfso/rsfso.sty
+(/usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkvutils.tex))))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(/usr/share/texlive/texmf-dist/tex/latex/sttools/flushend.sty)) (build/main.aux
+) (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(./sections/introduction.tex
+
+LaTeX Warning: Citation `DoDuy:WCL:22' on page 1 undefined on input line 8.
+
+
+LaTeX Warning: Citation `Khaldi:OJCOMS:26' on page 1 undefined on input line 8.
+
+
+
+LaTeX Warning: Citation `Zhang:NSDI:26' on page 1 undefined on input line 8.
+
+
+LaTeX Warning: Citation `Jimenez:arXiv:26' on page 1 undefined on input line 8.
+
+
+
+LaTeX Warning: Citation `Robitzsch:GCW:24' on page 1 undefined on input line 10
+.
+
+
+LaTeX Warning: Citation `Buzcu:arXiv:26' on page 1 undefined on input line 10.
+
+
+LaTeX Warning: Citation `LeBoudec:Book:01' on page 1 undefined on input line 12
+.
+
+
+LaTeX Warning: Citation `Falk:RTNS:19' on page 1 undefined on input line 12.
+
+
+LaTeX Warning: Citation `Finn:RFC:22' on page 1 undefined on input line 12.
+
+
+LaTeX Warning: Citation `Angelopoulos:FTML:23' on page 1 undefined on input lin
+e 12.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd))
+(./sections/model.tex [1{/home/vantai/texmf/fonts/map/pdftex/updmap/pdftex.map}
+] [2 <./figures/system_v04.pdf>]) (./sections/method.tex [3] [4])
+(./sections/settings.tex [5] [6]
+
+LaTeX Warning: Citation `Angelopoulos:FTML:23' on page 7 undefined on input lin
+e 47.
+
+) (./sections/evaluation.tex (./sections/p1_results.tex [7]) [8 <./figures/p1_a
+lignment.pdf> <./figures/admission.pdf>] [9 <./figures/slack.pdf> <./figures/se
+rvice.pdf>] [10]) (./sections/conclusion.tex) (./sections/appendices.tex
+[11]) (build/main.bbl) [12] (build/main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ ){/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/share/texliv
+e/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/share/texlive/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+mi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.p
+fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/
+texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type
+1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utm
+bi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/
+share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on build/main.pdf (12 pages, 398523 bytes).
+Transcript written on build/main.log.
+Latexmk: Found input bbl file 'build/main.bbl'
+Latexmk: References changed.
+Latexmk: Log file says output to 'build/main.pdf'
+Latexmk: List of undefined refs and citations:
+  Citation `Angelopoulos:FTML:23' on page 1 undefined on input line 12
+  Citation `Angelopoulos:FTML:23' on page 7 undefined on input line 47
+  Citation `Buzcu:arXiv:26' on page 1 undefined on input line 10
+  Citation `DoDuy:WCL:22' on page 1 undefined on input line 8
+  Citation `Falk:RTNS:19' on page 1 undefined on input line 12
+  Citation `Finn:RFC:22' on page 1 undefined on input line 12
+  Citation `Jimenez:arXiv:26' on page 1 undefined on input line 8
+  Citation `Khaldi:OJCOMS:26' on page 1 undefined on input line 8
+  Citation `LeBoudec:Book:01' on page 1 undefined on input line 12
+  Citation `Robitzsch:GCW:24' on page 1 undefined on input line 10
+  Citation `Zhang:NSDI:26' on page 1 undefined on input line 8
+Latexmk: Examining 'build/main.log'
+=== TeX engine is 'pdfTeX'
+Latexmk: Found bibliography file(s) [IEEEabrv.bib ref.bib]
+Rule 'bibtex build/main': File changes, etc:
+   Changed files, or newly in use since previous run(s):
+      'build/main.aux'
+------------
+Run number 2 of rule 'bibtex build/main'
+------------
+Latexmk: applying rule 'bibtex build/main'...
+------------
+Running 'bibtex  "main.aux"'
+------------
+Latexmk: Change directory to 'build/'.
+To assist finding of files in document
+directory, I set
+  BIBINPUTS='/tmp/ran-mec-v04-overleaf-v5XqMK:build:'
+  BSTINPUTS='/tmp/ran-mec-v04-overleaf-v5XqMK:'.
+This is BibTeX, Version 0.99d (TeX Live 2022/dev/Debian)
+The top-level auxiliary file: main.aux
+The style file: IEEEtran.bst
+Database file #1: IEEEabrv.bib
+Database file #2: ref.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+
+Done.
+Rule 'pdflatex': File changes, etc:
+   Changed files, or newly in use since previous run(s):
+      'build/main.aux'
+------------
+Run number 3 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="build"  "main.tex"'
+------------
+Latexmk: Change directory back to '/tmp/ran-mec-v04-overleaf-v5XqMK'
+Latexmk: applying rule 'pdflatex'...
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-01-21> (./IEEEtran.cls
+Document Class: IEEEtran 2007/01/11 V1.7 by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (./Definition.tex
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/setspace/setspace.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/cite/cite.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/multirow/multirow.sty)
+(/home/vantai/texmf/tex/latex/doublestroke/dsfont.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def))
+(/home/vantai/texmf/tex/latex/algorithms/algorithm.sty
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty))
+(/home/vantai/texmf/tex/latex/algorithms/algorithmic.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/was/upgreek.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/empheq.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/lipsum/lipsum.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/lipsum/lipsum.ltd.tex))
+(/home/vantai/texmf/tex/latex/rsfso/rsfso.sty
+(/usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkvutils.tex))))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+(/usr/share/texlive/texmf-dist/tex/latex/sttools/flushend.sty)) (build/main.aux
+) (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(./sections/introduction.tex
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd))
+(./sections/model.tex [1{/home/vantai/texmf/fonts/map/pdftex/updmap/pdftex.map}
+] [2 <./figures/system_v04.pdf>]) (./sections/method.tex [3] [4])
+(./sections/settings.tex [5] [6]) (./sections/evaluation.tex
+(./sections/p1_results.tex [7]) [8 <./figures/p1_alignment.pdf> <./figures/admi
+ssion.pdf>] [9 <./figures/slack.pdf> <./figures/service.pdf>] [10])
+(./sections/conclusion.tex) (./sections/appendices.tex [11]) (build/main.bbl)
+[12] (build/main.aux) ){/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.e
+nc}</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></u
+sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/shar
+e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmmib10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb
+></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/s
+hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/t
+exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/
+texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/font
+s/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/ti
+mes/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb
+>
+Output written on build/main.pdf (12 pages, 397969 bytes).
+Transcript written on build/main.log.
+Latexmk: Found input bbl file 'build/main.bbl'
+Latexmk: Log file says output to 'build/main.pdf'
+Latexmk: Examining 'build/main.log'
+=== TeX engine is 'pdfTeX'
+Latexmk: Found bibliography file(s) [IEEEabrv.bib ref.bib]
+Latexmk: All targets (build/main.pdf) are up-to-date

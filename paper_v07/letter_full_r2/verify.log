@@ -1,0 +1,4 @@
+PASS FIFO allocation, paired comparison, sensitivity and ablations
+PASS TCP counts and logical late-packet recount, paired overload probe check
+PASS radio reserve counts and socket-to-terminal ranks (720 decisions)
+PASS manuscript statements and table values, 96-word abstract

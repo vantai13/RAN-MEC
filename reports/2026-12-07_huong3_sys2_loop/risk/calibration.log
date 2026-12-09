@@ -1,0 +1,9 @@
+risk/DESIGN.md: OK
+risk/risk_policy.py: OK
+../2026-12-07_huong3_sys2/frontier/events.py: OK
+../2026-12-07_huong3_sys2/frontier/evaluate.py: OK
+../2026-12-07_huong3_sys2/frontier/risk.py: OK
+risk/source.sha256: OK
+risk/development.json: OK
+native/cal2/manifest.json: OK
+manifest.json: OK

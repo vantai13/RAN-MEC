@@ -1,0 +1,7 @@
+# RAN–MEC long paper v04
+
+Người phụ trách **Doan Van Tai**. Phiên bản này cập nhật Fig. 1 ở trang 2. Gemini 4 Hydrogen dựng sơ đồ SVG từ mô hình của v03 sau khi đọc bốn hình đầu vào. Codex sửa nhãn hợp đồng, ký hiệu, điểm hội tụ của hai luồng gói tin và biểu tượng verifier. Mỗi đối tượng dùng một icon có chức năng cụ thể. Đường liền biểu diễn gói tin, đường đứt biểu diễn hợp đồng, và đường màu hổ phách dẫn đến quyết định. [Brief](figure_design/brief_v04.txt) · [Bản Gemini](figure_design/gemini_candidate.svg) · [SVG đã kiểm](figure_design/system_v04.svg)
+
+Tra cứu tại chỗ phục vụ thiết kế vào ngày 07/12/2026. Chọn Fig. 1 của bài JSAC về edge computing với short packets cho cách vẽ thiết bị theo lớp, Fig. 1 của bài IoT Journal về 6G MEC cho ký hiệu trạm và thiết bị đầu cuối, và Fig. 1 của bản thảo O-RAN cho cách nhóm thành phần điều khiển. Vòng này đọc mục tiêu là sơ đồ và caption. Bản v03 của RAN–MEC cung cấp nghĩa của từng đường nối và ký hiệu. [JSAC Fig. 1](figure_design/reference/Huynh_JSAC_Fig1.png) · [IoT Journal Fig. 1](figure_design/reference/Huynh_IoTJ_Fig1.png) · [O-RAN Fig. 1](figure_design/reference/ORAN_Fig1.png)
+
+PDF hình có chữ và đường vector. Kiểm hình ở kích thước hiển thị trong hai cột và ở chế độ xám. Biên dịch bản chính và gói Overleaf bằng `latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex`. [Hình PNG](figures/system_v04.png) · [Kiểm bản thảo](manuscript_check.log) · [Log biên dịch](build/compile.log) · [Log biên dịch lại archive](archive_compile.log)

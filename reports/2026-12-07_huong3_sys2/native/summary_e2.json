@@ -1,0 +1,4506 @@
+{
+  "arms": {
+    "control/shared25": {
+      "attempted": 72,
+      "scored": 72,
+      "q_tx": 864,
+      "q_if": 312,
+      "eligible": 15264,
+      "backlog_opportunities": 4448,
+      "floor_violations": 0,
+      "tail_packets": 9016,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 956,
+      "eligible_missing_reassembly": 1008,
+      "episode_drops": 0,
+      "bsr_checks": 23712,
+      "valid_on_trace": 72,
+      "arrival_valid": 72,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 48,
+      "nonzero_q_if": 72,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          31
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 7.117647058823529,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 8.032679738562091,
+      "prb_by_role": {
+        "0_prb_new": 53664,
+        "1_prb_new": 63840
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 14020
+        },
+        "12": {
+          "compliant": 16,
+          "true_approve": 16,
+          "false_approve": 0,
+          "miss": 13157
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 24,
+          "false_approve": 0,
+          "miss": 11777
+        }
+      }
+    },
+    "control/shared50": {
+      "attempted": 72,
+      "scored": 72,
+      "q_tx": 696,
+      "q_if": 480,
+      "eligible": 15264,
+      "backlog_opportunities": 4114,
+      "floor_violations": 0,
+      "tail_packets": 14576,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 23712,
+      "valid_on_trace": 72,
+      "arrival_valid": 72,
+      "prb_denominator": 244800,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 24,
+      "nonzero_q_if": 72,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.673202614379084,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.881535947712418,
+      "prb_by_role": {
+        "0_prb_new": 99888,
+        "1_prb_new": 135120
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 24,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 10490
+        },
+        "12": {
+          "compliant": 40,
+          "true_approve": 16,
+          "false_approve": 0,
+          "miss": 7999
+        },
+        "20": {
+          "compliant": 48,
+          "true_approve": 24,
+          "false_approve": 0,
+          "miss": 5248
+        }
+      }
+    },
+    "control/reserved50": {
+      "attempted": 72,
+      "scored": 72,
+      "q_tx": 696,
+      "q_if": 480,
+      "eligible": 15264,
+      "backlog_opportunities": 4114,
+      "floor_violations": 0,
+      "tail_packets": 14576,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 23712,
+      "valid_on_trace": 72,
+      "arrival_valid": 72,
+      "prb_denominator": 244800,
+      "target_cells_idle_ticks": 734,
+      "nonzero_q_tx": 24,
+      "nonzero_q_if": 72,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.673202614379084,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.087418300653596,
+      "prb_by_role": {
+        "0_prb_new": 99888,
+        "1_prb_new": 117504
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 24,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 10490
+        },
+        "12": {
+          "compliant": 40,
+          "true_approve": 16,
+          "false_approve": 0,
+          "miss": 7999
+        },
+        "20": {
+          "compliant": 48,
+          "true_approve": 24,
+          "false_approve": 0,
+          "miss": 5248
+        }
+      }
+    },
+    "d_all/shared25": {
+      "attempted": 72,
+      "scored": 72,
+      "q_tx": 881,
+      "q_if": 322,
+      "eligible": 15264,
+      "backlog_opportunities": 4484,
+      "floor_violations": 150,
+      "tail_packets": 8904,
+      "tail_violations": 209,
+      "tail_censor": 0,
+      "lag_after_reassembly": 209,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 1099,
+      "eligible_missing_reassembly": 1165,
+      "episode_drops": 0,
+      "bsr_checks": 23712,
+      "valid_on_trace": 56,
+      "arrival_valid": 72,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 50,
+      "nonzero_q_if": 72,
+      "floor_violator_episodes": 14,
+      "tail_violator_episodes": 12,
+      "q_range": [
+        [
+          0,
+          34
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 7.029411764705882,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 8.026143790849673,
+      "prb_by_role": {
+        "0_prb_new": 53064,
+        "1_prb_new": 63228,
+        "1_prb_retx": 48,
+        "0_prb_retx": 1164
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 83,
+        "new_grant_below_guard": 67
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 14163
+        },
+        "12": {
+          "compliant": 13,
+          "true_approve": 13,
+          "false_approve": 3,
+          "miss": 13341
+        },
+        "20": {
+          "compliant": 22,
+          "true_approve": 22,
+          "false_approve": 2,
+          "miss": 11968
+        }
+      }
+    },
+    "d_all/shared50": {
+      "attempted": 72,
+      "scored": 72,
+      "q_tx": 725,
+      "q_if": 473,
+      "eligible": 15264,
+      "backlog_opportunities": 4171,
+      "floor_violations": 109,
+      "tail_packets": 14337,
+      "tail_violations": 453,
+      "tail_censor": 0,
+      "lag_after_reassembly": 453,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 23712,
+      "valid_on_trace": 57,
+      "arrival_valid": 72,
+      "prb_denominator": 244800,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 27,
+      "nonzero_q_if": 72,
+      "floor_violator_episodes": 13,
+      "tail_violator_episodes": 15,
+      "q_range": [
+        [
+          0,
+          34
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.448529411764707,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.768790849673202,
+      "prb_by_role": {
+        "1_prb_retx": 360,
+        "0_prb_new": 98544,
+        "1_prb_new": 133176,
+        "0_prb_retx": 2904
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 109
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 17,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 10919
+        },
+        "12": {
+          "compliant": 34,
+          "true_approve": 14,
+          "false_approve": 2,
+          "miss": 8595
+        },
+        "20": {
+          "compliant": 45,
+          "true_approve": 24,
+          "false_approve": 0,
+          "miss": 5660
+        }
+      }
+    },
+    "d_all/reserved50": {
+      "attempted": 72,
+      "scored": 72,
+      "q_tx": 703,
+      "q_if": 487,
+      "eligible": 15264,
+      "backlog_opportunities": 4150,
+      "floor_violations": 75,
+      "tail_packets": 14461,
+      "tail_violations": 358,
+      "tail_censor": 0,
+      "lag_after_reassembly": 358,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 23712,
+      "valid_on_trace": 58,
+      "arrival_valid": 72,
+      "prb_denominator": 244800,
+      "target_cells_idle_ticks": 696,
+      "nonzero_q_tx": 26,
+      "nonzero_q_if": 72,
+      "floor_violator_episodes": 11,
+      "tail_violator_episodes": 14,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.566993464052286,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.089052287581698,
+      "prb_by_role": {
+        "0_prb_new": 98928,
+        "1_prb_new": 117480,
+        "1_prb_retx": 24,
+        "0_prb_retx": 1872
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 74,
+        "new_grant_below_guard": 1
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 18,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 10873
+        },
+        "12": {
+          "compliant": 38,
+          "true_approve": 16,
+          "false_approve": 0,
+          "miss": 8340
+        },
+        "20": {
+          "compliant": 46,
+          "true_approve": 24,
+          "false_approve": 0,
+          "miss": 5490
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "shared25\u2192shared50/control": {
+      "pairs": 72,
+      "floor_violations": {
+        "increase": 0,
+        "decrease": 0,
+        "equal": 72,
+        "total_delta": 0
+      },
+      "tail_violations": {
+        "increase": 0,
+        "decrease": 0,
+        "equal": 72,
+        "total_delta": 0
+      },
+      "switch_at_12ms": {
+        "lost": 0,
+        "gained": 24
+      }
+    },
+    "shared25\u2192shared50/d_all": {
+      "pairs": 72,
+      "floor_violations": {
+        "increase": 6,
+        "decrease": 9,
+        "equal": 57,
+        "total_delta": -41
+      },
+      "tail_violations": {
+        "increase": 11,
+        "decrease": 4,
+        "equal": 57,
+        "total_delta": 244
+      },
+      "switch_at_12ms": {
+        "lost": 0,
+        "gained": 21
+      }
+    },
+    "shared50\u2192reserved50/control": {
+      "pairs": 72,
+      "floor_violations": {
+        "increase": 0,
+        "decrease": 0,
+        "equal": 72,
+        "total_delta": 0
+      },
+      "tail_violations": {
+        "increase": 0,
+        "decrease": 0,
+        "equal": 72,
+        "total_delta": 0
+      },
+      "switch_at_12ms": {
+        "lost": 0,
+        "gained": 0
+      }
+    },
+    "shared50\u2192reserved50/d_all": {
+      "pairs": 72,
+      "floor_violations": {
+        "increase": 2,
+        "decrease": 9,
+        "equal": 61,
+        "total_delta": -34
+      },
+      "tail_violations": {
+        "increase": 3,
+        "decrease": 10,
+        "equal": 59,
+        "total_delta": -95
+      },
+      "switch_at_12ms": {
+        "lost": 0,
+        "gained": 4
+      }
+    }
+  },
+  "stratified": {
+    "control/shared25/distance/120": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 432,
+      "q_if": 156,
+      "eligible": 7632,
+      "backlog_opportunities": 2223,
+      "floor_violations": 0,
+      "tail_packets": 4508,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 478,
+      "eligible_missing_reassembly": 504,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 36,
+      "arrival_valid": 36,
+      "prb_denominator": 61200,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 24,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          31
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 7.117647058823529,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 8.040849673202613,
+      "prb_by_role": {
+        "0_prb_new": 26820,
+        "1_prb_new": 31932
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7015
+        },
+        "12": {
+          "compliant": 8,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 6580
+        },
+        "20": {
+          "compliant": 12,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 5885
+        }
+      }
+    },
+    "control/shared25/rate/1": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 288,
+      "q_if": 104,
+      "eligible": 1704,
+      "backlog_opportunities": 1184,
+      "floor_violations": 0,
+      "tail_packets": 2120,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 4448,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 40800,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 16,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          31
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "target_offer_Mbps": 4.235294117647059,
+      "target_rx_Mbps": 5.196078431372548,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 8.69607843137255,
+      "prb_by_role": {
+        "0_prb_new": 14496,
+        "1_prb_new": 24672
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 804
+        },
+        "12": {
+          "compliant": 16,
+          "true_approve": 16,
+          "false_approve": 0,
+          "miss": 405
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 24,
+          "false_approve": 0,
+          "miss": 0
+        }
+      }
+    },
+    "control/shared25/background/0": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 432,
+      "q_if": 156,
+      "eligible": 7632,
+      "backlog_opportunities": 2224,
+      "floor_violations": 0,
+      "tail_packets": 4508,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 36,
+      "arrival_valid": 36,
+      "prb_denominator": 61200,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 24,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          31
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 7.117647058823529,
+      "background_offer_Mbps": 8.0,
+      "background_rx_Mbps": 8.0,
+      "prb_by_role": {
+        "0_prb_new": 26832,
+        "1_prb_new": 31920
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7009
+        },
+        "12": {
+          "compliant": 8,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 6584
+        },
+        "20": {
+          "compliant": 12,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 5884
+        }
+      }
+    },
+    "control/shared25/prefill/0": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 0,
+      "q_if": 72,
+      "eligible": 5088,
+      "backlog_opportunities": 1478,
+      "floor_violations": 0,
+      "tail_packets": 2872,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 272,
+      "eligible_missing_reassembly": 288,
+      "episode_drops": 0,
+      "bsr_checks": 7584,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 40800,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 0,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 6.803921568627452,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 8.058823529411764,
+      "prb_by_role": {
+        "0_prb_new": 17832,
+        "1_prb_new": 21336
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 4407
+        },
+        "12": {
+          "compliant": 8,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 4048
+        },
+        "20": {
+          "compliant": 8,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 3604
+        }
+      }
+    },
+    "control/shared50/distance/120": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 348,
+      "q_if": 240,
+      "eligible": 7632,
+      "backlog_opportunities": 2057,
+      "floor_violations": 0,
+      "tail_packets": 7288,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 36,
+      "arrival_valid": 36,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 12,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.673202614379084,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.893790849673202,
+      "prb_by_role": {
+        "0_prb_new": 49944,
+        "1_prb_new": 67560
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 12,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5241
+        },
+        "12": {
+          "compliant": 20,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 4000
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 2615
+        }
+      }
+    },
+    "control/shared50/rate/1": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 232,
+      "q_if": 160,
+      "eligible": 1704,
+      "backlog_opportunities": 1152,
+      "floor_violations": 0,
+      "tail_packets": 2120,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 4448,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 8,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 4.235294117647059,
+      "target_rx_Mbps": 5.196078431372548,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 12.470588235294118,
+      "prb_by_role": {
+        "0_prb_new": 28224,
+        "1_prb_new": 50112
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 24,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 24
+        },
+        "12": {
+          "compliant": 24,
+          "true_approve": 16,
+          "false_approve": 0,
+          "miss": 0
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 24,
+          "false_approve": 0,
+          "miss": 0
+        }
+      }
+    },
+    "control/shared50/background/0": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 348,
+      "q_if": 240,
+      "eligible": 7632,
+      "backlog_opportunities": 2057,
+      "floor_violations": 0,
+      "tail_packets": 7288,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 36,
+      "arrival_valid": 36,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 12,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.673202614379084,
+      "background_offer_Mbps": 8.0,
+      "background_rx_Mbps": 8.0,
+      "prb_by_role": {
+        "0_prb_new": 49944,
+        "1_prb_new": 67560
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 12,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5316
+        },
+        "12": {
+          "compliant": 20,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 4000
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 2620
+        }
+      }
+    },
+    "control/shared50/prefill/0": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 0,
+      "q_if": 72,
+      "eligible": 5088,
+      "backlog_opportunities": 1353,
+      "floor_violations": 0,
+      "tail_packets": 4616,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 7584,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 0,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.07843137254902,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 12.009803921568627,
+      "prb_by_role": {
+        "0_prb_new": 32856,
+        "1_prb_new": 45480
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 8,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 2969
+        },
+        "12": {
+          "compliant": 16,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 2152
+        },
+        "20": {
+          "compliant": 16,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 1596
+        }
+      }
+    },
+    "control/reserved50/distance/120": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 348,
+      "q_if": 240,
+      "eligible": 7632,
+      "backlog_opportunities": 2057,
+      "floor_violations": 0,
+      "tail_packets": 7288,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 36,
+      "arrival_valid": 36,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 367,
+      "nonzero_q_tx": 12,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.673202614379084,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.101307189542483,
+      "prb_by_role": {
+        "0_prb_new": 49944,
+        "1_prb_new": 58752
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 12,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5241
+        },
+        "12": {
+          "compliant": 20,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 4000
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 2615
+        }
+      }
+    },
+    "control/reserved50/rate/1": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 232,
+      "q_if": 160,
+      "eligible": 1704,
+      "backlog_opportunities": 1152,
+      "floor_violations": 0,
+      "tail_packets": 2120,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 4448,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 456,
+      "nonzero_q_tx": 8,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 4.235294117647059,
+      "target_rx_Mbps": 5.196078431372548,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.176470588235293,
+      "prb_by_role": {
+        "0_prb_new": 28224,
+        "1_prb_new": 39168
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 24,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 24
+        },
+        "12": {
+          "compliant": 24,
+          "true_approve": 16,
+          "false_approve": 0,
+          "miss": 0
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 24,
+          "false_approve": 0,
+          "miss": 0
+        }
+      }
+    },
+    "control/reserved50/background/0": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 348,
+      "q_if": 240,
+      "eligible": 7632,
+      "backlog_opportunities": 2057,
+      "floor_violations": 0,
+      "tail_packets": 7288,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 36,
+      "arrival_valid": 36,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 367,
+      "nonzero_q_tx": 12,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.673202614379084,
+      "background_offer_Mbps": 8.0,
+      "background_rx_Mbps": 8.0,
+      "prb_by_role": {
+        "0_prb_new": 49944,
+        "1_prb_new": 58752
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 12,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5316
+        },
+        "12": {
+          "compliant": 20,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 4000
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 2620
+        }
+      }
+    },
+    "control/reserved50/prefill/0": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 0,
+      "q_if": 72,
+      "eligible": 5088,
+      "backlog_opportunities": 1353,
+      "floor_violations": 0,
+      "tail_packets": 4616,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 7584,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 263,
+      "nonzero_q_tx": 0,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.07843137254902,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.127450980392156,
+      "prb_by_role": {
+        "0_prb_new": 32856,
+        "1_prb_new": 39168
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 8,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 2969
+        },
+        "12": {
+          "compliant": 16,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 2152
+        },
+        "20": {
+          "compliant": 16,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 1596
+        }
+      }
+    },
+    "d_all/shared25/distance/120": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 432,
+      "q_if": 156,
+      "eligible": 7632,
+      "backlog_opportunities": 2223,
+      "floor_violations": 1,
+      "tail_packets": 4505,
+      "tail_violations": 14,
+      "tail_censor": 0,
+      "lag_after_reassembly": 14,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 483,
+      "eligible_missing_reassembly": 508,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 35,
+      "arrival_valid": 36,
+      "prb_denominator": 61200,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 24,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 1,
+      "tail_violator_episodes": 1,
+      "q_range": [
+        [
+          0,
+          31
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 7.11437908496732,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 8.052287581699346,
+      "prb_by_role": {
+        "0_prb_new": 26808,
+        "1_prb_new": 31884,
+        "1_prb_retx": 48,
+        "0_prb_retx": 12
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 1
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7015
+        },
+        "12": {
+          "compliant": 8,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 6580
+        },
+        "20": {
+          "compliant": 12,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 5885
+        }
+      }
+    },
+    "d_all/shared25/rate/1": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 295,
+      "q_if": 111,
+      "eligible": 1704,
+      "backlog_opportunities": 1220,
+      "floor_violations": 68,
+      "tail_packets": 2134,
+      "tail_violations": 98,
+      "tail_censor": 0,
+      "lag_after_reassembly": 98,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 4448,
+      "valid_on_trace": 18,
+      "arrival_valid": 24,
+      "prb_denominator": 40800,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 17,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 5,
+      "tail_violator_episodes": 5,
+      "q_range": [
+        [
+          0,
+          31
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "target_offer_Mbps": 4.235294117647059,
+      "target_rx_Mbps": 5.230392156862745,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 8.656862745098039,
+      "prb_by_role": {
+        "0_prb_new": 14400,
+        "1_prb_new": 24108,
+        "0_prb_retx": 660
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 43,
+        "new_grant_below_guard": 25
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 931
+        },
+        "12": {
+          "compliant": 13,
+          "true_approve": 13,
+          "false_approve": 3,
+          "miss": 558
+        },
+        "20": {
+          "compliant": 22,
+          "true_approve": 22,
+          "false_approve": 2,
+          "miss": 129
+        }
+      }
+    },
+    "d_all/shared25/background/0": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 442,
+      "q_if": 166,
+      "eligible": 7632,
+      "backlog_opportunities": 2257,
+      "floor_violations": 72,
+      "tail_packets": 4504,
+      "tail_violations": 87,
+      "tail_censor": 0,
+      "lag_after_reassembly": 87,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 20,
+      "eligible_missing_reassembly": 33,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 29,
+      "arrival_valid": 36,
+      "prb_denominator": 61200,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 25,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 7,
+      "tail_violator_episodes": 4,
+      "q_range": [
+        [
+          0,
+          34
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 7.111111111111112,
+      "background_offer_Mbps": 8.0,
+      "background_rx_Mbps": 8.017973856209151,
+      "prb_by_role": {
+        "0_prb_new": 26724,
+        "1_prb_new": 31464,
+        "0_prb_retx": 564
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 40,
+        "new_grant_below_guard": 32
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7086
+        },
+        "12": {
+          "compliant": 6,
+          "true_approve": 6,
+          "false_approve": 2,
+          "miss": 6691
+        },
+        "20": {
+          "compliant": 10,
+          "true_approve": 10,
+          "false_approve": 2,
+          "miss": 6031
+        }
+      }
+    },
+    "d_all/shared25/prefill/0": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 14,
+      "q_if": 79,
+      "eligible": 5088,
+      "backlog_opportunities": 1496,
+      "floor_violations": 52,
+      "tail_packets": 2877,
+      "tail_violations": 41,
+      "tail_censor": 0,
+      "lag_after_reassembly": 41,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 296,
+      "eligible_missing_reassembly": 316,
+      "episode_drops": 0,
+      "bsr_checks": 7584,
+      "valid_on_trace": 19,
+      "arrival_valid": 24,
+      "prb_denominator": 40800,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 2,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 5,
+      "tail_violator_episodes": 3,
+      "q_range": [
+        [
+          0,
+          7
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 6.8161764705882355,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 8.044117647058824,
+      "prb_by_role": {
+        "0_prb_new": 17724,
+        "1_prb_new": 21120,
+        "0_prb_retx": 324
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 25,
+        "new_grant_below_guard": 27
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 4524
+        },
+        "12": {
+          "compliant": 6,
+          "true_approve": 6,
+          "false_approve": 2,
+          "miss": 4178
+        },
+        "20": {
+          "compliant": 7,
+          "true_approve": 7,
+          "false_approve": 1,
+          "miss": 3690
+        }
+      }
+    },
+    "d_all/shared50/distance/120": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 348,
+      "q_if": 240,
+      "eligible": 7632,
+      "backlog_opportunities": 2057,
+      "floor_violations": 1,
+      "tail_packets": 7288,
+      "tail_violations": 15,
+      "tail_censor": 0,
+      "lag_after_reassembly": 15,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 35,
+      "arrival_valid": 36,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 12,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 1,
+      "tail_violator_episodes": 1,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.673202614379084,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.849673202614378,
+      "prb_by_role": {
+        "1_prb_retx": 360,
+        "0_prb_new": 49920,
+        "1_prb_new": 67176,
+        "0_prb_retx": 24
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 1
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 12,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5241
+        },
+        "12": {
+          "compliant": 20,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 4000
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 2615
+        }
+      }
+    },
+    "d_all/shared50/rate/1": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 256,
+      "q_if": 150,
+      "eligible": 1704,
+      "backlog_opportunities": 1158,
+      "floor_violations": 38,
+      "tail_packets": 2134,
+      "tail_violations": 127,
+      "tail_censor": 0,
+      "lag_after_reassembly": 127,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 4448,
+      "valid_on_trace": 17,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 11,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 6,
+      "tail_violator_episodes": 7,
+      "q_range": [
+        [
+          0,
+          30
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 4.235294117647059,
+      "target_rx_Mbps": 5.230392156862745,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 12.495098039215685,
+      "prb_by_role": {
+        "1_prb_retx": 120,
+        "0_prb_new": 27408,
+        "1_prb_new": 49584,
+        "0_prb_retx": 1200
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 38
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 17,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 174
+        },
+        "12": {
+          "compliant": 21,
+          "true_approve": 14,
+          "false_approve": 2,
+          "miss": 57
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 24,
+          "false_approve": 0,
+          "miss": 0
+        }
+      }
+    },
+    "d_all/shared50/background/0": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 376,
+      "q_if": 232,
+      "eligible": 7632,
+      "backlog_opportunities": 2076,
+      "floor_violations": 46,
+      "tail_packets": 7217,
+      "tail_violations": 154,
+      "tail_censor": 0,
+      "lag_after_reassembly": 154,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 29,
+      "arrival_valid": 36,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 15,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 7,
+      "tail_violator_episodes": 7,
+      "q_range": [
+        [
+          0,
+          34
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.55392156862745,
+      "background_offer_Mbps": 8.0,
+      "background_rx_Mbps": 8.016339869281046,
+      "prb_by_role": {
+        "1_prb_retx": 120,
+        "0_prb_new": 49224,
+        "1_prb_new": 66888,
+        "0_prb_retx": 1272
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 46
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 9,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5480
+        },
+        "12": {
+          "compliant": 16,
+          "true_approve": 6,
+          "false_approve": 2,
+          "miss": 4301
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 2716
+        }
+      }
+    },
+    "d_all/shared50/prefill/0": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 6,
+      "q_if": 75,
+      "eligible": 5088,
+      "backlog_opportunities": 1368,
+      "floor_violations": 29,
+      "tail_packets": 4573,
+      "tail_violations": 115,
+      "tail_censor": 0,
+      "lag_after_reassembly": 115,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 7584,
+      "valid_on_trace": 20,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 1,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 4,
+      "tail_violator_episodes": 4,
+      "q_range": [
+        [
+          0,
+          6
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 10.965686274509803,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.924019607843137,
+      "prb_by_role": {
+        "1_prb_retx": 72,
+        "0_prb_new": 32496,
+        "1_prb_new": 45048,
+        "0_prb_retx": 720
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 29
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 6,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 3126
+        },
+        "12": {
+          "compliant": 14,
+          "true_approve": 7,
+          "false_approve": 1,
+          "miss": 2329
+        },
+        "20": {
+          "compliant": 15,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 1628
+        }
+      }
+    },
+    "d_all/reserved50/distance/120": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 348,
+      "q_if": 240,
+      "eligible": 7632,
+      "backlog_opportunities": 2057,
+      "floor_violations": 0,
+      "tail_packets": 7288,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 36,
+      "arrival_valid": 36,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 367,
+      "nonzero_q_tx": 12,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.673202614379084,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.101307189542483,
+      "prb_by_role": {
+        "0_prb_new": 49944,
+        "1_prb_new": 58728,
+        "1_prb_retx": 24
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 12,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5241
+        },
+        "12": {
+          "compliant": 20,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 4000
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 2615
+        }
+      }
+    },
+    "d_all/reserved50/rate/1": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 233,
+      "q_if": 166,
+      "eligible": 1704,
+      "backlog_opportunities": 1159,
+      "floor_violations": 26,
+      "tail_packets": 2127,
+      "tail_violations": 72,
+      "tail_censor": 0,
+      "lag_after_reassembly": 72,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 4448,
+      "valid_on_trace": 18,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 446,
+      "nonzero_q_tx": 9,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 5,
+      "tail_violator_episodes": 6,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 4.235294117647059,
+      "target_rx_Mbps": 5.213235294117647,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.176470588235293,
+      "prb_by_role": {
+        "0_prb_new": 27792,
+        "1_prb_new": 39144,
+        "1_prb_retx": 24,
+        "0_prb_retx": 672
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 25,
+        "new_grant_below_guard": 1
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 18,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 119
+        },
+        "12": {
+          "compliant": 24,
+          "true_approve": 16,
+          "false_approve": 0,
+          "miss": 3
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 24,
+          "false_approve": 0,
+          "miss": 0
+        }
+      }
+    },
+    "d_all/reserved50/background/0": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 349,
+      "q_if": 246,
+      "eligible": 7632,
+      "backlog_opportunities": 2072,
+      "floor_violations": 33,
+      "tail_packets": 7247,
+      "tail_violations": 128,
+      "tail_censor": 0,
+      "lag_after_reassembly": 128,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 30,
+      "arrival_valid": 36,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 351,
+      "nonzero_q_tx": 13,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 6,
+      "tail_violator_episodes": 6,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.604575163398692,
+      "background_offer_Mbps": 8.0,
+      "background_rx_Mbps": 8.00326797385621,
+      "prb_by_role": {
+        "0_prb_new": 49536,
+        "1_prb_new": 58728,
+        "1_prb_retx": 24,
+        "0_prb_retx": 792
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 32,
+        "new_grant_below_guard": 1
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 9,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5447
+        },
+        "12": {
+          "compliant": 19,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 4207
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 2695
+        }
+      }
+    },
+    "d_all/reserved50/prefill/0": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 7,
+      "q_if": 79,
+      "eligible": 5088,
+      "backlog_opportunities": 1355,
+      "floor_violations": 20,
+      "tail_packets": 4582,
+      "tail_violations": 96,
+      "tail_censor": 0,
+      "lag_after_reassembly": 96,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 7584,
+      "valid_on_trace": 19,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 261,
+      "nonzero_q_tx": 2,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 4,
+      "tail_violator_episodes": 5,
+      "q_range": [
+        [
+          0,
+          6
+        ],
+        [
+          3,
+          9
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 10.992647058823529,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.127450980392156,
+      "prb_by_role": {
+        "0_prb_new": 32400,
+        "1_prb_new": 39168,
+        "0_prb_retx": 504
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 20
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 6,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 3157
+        },
+        "12": {
+          "compliant": 16,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 2223
+        },
+        "20": {
+          "compliant": 16,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 1671
+        }
+      }
+    },
+    "control/shared25/prefill/1": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 120,
+      "q_if": 144,
+      "eligible": 5088,
+      "backlog_opportunities": 1474,
+      "floor_violations": 0,
+      "tail_packets": 3000,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 288,
+      "eligible_missing_reassembly": 308,
+      "episode_drops": 0,
+      "bsr_checks": 7776,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 40800,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 24,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 7.078431372549019,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 8.05392156862745,
+      "prb_by_role": {
+        "1_prb_new": 21384,
+        "0_prb_new": 17784
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 4565
+        },
+        "12": {
+          "compliant": 8,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 4184
+        },
+        "20": {
+          "compliant": 8,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 3733
+        }
+      }
+    },
+    "control/shared50/prefill/1": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 0,
+      "q_if": 264,
+      "eligible": 5088,
+      "backlog_opportunities": 1353,
+      "floor_violations": 0,
+      "tail_packets": 4808,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 7776,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 0,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          0
+        ],
+        [
+          11,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.549019607843137,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.958333333333332,
+      "prb_by_role": {
+        "1_prb_new": 45480,
+        "0_prb_new": 32856
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 8,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 2977
+        },
+        "12": {
+          "compliant": 16,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 2152
+        },
+        "20": {
+          "compliant": 16,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 1580
+        }
+      }
+    },
+    "control/reserved50/prefill/1": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 0,
+      "q_if": 264,
+      "eligible": 5088,
+      "backlog_opportunities": 1353,
+      "floor_violations": 0,
+      "tail_packets": 4808,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 7776,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 263,
+      "nonzero_q_tx": 0,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          0
+        ],
+        [
+          11,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.549019607843137,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.095588235294118,
+      "prb_by_role": {
+        "0_prb_new": 32856,
+        "1_prb_new": 39168
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 8,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 2977
+        },
+        "12": {
+          "compliant": 16,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 2152
+        },
+        "20": {
+          "compliant": 16,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 1580
+        }
+      }
+    },
+    "d_all/shared25/prefill/1": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 120,
+      "q_if": 144,
+      "eligible": 5088,
+      "backlog_opportunities": 1481,
+      "floor_violations": 48,
+      "tail_packets": 2941,
+      "tail_violations": 94,
+      "tail_censor": 0,
+      "lag_after_reassembly": 94,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 335,
+      "eligible_missing_reassembly": 352,
+      "episode_drops": 0,
+      "bsr_checks": 7776,
+      "valid_on_trace": 18,
+      "arrival_valid": 24,
+      "prb_denominator": 40800,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 24,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 5,
+      "tail_violator_episodes": 4,
+      "q_range": [
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 6.938725490196078,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 8.066176470588236,
+      "prb_by_role": {
+        "1_prb_new": 21228,
+        "0_prb_new": 17520,
+        "0_prb_retx": 408,
+        "1_prb_retx": 12
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 29,
+        "new_grant_below_guard": 19
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 4581
+        },
+        "12": {
+          "compliant": 7,
+          "true_approve": 7,
+          "false_approve": 1,
+          "miss": 4212
+        },
+        "20": {
+          "compliant": 8,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 3766
+        }
+      }
+    },
+    "d_all/shared50/prefill/1": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 16,
+      "q_if": 255,
+      "eligible": 5088,
+      "backlog_opportunities": 1382,
+      "floor_violations": 38,
+      "tail_packets": 4752,
+      "tail_violations": 162,
+      "tail_censor": 0,
+      "lag_after_reassembly": 162,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 7776,
+      "valid_on_trace": 18,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 2,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 5,
+      "tail_violator_episodes": 6,
+      "q_range": [
+        [
+          0,
+          14
+        ],
+        [
+          4,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.382352941176471,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.848039215686274,
+      "prb_by_role": {
+        "1_prb_new": 44688,
+        "0_prb_new": 32592,
+        "1_prb_retx": 24,
+        "0_prb_retx": 1032
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 38
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 6,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 3195
+        },
+        "12": {
+          "compliant": 13,
+          "true_approve": 7,
+          "false_approve": 1,
+          "miss": 2449
+        },
+        "20": {
+          "compliant": 15,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 1739
+        }
+      }
+    },
+    "d_all/reserved50/prefill/1": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 0,
+      "q_if": 264,
+      "eligible": 5088,
+      "backlog_opportunities": 1379,
+      "floor_violations": 29,
+      "tail_packets": 4808,
+      "tail_violations": 131,
+      "tail_censor": 0,
+      "lag_after_reassembly": 131,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 7776,
+      "valid_on_trace": 19,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 236,
+      "nonzero_q_tx": 0,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 4,
+      "tail_violator_episodes": 5,
+      "q_range": [
+        [
+          0,
+          0
+        ],
+        [
+          11,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.529411764705882,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.095588235294118,
+      "prb_by_role": {
+        "0_prb_new": 32808,
+        "1_prb_new": 39168,
+        "0_prb_retx": 696
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 28,
+        "new_grant_below_guard": 1
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 6,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 3155
+        },
+        "12": {
+          "compliant": 14,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 2416
+        },
+        "20": {
+          "compliant": 15,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 1608
+        }
+      }
+    },
+    "control/shared25/prefill/2": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 744,
+      "q_if": 96,
+      "eligible": 5088,
+      "backlog_opportunities": 1496,
+      "floor_violations": 0,
+      "tail_packets": 3144,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 396,
+      "eligible_missing_reassembly": 412,
+      "episode_drops": 0,
+      "bsr_checks": 8352,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 40800,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 24,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          31,
+          31
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 7.470588235294118,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 7.985294117647059,
+      "prb_by_role": {
+        "0_prb_new": 18048,
+        "1_prb_new": 21120
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5048
+        },
+        "12": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 4925
+        },
+        "20": {
+          "compliant": 8,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 4440
+        }
+      }
+    },
+    "control/shared50/prefill/2": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 696,
+      "q_if": 144,
+      "eligible": 5088,
+      "backlog_opportunities": 1408,
+      "floor_violations": 0,
+      "tail_packets": 5152,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 8352,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 24,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          29,
+          29
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 12.392156862745097,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.676470588235293,
+      "prb_by_role": {
+        "0_prb_new": 34176,
+        "1_prb_new": 44160
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 8,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 4544
+        },
+        "12": {
+          "compliant": 8,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 3695
+        },
+        "20": {
+          "compliant": 16,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 2072
+        }
+      }
+    },
+    "control/reserved50/prefill/2": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 696,
+      "q_if": 144,
+      "eligible": 5088,
+      "backlog_opportunities": 1408,
+      "floor_violations": 0,
+      "tail_packets": 5152,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 8352,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 208,
+      "nonzero_q_tx": 24,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          29,
+          29
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 12.392156862745097,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.03921568627451,
+      "prb_by_role": {
+        "0_prb_new": 34176,
+        "1_prb_new": 39168
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 8,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 4544
+        },
+        "12": {
+          "compliant": 8,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 3695
+        },
+        "20": {
+          "compliant": 16,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 2072
+        }
+      }
+    },
+    "d_all/shared25/prefill/2": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 747,
+      "q_if": 99,
+      "eligible": 5088,
+      "backlog_opportunities": 1507,
+      "floor_violations": 50,
+      "tail_packets": 3086,
+      "tail_violations": 74,
+      "tail_censor": 0,
+      "lag_after_reassembly": 74,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 468,
+      "eligible_missing_reassembly": 497,
+      "episode_drops": 0,
+      "bsr_checks": 8352,
+      "valid_on_trace": 19,
+      "arrival_valid": 24,
+      "prb_denominator": 40800,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 24,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 4,
+      "tail_violator_episodes": 5,
+      "q_range": [
+        [
+          31,
+          34
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 7.333333333333334,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 7.968137254901961,
+      "prb_by_role": {
+        "0_prb_new": 17820,
+        "1_prb_new": 20880,
+        "1_prb_retx": 36,
+        "0_prb_retx": 432
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 29,
+        "new_grant_below_guard": 21
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5058
+        },
+        "12": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 4951
+        },
+        "20": {
+          "compliant": 7,
+          "true_approve": 7,
+          "false_approve": 1,
+          "miss": 4512
+        }
+      }
+    },
+    "d_all/shared50/prefill/2": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 703,
+      "q_if": 143,
+      "eligible": 5088,
+      "backlog_opportunities": 1421,
+      "floor_violations": 42,
+      "tail_packets": 5012,
+      "tail_violations": 176,
+      "tail_censor": 0,
+      "lag_after_reassembly": 176,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 8352,
+      "valid_on_trace": 19,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 24,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 4,
+      "tail_violator_episodes": 5,
+      "q_range": [
+        [
+          29,
+          34
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.997549019607844,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.534313725490197,
+      "prb_by_role": {
+        "0_prb_new": 33456,
+        "1_prb_new": 43440,
+        "1_prb_retx": 264,
+        "0_prb_retx": 1152
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 42
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 5,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 4598
+        },
+        "12": {
+          "compliant": 7,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 3817
+        },
+        "20": {
+          "compliant": 15,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 2293
+        }
+      }
+    },
+    "d_all/reserved50/prefill/2": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 696,
+      "q_if": 144,
+      "eligible": 5088,
+      "backlog_opportunities": 1416,
+      "floor_violations": 26,
+      "tail_packets": 5071,
+      "tail_violations": 131,
+      "tail_censor": 0,
+      "lag_after_reassembly": 131,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 8352,
+      "valid_on_trace": 20,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 199,
+      "nonzero_q_tx": 24,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 3,
+      "tail_violator_episodes": 4,
+      "q_range": [
+        [
+          29,
+          29
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 12.17892156862745,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.044117647058824,
+      "prb_by_role": {
+        "0_prb_new": 33720,
+        "1_prb_new": 39144,
+        "1_prb_retx": 24,
+        "0_prb_retx": 672
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 26
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 6,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 4561
+        },
+        "12": {
+          "compliant": 8,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 3701
+        },
+        "20": {
+          "compliant": 15,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 2211
+        }
+      }
+    },
+    "control/shared25/background/1": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 432,
+      "q_if": 156,
+      "eligible": 7632,
+      "backlog_opportunities": 2224,
+      "floor_violations": 0,
+      "tail_packets": 4508,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 956,
+      "eligible_missing_reassembly": 1008,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 36,
+      "arrival_valid": 36,
+      "prb_denominator": 61200,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 24,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          31
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 7.117647058823529,
+      "background_offer_Mbps": 16.941176470588236,
+      "background_rx_Mbps": 8.065359477124185,
+      "prb_by_role": {
+        "1_prb_new": 31920,
+        "0_prb_new": 26832
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7011
+        },
+        "12": {
+          "compliant": 8,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 6573
+        },
+        "20": {
+          "compliant": 12,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 5893
+        }
+      }
+    },
+    "control/shared50/background/1": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 348,
+      "q_if": 240,
+      "eligible": 7632,
+      "backlog_opportunities": 2057,
+      "floor_violations": 0,
+      "tail_packets": 7288,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 36,
+      "arrival_valid": 36,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 12,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.673202614379084,
+      "background_offer_Mbps": 16.941176470588236,
+      "background_rx_Mbps": 15.763071895424838,
+      "prb_by_role": {
+        "1_prb_new": 67560,
+        "0_prb_new": 49944
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 12,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5174
+        },
+        "12": {
+          "compliant": 20,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 3999
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 2628
+        }
+      }
+    },
+    "control/reserved50/background/1": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 348,
+      "q_if": 240,
+      "eligible": 7632,
+      "backlog_opportunities": 2057,
+      "floor_violations": 0,
+      "tail_packets": 7288,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 36,
+      "arrival_valid": 36,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 367,
+      "nonzero_q_tx": 12,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.673202614379084,
+      "background_offer_Mbps": 16.941176470588236,
+      "background_rx_Mbps": 14.17483660130719,
+      "prb_by_role": {
+        "0_prb_new": 49944,
+        "1_prb_new": 58752
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 12,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5174
+        },
+        "12": {
+          "compliant": 20,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 3999
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 2628
+        }
+      }
+    },
+    "d_all/shared25/background/1": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 439,
+      "q_if": 156,
+      "eligible": 7632,
+      "backlog_opportunities": 2227,
+      "floor_violations": 78,
+      "tail_packets": 4400,
+      "tail_violations": 122,
+      "tail_censor": 0,
+      "lag_after_reassembly": 122,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 1079,
+      "eligible_missing_reassembly": 1132,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 27,
+      "arrival_valid": 36,
+      "prb_denominator": 61200,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 25,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 7,
+      "tail_violator_episodes": 8,
+      "q_range": [
+        [
+          0,
+          31
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 6.947712418300654,
+      "background_offer_Mbps": 16.941176470588236,
+      "background_rx_Mbps": 8.034313725490197,
+      "prb_by_role": {
+        "1_prb_new": 31764,
+        "0_prb_new": 26340,
+        "1_prb_retx": 48,
+        "0_prb_retx": 600
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 43,
+        "new_grant_below_guard": 35
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7077
+        },
+        "12": {
+          "compliant": 7,
+          "true_approve": 7,
+          "false_approve": 1,
+          "miss": 6650
+        },
+        "20": {
+          "compliant": 12,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 5937
+        }
+      }
+    },
+    "d_all/shared50/background/1": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 349,
+      "q_if": 241,
+      "eligible": 7632,
+      "backlog_opportunities": 2095,
+      "floor_violations": 63,
+      "tail_packets": 7120,
+      "tail_violations": 299,
+      "tail_censor": 0,
+      "lag_after_reassembly": 299,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 28,
+      "arrival_valid": 36,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 12,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 6,
+      "tail_violator_episodes": 8,
+      "q_range": [
+        [
+          0,
+          30
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.343137254901961,
+      "background_offer_Mbps": 16.941176470588236,
+      "background_rx_Mbps": 15.52124183006536,
+      "prb_by_role": {
+        "1_prb_new": 66288,
+        "0_prb_new": 49320,
+        "1_prb_retx": 240,
+        "0_prb_retx": 1632
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 63
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 8,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5439
+        },
+        "12": {
+          "compliant": 18,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 4294
+        },
+        "20": {
+          "compliant": 21,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 2944
+        }
+      }
+    },
+    "d_all/reserved50/background/1": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 354,
+      "q_if": 241,
+      "eligible": 7632,
+      "backlog_opportunities": 2078,
+      "floor_violations": 42,
+      "tail_packets": 7214,
+      "tail_violations": 230,
+      "tail_censor": 0,
+      "lag_after_reassembly": 230,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 28,
+      "arrival_valid": 36,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 345,
+      "nonzero_q_tx": 13,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 5,
+      "tail_violator_episodes": 8,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.529411764705882,
+      "background_offer_Mbps": 16.941176470588236,
+      "background_rx_Mbps": 14.17483660130719,
+      "prb_by_role": {
+        "0_prb_new": 49392,
+        "1_prb_new": 58752,
+        "0_prb_retx": 1080
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 42
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 9,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5426
+        },
+        "12": {
+          "compliant": 19,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 4133
+        },
+        "20": {
+          "compliant": 22,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 2795
+        }
+      }
+    },
+    "control/shared25/rate/4": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 288,
+      "q_if": 104,
+      "eligible": 5088,
+      "backlog_opportunities": 1632,
+      "floor_violations": 0,
+      "tail_packets": 3448,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 7904,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 40800,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 16,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          31
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 8.07843137254902,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 7.713235294117647,
+      "prb_by_role": {
+        "0_prb_new": 19584,
+        "1_prb_new": 19584
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 4880
+        },
+        "12": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 4608
+        },
+        "20": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 4033
+        }
+      }
+    },
+    "control/shared50/rate/4": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 232,
+      "q_if": 160,
+      "eligible": 5088,
+      "backlog_opportunities": 1330,
+      "floor_violations": 0,
+      "tail_packets": 5576,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 7904,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 8,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 13.666666666666668,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 12.159313725490197,
+      "prb_by_role": {
+        "0_prb_new": 32496,
+        "1_prb_new": 45840
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 2698
+        },
+        "12": {
+          "compliant": 16,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 983
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 0
+        }
+      }
+    },
+    "control/reserved50/rate/4": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 232,
+      "q_if": 160,
+      "eligible": 5088,
+      "backlog_opportunities": 1330,
+      "floor_violations": 0,
+      "tail_packets": 5576,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 7904,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 278,
+      "nonzero_q_tx": 8,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 13.666666666666668,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.07107843137255,
+      "prb_by_role": {
+        "0_prb_new": 32496,
+        "1_prb_new": 39168
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 2698
+        },
+        "12": {
+          "compliant": 16,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 983
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 0
+        }
+      }
+    },
+    "d_all/shared25/rate/4": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 295,
+      "q_if": 104,
+      "eligible": 5088,
+      "backlog_opportunities": 1632,
+      "floor_violations": 44,
+      "tail_packets": 3373,
+      "tail_violations": 69,
+      "tail_censor": 0,
+      "lag_after_reassembly": 69,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 1,
+      "episode_drops": 0,
+      "bsr_checks": 7904,
+      "valid_on_trace": 20,
+      "arrival_valid": 24,
+      "prb_denominator": 40800,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 17,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 4,
+      "tail_violator_episodes": 3,
+      "q_range": [
+        [
+          0,
+          31
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 7.897058823529412,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 7.737745098039215,
+      "prb_by_role": {
+        "0_prb_new": 19236,
+        "1_prb_new": 19548,
+        "1_prb_retx": 36,
+        "0_prb_retx": 348
+      },
+      "floor_violations_by_dci": {
+        "new_grant_below_guard": 16,
+        "no_new_retx_only": 28
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 4896
+        },
+        "12": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 4635
+        },
+        "20": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 4077
+        }
+      }
+    },
+    "d_all/shared50/rate/4": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 232,
+      "q_if": 162,
+      "eligible": 5088,
+      "backlog_opportunities": 1381,
+      "floor_violations": 36,
+      "tail_packets": 5555,
+      "tail_violations": 167,
+      "tail_censor": 0,
+      "lag_after_reassembly": 167,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 7904,
+      "valid_on_trace": 20,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 8,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 4,
+      "tail_violator_episodes": 4,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 13.544117647058824,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.79656862745098,
+      "prb_by_role": {
+        "0_prb_new": 32808,
+        "1_prb_new": 44424,
+        "1_prb_retx": 240,
+        "0_prb_retx": 864
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 36
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 2971
+        },
+        "12": {
+          "compliant": 13,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 1466
+        },
+        "20": {
+          "compliant": 21,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 237
+        }
+      }
+    },
+    "d_all/reserved50/rate/4": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 238,
+      "q_if": 161,
+      "eligible": 5088,
+      "backlog_opportunities": 1359,
+      "floor_violations": 24,
+      "tail_packets": 5583,
+      "tail_violations": 127,
+      "tail_censor": 0,
+      "lag_after_reassembly": 127,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 7904,
+      "valid_on_trace": 20,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 250,
+      "nonzero_q_tx": 9,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 3,
+      "tail_violator_episodes": 4,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 13.661764705882353,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.075980392156863,
+      "prb_by_role": {
+        "0_prb_new": 32568,
+        "1_prb_new": 39168,
+        "0_prb_retx": 600
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 24
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 2942
+        },
+        "12": {
+          "compliant": 14,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 1245
+        },
+        "20": {
+          "compliant": 22,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 96
+        }
+      }
+    },
+    "control/shared25/rate/7": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 288,
+      "q_if": 104,
+      "eligible": 8472,
+      "backlog_opportunities": 1632,
+      "floor_violations": 0,
+      "tail_packets": 3448,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 956,
+      "eligible_missing_reassembly": 1008,
+      "episode_drops": 0,
+      "bsr_checks": 11360,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 40800,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 16,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          31
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "target_offer_Mbps": 21.176470588235293,
+      "target_rx_Mbps": 8.07843137254902,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 7.688725490196078,
+      "prb_by_role": {
+        "0_prb_new": 19584,
+        "1_prb_new": 19584
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 8336
+        },
+        "12": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 8144
+        },
+        "20": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7744
+        }
+      }
+    },
+    "control/shared50/rate/7": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 232,
+      "q_if": 160,
+      "eligible": 8472,
+      "backlog_opportunities": 1632,
+      "floor_violations": 0,
+      "tail_packets": 6880,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11360,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 8,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 21.176470588235293,
+      "target_rx_Mbps": 16.15686274509804,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.014705882352942,
+      "prb_by_role": {
+        "0_prb_new": 39168,
+        "1_prb_new": 39168
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7768
+        },
+        "12": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7016
+        },
+        "20": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5248
+        }
+      }
+    },
+    "control/reserved50/rate/7": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 232,
+      "q_if": 160,
+      "eligible": 8472,
+      "backlog_opportunities": 1632,
+      "floor_violations": 0,
+      "tail_packets": 6880,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11360,
+      "valid_on_trace": 24,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 8,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 21.176470588235293,
+      "target_rx_Mbps": 16.15686274509804,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.014705882352942,
+      "prb_by_role": {
+        "0_prb_new": 39168,
+        "1_prb_new": 39168
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7768
+        },
+        "12": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7016
+        },
+        "20": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5248
+        }
+      }
+    },
+    "d_all/shared25/rate/7": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 291,
+      "q_if": 107,
+      "eligible": 8472,
+      "backlog_opportunities": 1632,
+      "floor_violations": 38,
+      "tail_packets": 3397,
+      "tail_violations": 42,
+      "tail_censor": 0,
+      "lag_after_reassembly": 42,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 1099,
+      "eligible_missing_reassembly": 1164,
+      "episode_drops": 0,
+      "bsr_checks": 11360,
+      "valid_on_trace": 18,
+      "arrival_valid": 24,
+      "prb_denominator": 40800,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 16,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 5,
+      "tail_violator_episodes": 4,
+      "q_range": [
+        [
+          0,
+          34
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "target_offer_Mbps": 21.176470588235293,
+      "target_rx_Mbps": 7.96078431372549,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 7.6838235294117645,
+      "prb_by_role": {
+        "0_prb_new": 19428,
+        "1_prb_new": 19572,
+        "0_prb_retx": 156,
+        "1_prb_retx": 12
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 12,
+        "new_grant_below_guard": 26
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 8336
+        },
+        "12": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 8148
+        },
+        "20": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7762
+        }
+      }
+    },
+    "d_all/shared50/rate/7": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 237,
+      "q_if": 161,
+      "eligible": 8472,
+      "backlog_opportunities": 1632,
+      "floor_violations": 35,
+      "tail_packets": 6648,
+      "tail_violations": 159,
+      "tail_censor": 0,
+      "lag_after_reassembly": 159,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11360,
+      "valid_on_trace": 20,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 8,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 3,
+      "tail_violator_episodes": 4,
+      "q_range": [
+        [
+          0,
+          34
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 21.176470588235293,
+      "target_rx_Mbps": 15.571078431372548,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.014705882352942,
+      "prb_by_role": {
+        "0_prb_new": 38328,
+        "1_prb_new": 39168,
+        "0_prb_retx": 840
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 35
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7774
+        },
+        "12": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7072
+        },
+        "20": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5423
+        }
+      }
+    },
+    "d_all/reserved50/rate/7": {
+      "attempted": 24,
+      "scored": 24,
+      "q_tx": 232,
+      "q_if": 160,
+      "eligible": 8472,
+      "backlog_opportunities": 1632,
+      "floor_violations": 25,
+      "tail_packets": 6751,
+      "tail_violations": 159,
+      "tail_censor": 0,
+      "lag_after_reassembly": 159,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11360,
+      "valid_on_trace": 20,
+      "arrival_valid": 24,
+      "prb_denominator": 81600,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 8,
+      "nonzero_q_if": 24,
+      "floor_violator_episodes": 3,
+      "tail_violator_episodes": 4,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 21.176470588235293,
+      "target_rx_Mbps": 15.825980392156865,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.014705882352942,
+      "prb_by_role": {
+        "0_prb_new": 38568,
+        "1_prb_new": 39168,
+        "0_prb_retx": 600
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 25
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7812
+        },
+        "12": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7092
+        },
+        "20": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5394
+        }
+      }
+    },
+    "control/shared25/distance/650": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 432,
+      "q_if": 156,
+      "eligible": 7632,
+      "backlog_opportunities": 2225,
+      "floor_violations": 0,
+      "tail_packets": 4508,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 478,
+      "eligible_missing_reassembly": 504,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 36,
+      "arrival_valid": 36,
+      "prb_denominator": 61200,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 24,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          31
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 7.117647058823529,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 8.024509803921568,
+      "prb_by_role": {
+        "0_prb_new": 26844,
+        "1_prb_new": 31908
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7005
+        },
+        "12": {
+          "compliant": 8,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 6577
+        },
+        "20": {
+          "compliant": 12,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 5892
+        }
+      }
+    },
+    "control/shared50/distance/650": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 348,
+      "q_if": 240,
+      "eligible": 7632,
+      "backlog_opportunities": 2057,
+      "floor_violations": 0,
+      "tail_packets": 7288,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 36,
+      "arrival_valid": 36,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 12,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.673202614379084,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.869281045751634,
+      "prb_by_role": {
+        "0_prb_new": 49944,
+        "1_prb_new": 67560
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 12,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5249
+        },
+        "12": {
+          "compliant": 20,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 3999
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 2633
+        }
+      }
+    },
+    "control/reserved50/distance/650": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 348,
+      "q_if": 240,
+      "eligible": 7632,
+      "backlog_opportunities": 2057,
+      "floor_violations": 0,
+      "tail_packets": 7288,
+      "tail_violations": 0,
+      "tail_censor": 0,
+      "lag_after_reassembly": 0,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 36,
+      "arrival_valid": 36,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 367,
+      "nonzero_q_tx": 12,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 0,
+      "tail_violator_episodes": 0,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.673202614379084,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.073529411764707,
+      "prb_by_role": {
+        "0_prb_new": 49944,
+        "1_prb_new": 58752
+      },
+      "floor_violations_by_dci": {},
+      "deadlines": {
+        "8": {
+          "compliant": 12,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5249
+        },
+        "12": {
+          "compliant": 20,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 3999
+        },
+        "20": {
+          "compliant": 24,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 2633
+        }
+      }
+    },
+    "d_all/shared25/distance/650": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 449,
+      "q_if": 166,
+      "eligible": 7632,
+      "backlog_opportunities": 2261,
+      "floor_violations": 149,
+      "tail_packets": 4399,
+      "tail_violations": 195,
+      "tail_censor": 0,
+      "lag_after_reassembly": 195,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 616,
+      "eligible_missing_reassembly": 657,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 21,
+      "arrival_valid": 36,
+      "prb_denominator": 61200,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 26,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 13,
+      "tail_violator_episodes": 11,
+      "q_range": [
+        [
+          0,
+          34
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 6.944444444444445,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 8.0,
+      "prb_by_role": {
+        "0_prb_retx": 1152,
+        "1_prb_new": 31344,
+        "0_prb_new": 26256
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 82,
+        "new_grant_below_guard": 67
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 0,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 7148
+        },
+        "12": {
+          "compliant": 5,
+          "true_approve": 5,
+          "false_approve": 3,
+          "miss": 6761
+        },
+        "20": {
+          "compliant": 10,
+          "true_approve": 10,
+          "false_approve": 2,
+          "miss": 6083
+        }
+      }
+    },
+    "d_all/shared50/distance/650": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 377,
+      "q_if": 233,
+      "eligible": 7632,
+      "backlog_opportunities": 2114,
+      "floor_violations": 108,
+      "tail_packets": 7049,
+      "tail_violations": 438,
+      "tail_censor": 0,
+      "lag_after_reassembly": 438,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 22,
+      "arrival_valid": 36,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 0,
+      "nonzero_q_tx": 15,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 12,
+      "tail_violator_episodes": 14,
+      "q_range": [
+        [
+          0,
+          34
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.223856209150327,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.687908496732026,
+      "prb_by_role": {
+        "0_prb_retx": 2880,
+        "1_prb_new": 66000,
+        "0_prb_new": 48624
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 108
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 5,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5678
+        },
+        "12": {
+          "compliant": 14,
+          "true_approve": 6,
+          "false_approve": 2,
+          "miss": 4595
+        },
+        "20": {
+          "compliant": 21,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 3045
+        }
+      }
+    },
+    "d_all/reserved50/distance/650": {
+      "attempted": 36,
+      "scored": 36,
+      "q_tx": 355,
+      "q_if": 247,
+      "eligible": 7632,
+      "backlog_opportunities": 2093,
+      "floor_violations": 75,
+      "tail_packets": 7173,
+      "tail_violations": 358,
+      "tail_censor": 0,
+      "lag_after_reassembly": 358,
+      "lag_missing_reassembly": 0,
+      "eligible_never_submitted": 0,
+      "eligible_missing_reassembly": 0,
+      "episode_drops": 0,
+      "bsr_checks": 11856,
+      "valid_on_trace": 22,
+      "arrival_valid": 36,
+      "prb_denominator": 122400,
+      "target_cells_idle_ticks": 329,
+      "nonzero_q_tx": 14,
+      "nonzero_q_if": 36,
+      "floor_violator_episodes": 11,
+      "tail_violator_episodes": 14,
+      "q_range": [
+        [
+          0,
+          29
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "target_offer_Mbps": 12.705882352941176,
+      "target_rx_Mbps": 11.46078431372549,
+      "background_offer_Mbps": 12.470588235294118,
+      "background_rx_Mbps": 11.076797385620916,
+      "prb_by_role": {
+        "0_prb_new": 48984,
+        "1_prb_new": 58752,
+        "0_prb_retx": 1872
+      },
+      "floor_violations_by_dci": {
+        "no_new_retx_only": 74,
+        "new_grant_below_guard": 1
+      },
+      "deadlines": {
+        "8": {
+          "compliant": 6,
+          "true_approve": 0,
+          "false_approve": 0,
+          "miss": 5632
+        },
+        "12": {
+          "compliant": 18,
+          "true_approve": 8,
+          "false_approve": 0,
+          "miss": 4340
+        },
+        "20": {
+          "compliant": 22,
+          "true_approve": 12,
+          "false_approve": 0,
+          "miss": 2875
+        }
+      }
+    }
+  }
+}

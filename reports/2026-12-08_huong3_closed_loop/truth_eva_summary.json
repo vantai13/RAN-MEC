@@ -1,0 +1,507 @@
+{
+  "panel": "truth_eva",
+  "candidate": "queue_g3_b44_t324_fit",
+  "comparator": "fixed_g3_b44_t324_fit",
+  "clauses": {
+    "activation_gain_pp10": true,
+    "positive_whole_panel": true,
+    "main_paired_p_lt_05": true,
+    "old320_zero": true,
+    "old336_zero": false,
+    "competing_delivery_at_least_98pct": true,
+    "competing_no_extra_total_misses": true,
+    "competing_no_per_packet_reversal": false
+  },
+  "joint_pass": false,
+  "lower_cost_no_observed_compliance_loss_vs_actuator": true,
+  "active_n": 36,
+  "active_gains": 8,
+  "active_losses": 0,
+  "summary": {
+    "oracles": {
+      "any_compliant": 62,
+      "joint_packet_preservation": 58,
+      "eligible": 36,
+      "gains_any": 13,
+      "gains_joint": 9
+    },
+    "overall": {
+      "stock": {
+        "n": 108,
+        "compliant": 41,
+        "offered": 23328,
+        "late": 9748,
+        "wait_mean_ms": 0.0,
+        "forced": 0,
+        "bg_rx": 21713,
+        "bg_late": 11589,
+        "pairs": {
+          "radio3_now": {
+            "gained": 0,
+            "lost": 8,
+            "comp_delta": -0.07407407407407407,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 12,
+            "old_336_reversal": 442
+          },
+          "long_g2": {
+            "gained": 0,
+            "lost": 17,
+            "comp_delta": -0.1574074074074074,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 12,
+            "old_336_reversal": 698
+          },
+          "fixed_g3_b44_t324_fit": {
+            "gained": 0,
+            "lost": 16,
+            "comp_delta": -0.14814814814814814,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 32,
+            "old_336_reversal": 825
+          },
+          "queue_g3_b44_t324_fit": {
+            "gained": 0,
+            "lost": 16,
+            "comp_delta": -0.14814814814814814,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 32,
+            "old_336_reversal": 825
+          },
+          "queue_g3_b44_t332_fit": {
+            "gained": 0,
+            "lost": 11,
+            "comp_delta": -0.10185185185185185,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 12,
+            "old_336_reversal": 615
+          }
+        },
+        "packet": {
+          "bg_reversed": 50,
+          "bg_recovered": 0,
+          "target_reversed": 1719,
+          "target_recovered": 127,
+          "bg_pairs_harmed": 16,
+          "old336_bg_clean_compliant": 40,
+          "commanded_loan_slot_groups": 0,
+          "competing_prb_delta": -22,
+          "protected_prb_delta": -3146
+        },
+        "deadline_margin_p05_p50_p95_ms_delivered": [
+          -12.779999,
+          1.220001,
+          8.220001
+        ]
+      },
+      "radio3_now": {
+        "n": 108,
+        "compliant": 49,
+        "offered": 23328,
+        "late": 8156,
+        "wait_mean_ms": 0.0,
+        "forced": 0,
+        "bg_rx": 21866,
+        "bg_late": 11539,
+        "pairs": {
+          "stock": {
+            "gained": 8,
+            "lost": 0,
+            "comp_delta": 0.07407407407407407,
+            "p_one_sided": 0.00390625,
+            "old_320_reversal": 0,
+            "old_336_reversal": 56
+          },
+          "long_g2": {
+            "gained": 0,
+            "lost": 9,
+            "comp_delta": -0.08333333333333333,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 0,
+            "old_336_reversal": 256
+          },
+          "fixed_g3_b44_t324_fit": {
+            "gained": 0,
+            "lost": 8,
+            "comp_delta": -0.07407407407407407,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 20,
+            "old_336_reversal": 409
+          },
+          "queue_g3_b44_t324_fit": {
+            "gained": 0,
+            "lost": 8,
+            "comp_delta": -0.07407407407407407,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 20,
+            "old_336_reversal": 409
+          },
+          "queue_g3_b44_t332_fit": {
+            "gained": 0,
+            "lost": 3,
+            "comp_delta": -0.027777777777777776,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 0,
+            "old_336_reversal": 173
+          }
+        },
+        "packet": {
+          "bg_reversed": 0,
+          "bg_recovered": 0,
+          "target_reversed": 0,
+          "target_recovered": 0,
+          "bg_pairs_harmed": 0,
+          "old336_bg_clean_compliant": 49,
+          "commanded_loan_slot_groups": 0,
+          "competing_prb_delta": 0,
+          "protected_prb_delta": 0
+        },
+        "deadline_margin_p05_p50_p95_ms_delivered": [
+          -9.779999,
+          2.220001,
+          8.220001
+        ]
+      },
+      "long_g2": {
+        "n": 108,
+        "compliant": 58,
+        "offered": 23328,
+        "late": 6072,
+        "wait_mean_ms": 0.0,
+        "forced": 0,
+        "bg_rx": 21766,
+        "bg_late": 11800,
+        "pairs": {
+          "stock": {
+            "gained": 17,
+            "lost": 0,
+            "comp_delta": 0.1574074074074074,
+            "p_one_sided": 7.62939453125e-06,
+            "old_320_reversal": 0,
+            "old_336_reversal": 56
+          },
+          "radio3_now": {
+            "gained": 9,
+            "lost": 0,
+            "comp_delta": 0.08333333333333333,
+            "p_one_sided": 0.001953125,
+            "old_320_reversal": 0,
+            "old_336_reversal": 0
+          },
+          "fixed_g3_b44_t324_fit": {
+            "gained": 5,
+            "lost": 4,
+            "comp_delta": 0.009259259259259259,
+            "p_one_sided": 0.5,
+            "old_320_reversal": 20,
+            "old_336_reversal": 172
+          },
+          "queue_g3_b44_t324_fit": {
+            "gained": 5,
+            "lost": 4,
+            "comp_delta": 0.009259259259259259,
+            "p_one_sided": 0.5,
+            "old_320_reversal": 20,
+            "old_336_reversal": 172
+          },
+          "queue_g3_b44_t332_fit": {
+            "gained": 6,
+            "lost": 0,
+            "comp_delta": 0.05555555555555555,
+            "p_one_sided": 0.015625,
+            "old_320_reversal": 0,
+            "old_336_reversal": 24
+          }
+        },
+        "packet": {
+          "bg_reversed": 263,
+          "bg_recovered": 2,
+          "target_reversed": 9,
+          "target_recovered": 2093,
+          "bg_pairs_harmed": 18,
+          "old336_bg_clean_compliant": 46,
+          "commanded_loan_slot_groups": 2592,
+          "competing_prb_delta": -7458,
+          "protected_prb_delta": 7458
+        },
+        "deadline_margin_p05_p50_p95_ms_delivered": [
+          -7.779999,
+          3.220001,
+          8.220001
+        ]
+      },
+      "fixed_g3_b44_t324_fit": {
+        "n": 108,
+        "compliant": 57,
+        "offered": 23328,
+        "late": 6263,
+        "wait_mean_ms": 0.0,
+        "forced": 0,
+        "bg_rx": 21917,
+        "bg_late": 11477,
+        "pairs": {
+          "stock": {
+            "gained": 16,
+            "lost": 0,
+            "comp_delta": 0.14814814814814814,
+            "p_one_sided": 1.52587890625e-05,
+            "old_320_reversal": 0,
+            "old_336_reversal": 57
+          },
+          "radio3_now": {
+            "gained": 8,
+            "lost": 0,
+            "comp_delta": 0.07407407407407407,
+            "p_one_sided": 0.00390625,
+            "old_320_reversal": 0,
+            "old_336_reversal": 27
+          },
+          "long_g2": {
+            "gained": 4,
+            "lost": 5,
+            "comp_delta": -0.009259259259259259,
+            "p_one_sided": 0.74609375,
+            "old_320_reversal": 0,
+            "old_336_reversal": 46
+          },
+          "queue_g3_b44_t324_fit": {
+            "gained": 0,
+            "lost": 0,
+            "comp_delta": 0.0,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 0,
+            "old_336_reversal": 0
+          },
+          "queue_g3_b44_t332_fit": {
+            "gained": 5,
+            "lost": 0,
+            "comp_delta": 0.046296296296296294,
+            "p_one_sided": 0.03125,
+            "old_320_reversal": 0,
+            "old_336_reversal": 27
+          }
+        },
+        "packet": {
+          "bg_reversed": 5,
+          "bg_recovered": 67,
+          "target_reversed": 27,
+          "target_recovered": 1920,
+          "bg_pairs_harmed": 4,
+          "old336_bg_clean_compliant": 57,
+          "commanded_loan_slot_groups": 4752,
+          "competing_prb_delta": -7438,
+          "protected_prb_delta": 7438
+        },
+        "deadline_margin_p05_p50_p95_ms_delivered": [
+          -8.779999,
+          4.220001,
+          8.220001
+        ]
+      },
+      "queue_g3_b44_t324_fit": {
+        "n": 108,
+        "compliant": 57,
+        "offered": 23328,
+        "late": 6263,
+        "wait_mean_ms": 0.0,
+        "forced": 0,
+        "bg_rx": 21917,
+        "bg_late": 11477,
+        "pairs": {
+          "stock": {
+            "gained": 16,
+            "lost": 0,
+            "comp_delta": 0.14814814814814814,
+            "p_one_sided": 1.52587890625e-05,
+            "old_320_reversal": 0,
+            "old_336_reversal": 57
+          },
+          "radio3_now": {
+            "gained": 8,
+            "lost": 0,
+            "comp_delta": 0.07407407407407407,
+            "p_one_sided": 0.00390625,
+            "old_320_reversal": 0,
+            "old_336_reversal": 27
+          },
+          "long_g2": {
+            "gained": 4,
+            "lost": 5,
+            "comp_delta": -0.009259259259259259,
+            "p_one_sided": 0.74609375,
+            "old_320_reversal": 0,
+            "old_336_reversal": 46
+          },
+          "fixed_g3_b44_t324_fit": {
+            "gained": 0,
+            "lost": 0,
+            "comp_delta": 0.0,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 0,
+            "old_336_reversal": 0
+          },
+          "queue_g3_b44_t332_fit": {
+            "gained": 5,
+            "lost": 0,
+            "comp_delta": 0.046296296296296294,
+            "p_one_sided": 0.03125,
+            "old_320_reversal": 0,
+            "old_336_reversal": 27
+          }
+        },
+        "packet": {
+          "bg_reversed": 5,
+          "bg_recovered": 67,
+          "target_reversed": 27,
+          "target_recovered": 1920,
+          "bg_pairs_harmed": 4,
+          "old336_bg_clean_compliant": 57,
+          "commanded_loan_slot_groups": 3918,
+          "competing_prb_delta": -6088,
+          "protected_prb_delta": 6088
+        },
+        "deadline_margin_p05_p50_p95_ms_delivered": [
+          -8.779999,
+          4.220001,
+          8.220001
+        ]
+      },
+      "queue_g3_b44_t332_fit": {
+        "n": 108,
+        "compliant": 52,
+        "offered": 23328,
+        "late": 6657,
+        "wait_mean_ms": 0.0,
+        "forced": 0,
+        "bg_rx": 21871,
+        "bg_late": 11538,
+        "pairs": {
+          "stock": {
+            "gained": 11,
+            "lost": 0,
+            "comp_delta": 0.10185185185185185,
+            "p_one_sided": 0.00048828125,
+            "old_320_reversal": 0,
+            "old_336_reversal": 56
+          },
+          "radio3_now": {
+            "gained": 3,
+            "lost": 0,
+            "comp_delta": 0.027777777777777776,
+            "p_one_sided": 0.125,
+            "old_320_reversal": 0,
+            "old_336_reversal": 0
+          },
+          "long_g2": {
+            "gained": 0,
+            "lost": 6,
+            "comp_delta": -0.05555555555555555,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 0,
+            "old_336_reversal": 107
+          },
+          "fixed_g3_b44_t324_fit": {
+            "gained": 0,
+            "lost": 5,
+            "comp_delta": -0.046296296296296294,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 20,
+            "old_336_reversal": 236
+          },
+          "queue_g3_b44_t324_fit": {
+            "gained": 0,
+            "lost": 5,
+            "comp_delta": -0.046296296296296294,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 20,
+            "old_336_reversal": 236
+          }
+        },
+        "packet": {
+          "bg_reversed": 0,
+          "bg_recovered": 1,
+          "target_reversed": 1,
+          "target_recovered": 1500,
+          "bg_pairs_harmed": 0,
+          "old336_bg_clean_compliant": 52,
+          "commanded_loan_slot_groups": 3216,
+          "competing_prb_delta": -4409,
+          "protected_prb_delta": 4409
+        },
+        "deadline_margin_p05_p50_p95_ms_delivered": [
+          -8.779999,
+          3.220001,
+          8.220001
+        ]
+      }
+    },
+    "compliant_slices": {
+      "stock": {
+        "3/0": 9,
+        "4/0": 8,
+        "5/0": 0,
+        "3/1": 10,
+        "4/1": 8,
+        "5/1": 0,
+        "3/2": 6,
+        "4/2": 0,
+        "5/2": 0
+      },
+      "radio3_now": {
+        "3/0": 9,
+        "4/0": 8,
+        "5/0": 0,
+        "3/1": 10,
+        "4/1": 8,
+        "5/1": 0,
+        "3/2": 7,
+        "4/2": 7,
+        "5/2": 0
+      },
+      "long_g2": {
+        "3/0": 9,
+        "4/0": 8,
+        "5/0": 0,
+        "3/1": 10,
+        "4/1": 8,
+        "5/1": 0,
+        "3/2": 8,
+        "4/2": 8,
+        "5/2": 7
+      },
+      "fixed_g3_b44_t324_fit": {
+        "3/0": 9,
+        "4/0": 8,
+        "5/0": 0,
+        "3/1": 10,
+        "4/1": 8,
+        "5/1": 0,
+        "3/2": 10,
+        "4/2": 8,
+        "5/2": 4
+      },
+      "queue_g3_b44_t324_fit": {
+        "3/0": 9,
+        "4/0": 8,
+        "5/0": 0,
+        "3/1": 10,
+        "4/1": 8,
+        "5/1": 0,
+        "3/2": 10,
+        "4/2": 8,
+        "5/2": 4
+      },
+      "queue_g3_b44_t332_fit": {
+        "3/0": 9,
+        "4/0": 8,
+        "5/0": 0,
+        "3/1": 10,
+        "4/1": 8,
+        "5/1": 0,
+        "3/2": 7,
+        "4/2": 7,
+        "5/2": 3
+      }
+    }
+  }
+}

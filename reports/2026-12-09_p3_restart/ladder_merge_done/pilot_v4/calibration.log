@@ -1,0 +1,2 @@
+carmap: cold=CopyPath(fixed_ms=np.float64(24.98522218839112), processing_ms_per_mb=np.float64(17.050143672837994)) EdgeWarp=CopyPath(fixed_ms=np.float64(1.8915361180686272), processing_ms_per_mb=np.float64(32.89638519202343))
+emp: cold=CopyPath(fixed_ms=np.float64(19.964038112050716), processing_ms_per_mb=np.float64(106.32166986890734)) EdgeWarp=CopyPath(fixed_ms=np.float64(0.0), processing_ms_per_mb=np.float64(39.40887958687555))

@@ -1,0 +1,2 @@
+arms 112 evals 58 wall 25.168852277998667 cpu 25.166536202
+{'menu': 71, 'scored': 0, 'pruned': 71, 'comparisons': 224, 'minimum_margin': 0} wall 25.18037354199987 cpu 25.178057148

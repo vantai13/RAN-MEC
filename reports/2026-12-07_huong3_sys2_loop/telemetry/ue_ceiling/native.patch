@@ -1,0 +1,63 @@
+--- ../../2026-12-07_huong3_sys2/native/native.cc	2026-12-07 20:30:23.171876040 +0700
++++ ue_ceiling/native.cc	2026-12-07 21:43:03.552056680 +0700
+@@ -19,6 +19,8 @@
+ #include <bit>
+ #include <cstdint>
+ #include <iostream>
++#include <fstream>
++#include <iomanip>
+ #include <map>
+ #include <vector>
+ #include <string>
+@@ -36,6 +38,18 @@
+ uint32_t competingSeq = 0;
+ Ptr<LteUeNetDevice> targetDevice;
+ Ptr<LteUeNetDevice> competingDevice;
++std::ofstream ueMetrics;
++
++void
++RecordUeMetrics(uint16_t cellId, uint16_t rnti, double rsrp, double sinr, uint8_t carrier)
++{
++    const auto now = Simulator::Now();
++    if (now >= MilliSeconds(230) && now <= MilliSeconds(310))
++    {
++        ueMetrics << now.GetNanoSeconds() << ',' << cellId << ',' << rnti << ','
++                  << rsrp << ',' << sinr << ',' << static_cast<unsigned>(carrier) << '\n';
++    }
++}
+ 
+ void
+ Write(const char* type, uint32_t seq, unsigned site, unsigned rnti, unsigned bytes)
+@@ -322,6 +336,7 @@
+     uint64_t run = 1;
+     std::string scheduler = "rr";
+     std::string fading;
++    std::string ueMetricsPath;
+     bool probe = false;
+     bool tap = true;
+     bool shared = false;
+@@ -345,6 +360,7 @@
+     cmd.AddValue("harq", "Enable RR scheduler HARQ", harq);
+     cmd.AddValue("prefill", "0 warmup, 1 early burst, 2 late burst", prefill);
+     cmd.AddValue("rngSeed", "ns-3 seed for experiment split", rngSeed);
++    cmd.AddValue("ueMetricsPath", "Optional protected UE telemetry sidecar", ueMetricsPath);
+     cmd.Parse(argc, argv);
+     RngSeedManager::SetSeed(rngSeed);
+     RngSeedManager::SetRun(run);
+@@ -419,6 +435,16 @@
+     const auto ueDevices = lte->InstallUeDevice(ue);
+     targetDevice = DynamicCast<LteUeNetDevice>(ueDevices.Get(0));
+     competingDevice = DynamicCast<LteUeNetDevice>(ueDevices.Get(1));
++    if (!ueMetricsPath.empty())
++    {
++        ueMetrics.open(ueMetricsPath);
++        NS_ABORT_MSG_UNLESS(ueMetrics.is_open(), "Cannot open telemetry sidecar");
++        ueMetrics << std::setprecision(17)
++                  << "t_ns,cell_id,rnti,rsrp_w,sinr_linear,carrier\n";
++        NS_ABORT_MSG_UNLESS(targetDevice->GetPhy()->TraceConnectWithoutContext(
++                               "ReportCurrentCellRsrpSinr", MakeCallback(&RecordUeMetrics)),
++                           "Missing UE PHY telemetry trace");
++    }
+     internet.Install(ue);
+     const auto addresses = epc->AssignUeIpv4Address(ueDevices);
+     for (unsigned i = 0; i < ue.GetN(); ++i)

@@ -1,0 +1,5 @@
+PASS 448 M9 cells retained; 144 additional release cells {'G1': 48, 'G2': 48, 'G5': 48}
+Counts by generator and clock: [(('G1', 'arrival'), 48), (('G1', 'release'), 48), (('G2', 'arrival'), 48), (('G2', 'release'), 48), (('G3', 'arrival'), 48), (('G3', 'release'), 48), (('G4', 'arrival'), 56), (('G4', 'release'), 56), (('G5', 'arrival'), 48), (('G5', 'release'), 48), (('G6', 'arrival'), 48), (('G6', 'release'), 48)]
+4d2297bec616d4c5de6a946ac582c9e4fe6009e4784ebc6e46105de6b656a292 M9_v22/screen/production_m9/s6/manifest.jsonl
+2684c6c7b42c4cf038e86b9e2b71f6997b7874903f7a33fa0dfeb4c471ac460d M9_v22/screen/production_m9/s6/own_summary.csv
+e6e1539e11837ddca84d691e861d658e1ee659404e8fdc6decdc42c03f3f4545 M9_v22/screen/production_m9/raw_checksum_m9.txt

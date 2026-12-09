@@ -1,0 +1,61 @@
+cell,region,panel,split,window_ms,arm,status,choices,episodes,offered,met,met_per_handover,miss_share,blocking_ms,service_freeze_ms,early_freeze_ms,inter_edge_mb,state_mb,wrong_mb,rival_reference_met,rival_met,rival_offered,rival_loss_pp,rlf_count,oracle_gap_frames
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,sourced_profiles,main,pilot,100,best_published_on_pilot,OK,L0:3/0,2,142,66,33,0.5352112676056338,,0.0,0,2.777792,0.0,0.0,283,283,284,0.0,0,0.5
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,sourced_profiles,main,pilot,100,REF,OK,REF:3/0/0/ready,2,142,60,30,0.5774647887323944,226.0,76.0,0,10.964694,10.3759,0,283,283,284,0.0,0,3.5
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,sourced_profiles,main,pilot,100,best_static_in_hindsight,OK,L0:3/0,2,142,66,33,0.5352112676056338,,0.0,0,2.777792,0.0,0.0,283,283,284,0.0,0,0.5
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,sourced_profiles,main,pilot,100,best_per_seed_in_hindsight,OK,L0:3/0 L0:4/40,2,142,67,33.5,0.528169014084507,,0.0,0,2.168243,0.0,0.0,283,283,284,0.0,0,0
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,sourced_profiles,main,pilot,100,copy_oracle,OK,L0:3/0 L0:4/40,2,142,67,33.5,0.528169014084507,,0.0,0,2.168243,0.0,0.0,283,283,284,0.0,0,0
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,sourced_profiles,main,pilot,100,oracle,OK,L0:3/0 L0:4/40,2,142,67,33.5,0.528169014084507,,0.0,0,2.168243,0.0,0.0,283,283,284,0.0,0,0
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,sourced_profiles,main,pilot,200,best_published_on_pilot,OK,L0:3/0,2,161,75,37.5,0.5341614906832298,,0.0,0,3.17671,0.0,0.0,318,318,319,0.0,0,0.5
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,sourced_profiles,main,pilot,200,REF,OK,REF:3/0/0/ready,2,161,69,34.5,0.5714285714285714,226.0,76.0,0,10.964694,10.3759,0,318,318,319,0.0,0,3.5
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,sourced_profiles,main,pilot,200,best_static_in_hindsight,OK,L0:3/0,2,161,75,37.5,0.5341614906832298,,0.0,0,3.17671,0.0,0.0,318,318,319,0.0,0,0.5
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,sourced_profiles,main,pilot,200,best_per_seed_in_hindsight,OK,L0:3/0 L0:4/40,2,161,76,38,0.5279503105590062,,0.0,0,2.567161,0.0,0.0,318,318,319,0.0,0,0
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,sourced_profiles,main,pilot,200,copy_oracle,OK,L0:3/0 L0:4/40,2,161,76,38,0.5279503105590062,,0.0,0,2.567161,0.0,0.0,318,318,319,0.0,0,0
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc,sourced_profiles,main,pilot,200,oracle,OK,L0:3/0 L0:4/40,2,161,76,38,0.5279503105590062,,0.0,0,2.567161,0.0,0.0,318,318,319,0.0,0,0
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,sourced_profiles,main,pilot,100,best_published_on_pilot,OK,L4:3/0,2,143,118,59,0.17482517482517482,60.0,60.0,0,3.0262895,3.0,0.0,273,273,287,0.0,0,4
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,sourced_profiles,main,pilot,100,REF,OK,REF:3/0/80/first,2,143,104,52,0.2727272727272727,100.5,100.5,0,8.638861531579716,8.574835531579716,0,273,273,287,0.0,0,11
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,sourced_profiles,main,pilot,100,best_static_in_hindsight,OK,L5:3/40/10,2,143,119,59.5,0.16783216783216784,35.5,35.5,25.0,3.6168585,3.5533875,0,273,273,287,0.0,0,3.5
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,sourced_profiles,main,pilot,100,best_per_seed_in_hindsight,OK,L4:3/0 L5:5/64/1.5,2,143,126,63,0.11888111888111888,33.5,33.5,12.5,4.128682,4.1016075,0.0,273,276,287,-1.0416666666666667,0,0
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,sourced_profiles,main,pilot,100,copy_oracle,OK,L4:3/0 L4:5/64,2,143,126,63,0.11888111888111888,60.0,60.0,0,3.0270745000000003,3.0,0.0,273,275,287,-0.6944444444444444,0,0
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,sourced_profiles,main,pilot,100,oracle,OK,L4:3/0 L5:5/64/1.5,2,143,126,63,0.11888111888111888,33.5,33.5,12.5,4.128682,4.1016075,0.0,273,276,287,-1.0416666666666667,0,0
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,sourced_profiles,main,pilot,200,best_published_on_pilot,OK,L4:3/0,2,161,130,65,0.19254658385093168,60.0,60.0,0,3.0262895,3.0,0.0,304,304,323,0.0,0,4
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,sourced_profiles,main,pilot,200,REF,OK,REF:3/0/80/first,2,161,116,58,0.2795031055900621,100.5,100.5,0,8.638861531579716,8.574835531579716,0,304,304,323,0.0,0,11
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,sourced_profiles,main,pilot,200,best_static_in_hindsight,OK,L5:3/40/10,2,161,131,65.5,0.18633540372670807,35.5,35.5,25.0,3.6168585,3.5533875,0,304,304,323,0.0,0,3.5
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,sourced_profiles,main,pilot,200,best_per_seed_in_hindsight,OK,L4:3/0 L5:5/64/1.5,2,161,138,69,0.14285714285714285,33.5,33.5,12.5,4.128682,4.1016075,0.0,304,307,323,-0.9259259259259259,0,0
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,sourced_profiles,main,pilot,200,copy_oracle,OK,L4:3/0 L4:5/64,2,161,138,69,0.14285714285714285,60.0,60.0,0,3.0270745000000003,3.0,0.0,304,306,323,-0.6172839506172839,0,0
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc,sourced_profiles,main,pilot,200,oracle,OK,L4:3/0 L5:5/64/1.5,2,161,138,69,0.14285714285714285,33.5,33.5,12.5,4.128682,4.1016075,0.0,304,307,323,-0.9259259259259259,0,0
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,sourced_profiles,main,pilot,100,best_published_on_pilot,OK,L2:3/0/1,2,95,59,29.5,0.37894736842105264,85.5,27.5,0,2.660128,2.3943,0,190,190,191,0.0,0,2.5
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,sourced_profiles,main,pilot,100,REF,OK,REF:3/40/0/ready,2,95,58,29,0.3894736842105263,25.5,25.5,0,2.614433500000001,2.592330000000001,0,190,190,191,0.0,0,3
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,sourced_profiles,main,pilot,100,best_static_in_hindsight,OK,L4:3/0,2,95,64,32,0.3263157894736842,4.5,4.5,0,2.330051,2.3,0.0,190,190,191,0.0,0,0
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,sourced_profiles,main,pilot,100,best_per_seed_in_hindsight,OK,L4:3/0,2,95,64,32,0.3263157894736842,4.5,4.5,0,2.330051,2.3,0.0,190,190,191,0.0,0,0
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,sourced_profiles,main,pilot,100,copy_oracle,OK,L4:3/0,2,95,64,32,0.3263157894736842,4.5,4.5,0,2.330051,2.3,0.0,190,190,191,0.0,0,0
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,sourced_profiles,main,pilot,100,oracle,OK,L4:3/0,2,95,64,32,0.3263157894736842,4.5,4.5,0,2.330051,2.3,0.0,190,190,191,0.0,0,0
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,sourced_profiles,main,pilot,200,best_published_on_pilot,OK,L2:3/0/1,2,107,63,31.5,0.411214953271028,85.5,27.5,0,2.660128,2.3943,0,213,213,214,0.0,0,2.5
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,sourced_profiles,main,pilot,200,REF,OK,REF:3/40/0/ready,2,107,62,31,0.4205607476635514,25.5,25.5,0,2.614433500000001,2.592330000000001,0,213,213,214,0.0,0,3
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,sourced_profiles,main,pilot,200,best_static_in_hindsight,OK,L4:3/0,2,107,68,34,0.3644859813084112,4.5,4.5,0,2.330051,2.3,0.0,213,213,214,0.0,0,0
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,sourced_profiles,main,pilot,200,best_per_seed_in_hindsight,OK,L4:3/0,2,107,68,34,0.3644859813084112,4.5,4.5,0,2.330051,2.3,0.0,213,213,214,0.0,0,0
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,sourced_profiles,main,pilot,200,copy_oracle,OK,L4:3/0,2,107,68,34,0.3644859813084112,4.5,4.5,0,2.330051,2.3,0.0,213,213,214,0.0,0,0
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving,sourced_profiles,main,pilot,200,oracle,OK,L4:3/0,2,107,68,34,0.3644859813084112,4.5,4.5,0,2.330051,2.3,0.0,213,213,214,0.0,0,0
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,sourced_profiles,main,pilot,100,best_published_on_pilot,OK,L4:3/0,2,95,72,36,0.24210526315789474,11.5,11.5,0,0.505076,0.46,0.0,191,191,191,0.0,0,0
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,sourced_profiles,main,pilot,100,REF,OK,REF:3/0/0/ready,2,95,70,35,0.2631578947368421,26.0,26.0,0,1.8850760000000006,1.8400000000000005,0,191,191,191,0.0,0,1
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,sourced_profiles,main,pilot,100,best_static_in_hindsight,OK,L4:3/0,2,95,72,36,0.24210526315789474,11.5,11.5,0,0.505076,0.46,0.0,191,191,191,0.0,0,0
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,sourced_profiles,main,pilot,100,best_per_seed_in_hindsight,OK,L4:3/0,2,95,72,36,0.24210526315789474,11.5,11.5,0,0.505076,0.46,0.0,191,191,191,0.0,0,0
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,sourced_profiles,main,pilot,100,copy_oracle,OK,L4:3/0,2,95,72,36,0.24210526315789474,11.5,11.5,0,0.505076,0.46,0.0,191,191,191,0.0,0,0
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,sourced_profiles,main,pilot,100,oracle,OK,L4:3/0,2,95,72,36,0.24210526315789474,11.5,11.5,0,0.505076,0.46,0.0,191,191,191,0.0,0,0
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,sourced_profiles,main,pilot,200,best_published_on_pilot,OK,L4:3/0,2,107,80,40,0.2523364485981308,11.5,11.5,0,0.505076,0.46,0.0,214,214,214,0.0,0,0
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,sourced_profiles,main,pilot,200,REF,OK,REF:3/0/0/ready,2,107,78,39,0.27102803738317754,26.0,26.0,0,1.8850760000000006,1.8400000000000005,0,214,214,214,0.0,0,1
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,sourced_profiles,main,pilot,200,best_static_in_hindsight,OK,L4:3/0,2,107,80,40,0.2523364485981308,11.5,11.5,0,0.505076,0.46,0.0,214,214,214,0.0,0,0
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,sourced_profiles,main,pilot,200,best_per_seed_in_hindsight,OK,L4:3/0,2,107,80,40,0.2523364485981308,11.5,11.5,0,0.505076,0.46,0.0,214,214,214,0.0,0,0
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,sourced_profiles,main,pilot,200,copy_oracle,OK,L4:3/0,2,107,80,40,0.2523364485981308,11.5,11.5,0,0.505076,0.46,0.0,214,214,214,0.0,0,0
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving,sourced_profiles,main,pilot,200,oracle,OK,L4:3/0,2,107,80,40,0.2523364485981308,11.5,11.5,0,0.505076,0.46,0.0,214,214,214,0.0,0,0
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,sourced_profiles,main,pilot,100,best_published_on_pilot,OK,L0:4/40,2,155,147,73.5,0.05161290322580645,,0.0,0,4.2689585,0.0,0.0,311,308,311,0.967741935483871,0,1.5
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,sourced_profiles,main,pilot,100,REF,OK,REF:3/0/80/first,2,155,132,66,0.14838709677419354,102.5,102.5,0,8.759405688249748,8.673839688249748,0,311,308,311,0.967741935483871,0,9
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,sourced_profiles,main,pilot,100,best_static_in_hindsight,OK,L0:3/40,2,155,149,74.5,0.03870967741935484,,0.0,0,4.377718,0.0,0.0,311,309,311,0.6451612903225806,0,0.5
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,sourced_profiles,main,pilot,100,best_per_seed_in_hindsight,OK,L0:3/40 L5:3/160/10,2,155,150,75,0.03225806451612903,0.0,0.0,12.5,5.530039500000001,3.3381360000000004,0.0,311,309,311,0.6451612903225806,0,0
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,sourced_profiles,main,pilot,100,copy_oracle,OK,L0:3/40 L0:3/0,2,155,149,74.5,0.03870967741935484,,0.0,0,4.458279,0.0,0.0,311,309,311,0.6451612903225806,0,0.5
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,sourced_profiles,main,pilot,100,oracle,OK,L0:3/40 L5:3/160/10,2,155,150,75,0.03225806451612903,0.0,0.0,12.5,5.530039500000001,3.3381360000000004,0.0,311,309,311,0.6451612903225806,0,0
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,sourced_profiles,main,pilot,200,best_published_on_pilot,OK,L4:3/0,2,173,162,81,0.06358381502890173,62.0,62.0,0,5.433454,5.4,0.0,346,346,346,0.0,0,3
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,sourced_profiles,main,pilot,200,REF,OK,REF:3/0/80/first,2,173,150,75,0.1329479768786127,102.5,102.5,0,8.759405688249748,8.673839688249748,0,346,343,346,0.8670520231213873,0,9
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,sourced_profiles,main,pilot,200,best_static_in_hindsight,OK,L0:3/40,2,173,164,82,0.05202312138728324,,0.0,0,4.9394115,0.0,0.0,346,344,346,0.5780346820809249,0,2
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,sourced_profiles,main,pilot,200,best_per_seed_in_hindsight,OK,L0:3/40 L5:3/160/10,2,173,168,84,0.028901734104046242,0.0,0.0,12.5,5.8055415,3.3381360000000004,0.0,346,344,346,0.5780346820809249,0,0
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,sourced_profiles,main,pilot,200,copy_oracle,OK,L0:3/40 L4:3/0,2,173,166,83,0.04046242774566474,62.0,31.0,0,5.147186,2.7,0.0,346,344,346,0.5780346820809249,0,1
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving,sourced_profiles,main,pilot,200,oracle,OK,L0:3/40 L5:3/160/10,2,173,168,84,0.028901734104046242,0.0,0.0,12.5,5.8055415,3.3381360000000004,0.0,346,344,346,0.5780346820809249,0,0

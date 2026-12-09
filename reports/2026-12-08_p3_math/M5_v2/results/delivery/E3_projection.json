@@ -1,0 +1,17 @@
+{
+  "scenario_cells": 12132,
+  "cpu_s": 44847472.136536084,
+  "cpu_s_pilot_envelope": [
+    16604421.04400184,
+    75168519.61538737
+  ],
+  "effective_vcpu": 28.8,
+  "wall_hours": 432.5566371193681,
+  "per_regime": {
+    "urban_micro_cg_g1": 4044,
+    "urban_macro_vr_g3": 4044,
+    "n78_smec_tdd_cg_g2_g4": 4044
+  },
+  "main": 12096,
+  "harq": 36
+}

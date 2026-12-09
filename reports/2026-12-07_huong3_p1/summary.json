@@ -1,0 +1,536 @@
+{
+  "oracle_independent_rows": 672,
+  "oracle_exact_trace_shift_cases": 373632,
+  "false_approvals": 0,
+  "eligibility": {
+    "compliant": 540,
+    "total": 672
+  },
+  "known_baseline_64b8ms": {
+    "hybrid": {
+      "safe": 550,
+      "fixed_edge_2": 322,
+      "fixed_edge_3": 281,
+      "fixed_edge_4": 187,
+      "union": 322
+    },
+    "bucket": {
+      "safe": 550,
+      "fixed_edge_2": 309,
+      "fixed_edge_3": 272,
+      "fixed_edge_4": 182,
+      "union": 313
+    }
+  },
+  "opportunity": {
+    "60": {
+      "eligible": 672,
+      "compliant": 540,
+      "by_split": {
+        "3/2": 31,
+        "2/3": 336
+      },
+      "best_fixed": 336,
+      "offline_union": 336,
+      "gap": 0
+    },
+    "64": {
+      "eligible": 672,
+      "compliant": 540,
+      "by_split": {
+        "4/2": 40,
+        "3/3": 450,
+        "2/4": 476
+      },
+      "best_fixed": 476,
+      "offline_union": 488,
+      "gap": 12
+    }
+  },
+  "opportunity_by_deadline_clock": {
+    "60": {
+      "2/0": {
+        "eligible": 112,
+        "compliant": 74,
+        "by_split": {
+          "3/2": 0,
+          "2/3": 28
+        },
+        "best_fixed": 28,
+        "offline_union": 28,
+        "gap": 0
+      },
+      "2/1": {
+        "eligible": 112,
+        "compliant": 74,
+        "by_split": {
+          "3/2": 0,
+          "2/3": 28
+        },
+        "best_fixed": 28,
+        "offline_union": 28,
+        "gap": 0
+      },
+      "3/0": {
+        "eligible": 112,
+        "compliant": 84,
+        "by_split": {
+          "3/2": 6,
+          "2/3": 56
+        },
+        "best_fixed": 56,
+        "offline_union": 56,
+        "gap": 0
+      },
+      "3/1": {
+        "eligible": 112,
+        "compliant": 84,
+        "by_split": {
+          "3/2": 0,
+          "2/3": 56
+        },
+        "best_fixed": 56,
+        "offline_union": 56,
+        "gap": 0
+      },
+      "4/0": {
+        "eligible": 112,
+        "compliant": 112,
+        "by_split": {
+          "3/2": 18,
+          "2/3": 84
+        },
+        "best_fixed": 84,
+        "offline_union": 84,
+        "gap": 0
+      },
+      "4/1": {
+        "eligible": 112,
+        "compliant": 112,
+        "by_split": {
+          "3/2": 7,
+          "2/3": 84
+        },
+        "best_fixed": 84,
+        "offline_union": 84,
+        "gap": 0
+      }
+    },
+    "64": {
+      "2/0": {
+        "eligible": 112,
+        "compliant": 74,
+        "by_split": {
+          "4/2": 0,
+          "3/3": 53,
+          "2/4": 56
+        },
+        "best_fixed": 56,
+        "offline_union": 59,
+        "gap": 3
+      },
+      "2/1": {
+        "eligible": 112,
+        "compliant": 74,
+        "by_split": {
+          "4/2": 0,
+          "3/3": 40,
+          "2/4": 42
+        },
+        "best_fixed": 42,
+        "offline_union": 47,
+        "gap": 5
+      },
+      "3/0": {
+        "eligible": 112,
+        "compliant": 84,
+        "by_split": {
+          "4/2": 6,
+          "3/3": 82,
+          "2/4": 84
+        },
+        "best_fixed": 84,
+        "offline_union": 84,
+        "gap": 0
+      },
+      "3/1": {
+        "eligible": 112,
+        "compliant": 84,
+        "by_split": {
+          "4/2": 0,
+          "3/3": 74,
+          "2/4": 84
+        },
+        "best_fixed": 84,
+        "offline_union": 84,
+        "gap": 0
+      },
+      "4/0": {
+        "eligible": 112,
+        "compliant": 112,
+        "by_split": {
+          "4/2": 25,
+          "3/3": 106,
+          "2/4": 112
+        },
+        "best_fixed": 112,
+        "offline_union": 112,
+        "gap": 0
+      },
+      "4/1": {
+        "eligible": 112,
+        "compliant": 112,
+        "by_split": {
+          "4/2": 9,
+          "3/3": 95,
+          "2/4": 98
+        },
+        "best_fixed": 98,
+        "offline_union": 102,
+        "gap": 4
+      }
+    }
+  },
+  "alignment": {
+    "groups": 96,
+    "miss_changes": 32,
+    "compliance_changes": 8,
+    "winner_changes": 4,
+    "edge_and_ran_win": 0,
+    "marginal_size_changes": 50,
+    "chart": {
+      "2/-3": {
+        "episodes": 32,
+        "miss_pct": 5.558300395256917,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "2/-2": {
+        "episodes": 32,
+        "miss_pct": 5.558300395256917,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "2/-1": {
+        "episodes": 32,
+        "miss_pct": 7.732213438735178,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "2/0": {
+        "episodes": 32,
+        "miss_pct": 14.426877470355732,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "2/1": {
+        "episodes": 32,
+        "miss_pct": 12.771739130434783,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "2/2": {
+        "episodes": 32,
+        "miss_pct": 7.781620553359684,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "2/3": {
+        "episodes": 32,
+        "miss_pct": 5.558300395256917,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "3/-3": {
+        "episodes": 32,
+        "miss_pct": 2.2233201581027666,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "3/-2": {
+        "episodes": 32,
+        "miss_pct": 2.2233201581027666,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "3/-1": {
+        "episodes": 32,
+        "miss_pct": 2.766798418972332,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "3/0": {
+        "episodes": 32,
+        "miss_pct": 6.101778656126482,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "3/1": {
+        "episodes": 32,
+        "miss_pct": 2.2233201581027666,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "3/2": {
+        "episodes": 32,
+        "miss_pct": 2.2233201581027666,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "3/3": {
+        "episodes": 32,
+        "miss_pct": 2.2233201581027666,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "4/-3": {
+        "episodes": 32,
+        "miss_pct": 0.0,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "4/-2": {
+        "episodes": 32,
+        "miss_pct": 0.0,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "4/-1": {
+        "episodes": 32,
+        "miss_pct": 0.0,
+        "winner": {
+          "Edge": 0,
+          "RAN": 32,
+          "Tie": 0
+        }
+      },
+      "4/0": {
+        "episodes": 32,
+        "miss_pct": 0.0,
+        "winner": {
+          "Edge": 0,
+          "RAN": 30,
+          "Tie": 2
+        }
+      },
+      "4/1": {
+        "episodes": 32,
+        "miss_pct": 0.0,
+        "winner": {
+          "Edge": 0,
+          "RAN": 28,
+          "Tie": 4
+        }
+      },
+      "4/2": {
+        "episodes": 32,
+        "miss_pct": 0.0,
+        "winner": {
+          "Edge": 0,
+          "RAN": 28,
+          "Tie": 4
+        }
+      },
+      "4/3": {
+        "episodes": 32,
+        "miss_pct": 0.0,
+        "winner": {
+          "Edge": 0,
+          "RAN": 28,
+          "Tie": 4
+        }
+      }
+    },
+    "first_switching_group": []
+  },
+  "marginal": {
+    "all": {
+      "episodes": 672,
+      "approval_2_2": 0,
+      "winner": {
+        "RAN": 658,
+        "Tie": 14
+      },
+      "Edge": {
+        "mean_packets": 1.3869047619047619,
+        "min_packets": 0,
+        "max_packets": 13,
+        "negative": 0,
+        "zero": 496,
+        "positive": 176,
+        "gained": 31,
+        "lost": 0
+      },
+      "RAN": {
+        "mean_packets": 16.541666666666668,
+        "min_packets": 3,
+        "max_packets": 23,
+        "negative": 0,
+        "zero": 0,
+        "positive": 672,
+        "gained": 336,
+        "lost": 0
+      }
+    },
+    "compliant": {
+      "episodes": 540,
+      "approval_2_2": 0,
+      "winner": {
+        "RAN": 526,
+        "Tie": 14
+      },
+      "Edge": {
+        "mean_packets": 1.6925925925925926,
+        "min_packets": 0,
+        "max_packets": 13,
+        "negative": 0,
+        "zero": 370,
+        "positive": 170,
+        "gained": 31,
+        "lost": 0
+      },
+      "RAN": {
+        "mean_packets": 18.57962962962963,
+        "min_packets": 3,
+        "max_packets": 23,
+        "negative": 0,
+        "zero": 0,
+        "positive": 540,
+        "gained": 336,
+        "lost": 0
+      }
+    }
+  },
+  "rescue_bins": {
+    "true_headroom_<2.5pp": {
+      "episodes": 44,
+      "rescued": 0,
+      "mean_best_improvement": 12.477272727272727
+    },
+    "true_headroom_≥2.5pp": {
+      "episodes": 496,
+      "rescued": 336,
+      "mean_best_improvement": 19.120967741935484
+    },
+    "excess_1": {
+      "episodes": 0,
+      "rescued": 0,
+      "mean_best_improvement": null
+    },
+    "excess_2–3": {
+      "episodes": 14,
+      "rescued": 14,
+      "mean_best_improvement": 3
+    },
+    "excess_≥4": {
+      "episodes": 526,
+      "rescued": 322,
+      "mean_best_improvement": 18.994296577946766
+    }
+  },
+  "decision_funnel": {
+    "realized": 540,
+    "exact_robust_ratio": 520,
+    "robust_count_div_n_min": 520,
+    "uncompressed": 520,
+    "symmetric_64": 450
+  },
+  "count_decomposition": {
+    "all": {
+      "episodes": 672,
+      "mean_counts": [
+        0.8511904761904762,
+        1.2961309523809523,
+        1.3199404761904763,
+        2.8363095238095237
+      ],
+      "positive_steps": [
+        176,
+        16,
+        234
+      ],
+      "mean_steps": [
+        0.44494047619047616,
+        0.023809523809523808,
+        1.5163690476190477
+      ],
+      "max_steps": [
+        4,
+        1,
+        11
+      ]
+    },
+    "compliant": {
+      "episodes": 540,
+      "mean_counts": [
+        0.08148148148148149,
+        0.2740740740740741,
+        0.2740740740740741,
+        0.6814814814814815
+      ],
+      "positive_steps": [
+        76,
+        0,
+        102
+      ],
+      "mean_steps": [
+        0.1925925925925926,
+        0,
+        0.4074074074074074
+      ],
+      "max_steps": [
+        4,
+        0,
+        6
+      ]
+    }
+  }
+}

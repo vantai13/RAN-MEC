@@ -1,0 +1,16 @@
+\input{ledger/native_numbers}
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Shared-cell results on 180 fresh paired runs. Old reversals go from stock on-time to late. Competing counts are deliveries and 12-ms misses, respectively.}
+\label{tab:shared}
+\begin{tabular}{lrrrr}
+\hline
+Policy & Compliant & Heavy & Old reversals & Competing \\
+\hline
+\SharedRows
+\hline
+\end{tabular}
+\smallskip
+\parbox{.96\columnwidth}{The denominator for the heavy-load stratum is \SharedHeavyN. Compliance scores application release to RLC reassembly and includes discards as misses.}
+\end{table}

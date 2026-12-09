@@ -1,0 +1,22 @@
+{
+  "all_at_max_cpu_seconds": 8132.884934856,
+  "all_at_max_wall_seconds": 282.39183801583334,
+  "cells": 264,
+  "cells_by_regime": {
+    "n78_smec_tdd_cg_g2_g4": 88,
+    "urban_macro_vr_g3": 88,
+    "urban_micro_cg_g1": 88
+  },
+  "efficiency": 0.9,
+  "max_cpu_seconds_per_cell": 30.806382328999998,
+  "per_regime_max_cpu_seconds_per_cell": {
+    "n78_smec_tdd_cg_g2_g4": 30.026599805,
+    "urban_macro_vr_g3": 30.806382328999998,
+    "urban_micro_cg_g1": 9.746522987
+  },
+  "pilot_original_worker_cpu_seconds": 99.448427814,
+  "seeds": 10,
+  "stratified_cpu_seconds": 6210.996450648,
+  "stratified_wall_seconds": 215.65959898083332,
+  "vcpus": 32
+}

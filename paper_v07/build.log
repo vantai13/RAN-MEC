@@ -1,0 +1,5 @@
+warning: accessing absolute path `/home/vantai/.local/share/fonts/windows/timesbd.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/home/vantai/.local/share/fonts/windows/timesi.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/home/vantai/.local/share/fonts/windows/times.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/home/vantai/.local/share/fonts/windows/timesbi.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/tmp/media-1ce300d6113f6661/coverage.pdf`; build may not be reproducible in other environments

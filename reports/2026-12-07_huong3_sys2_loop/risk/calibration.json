@@ -1,0 +1,192 @@
+{
+  "policy": {
+    "k": 3,
+    "cutoff": 9,
+    "limit": "1/20"
+  },
+  "metrics": {
+    "selected": {
+      "episodes": 240,
+      "compliant": 115,
+      "noncompliant": 125,
+      "issued": 65,
+      "correct": 64,
+      "false": 1,
+      "coverage_ci95": [
+        0.4609353425006355,
+        0.649125858328915
+      ],
+      "conditional_risk_ci95": [
+        0.0003894288910972349,
+        0.08276308774446628
+      ],
+      "joint_risk_ci95": [
+        0.00010548530263539135,
+        0.022995275839816642
+      ],
+      "coverage_lb95": 0.4755474591075104,
+      "conditional_risk_ub95": 0.07091401853303769,
+      "ci_gate": false
+    },
+    "direct_rate1": {
+      "episodes": 240,
+      "compliant": 115,
+      "noncompliant": 125,
+      "issued": 65,
+      "correct": 64,
+      "false": 1,
+      "coverage_ci95": [
+        0.4609353425006355,
+        0.649125858328915
+      ],
+      "conditional_risk_ci95": [
+        0.0003894288910972349,
+        0.08276308774446628
+      ],
+      "joint_risk_ci95": [
+        0.00010548530263539135,
+        0.022995275839816642
+      ],
+      "coverage_lb95": 0.4755474591075104,
+      "conditional_risk_ub95": 0.07091401853303769,
+      "ci_gate": false
+    },
+    "sys1": {
+      "episodes": 240,
+      "compliant": 115,
+      "noncompliant": 125,
+      "issued": 43,
+      "correct": 43,
+      "false": 0,
+      "coverage_ci95": [
+        0.2854652450677926,
+        0.46902349020913636
+      ],
+      "conditional_risk_ci95": [
+        0.0,
+        0.08221112115413853
+      ],
+      "joint_risk_ci95": [
+        0.0,
+        0.015252810401278794
+      ],
+      "coverage_lb95": 0.2984938368142891,
+      "conditional_risk_ub95": 0.06729675341386776,
+      "ci_gate": false
+    },
+    "static33": {
+      "episodes": 240,
+      "compliant": 115,
+      "noncompliant": 125,
+      "issued": 65,
+      "correct": 64,
+      "false": 1,
+      "coverage_ci95": [
+        0.4609353425006355,
+        0.649125858328915
+      ],
+      "conditional_risk_ci95": [
+        0.0003894288910972349,
+        0.08276308774446628
+      ],
+      "joint_risk_ci95": [
+        0.00010548530263539135,
+        0.022995275839816642
+      ],
+      "coverage_lb95": 0.4755474591075104,
+      "conditional_risk_ub95": 0.07091401853303769,
+      "ci_gate": false
+    },
+    "paired": {
+      "direct_rate1": {
+        "new_only_correct": 0,
+        "ref_only_correct": 0,
+        "new_only_false": 0,
+        "ref_only_false": 0
+      },
+      "sys1": {
+        "new_only_correct": 21,
+        "ref_only_correct": 0,
+        "new_only_false": 1,
+        "ref_only_false": 0
+      },
+      "static33": {
+        "new_only_correct": 0,
+        "ref_only_correct": 0,
+        "new_only_false": 0,
+        "ref_only_false": 0
+      }
+    },
+    "selected_by_distance": {
+      "120": {
+        "episodes": 84,
+        "compliant": 42,
+        "noncompliant": 42,
+        "issued": 23,
+        "correct": 23,
+        "false": 0,
+        "coverage_ci95": [
+          0.38673178723787127,
+          0.7015411868036825
+        ],
+        "conditional_risk_ci95": [
+          0.0,
+          0.14818512891522428
+        ],
+        "joint_risk_ci95": [
+          0.0,
+          0.04296491962956517
+        ],
+        "coverage_lb95": 0.41009397095262545,
+        "conditional_risk_ub95": 0.12212338890652297,
+        "ci_gate": false
+      },
+      "360": {
+        "episodes": 80,
+        "compliant": 43,
+        "noncompliant": 37,
+        "issued": 25,
+        "correct": 24,
+        "false": 1,
+        "coverage_ci95": [
+          0.3987538646084817,
+          0.7092188221189355
+        ],
+        "conditional_risk_ci95": [
+          0.0010121996993108368,
+          0.203516913922414
+        ],
+        "joint_risk_ci95": [
+          0.00031642252763271206,
+          0.06768778446392232
+        ],
+        "coverage_lb95": 0.4220106558207113,
+        "conditional_risk_ub95": 0.17612071060451795,
+        "ci_gate": false
+      },
+      "650": {
+        "episodes": 76,
+        "compliant": 30,
+        "noncompliant": 46,
+        "issued": 17,
+        "correct": 17,
+        "false": 0,
+        "coverage_ci95": [
+          0.3742734506092207,
+          0.745392450096737
+        ],
+        "conditional_risk_ci95": [
+          0.0,
+          0.19506432296909315
+        ],
+        "joint_risk_ci95": [
+          0.0,
+          0.0473787538669308
+        ],
+        "coverage_lb95": 0.4016289473646546,
+        "conditional_risk_ub95": 0.16156611126074005,
+        "ci_gate": false
+      }
+    }
+  }
+}

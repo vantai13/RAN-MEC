@@ -1,0 +1,7 @@
+**KILL tại Bước 1 trên lát cắt production `core`.** Headroom dưới 0,5 frame/cutover ở **115/144 cell timing** và **18/18 cell procedure**. Cả hai tỷ lệ đều vượt ngưỡng hai phần ba.
+
+Khi chấm trên cùng nhóm frame tính từ trigger, headroom timing trung bình của `core` giảm từ **0,201 xuống 0,047 frame/cutover**, tức 76,5%. Phần lớn lợi thế đo được phụ thuộc vào việc dời cửa sổ chấm. Trong vùng `stress`, G4 tối ưu hoặc đồng hạng ở **319/320** cặp seed và cửa sổ. G6 thắng riêng ở cặp còn lại.
+
+Tôi đã đối chiếu **70.480 dòng CSV thô** và **29.920 cặp chấm**. Lệnh `pytest -q -p no:cacheprovider tests/test_verifier_premise.py tests/test_verifiers.py` đạt **11/11**. Hai file Markdown đã được cập nhật, mã nguồn và dữ liệu được giữ nguyên. Kết luận giới hạn ở `core`. Lưới `full` chưa chạy và benchmark V0–V4 dừng theo điều kiện của Bước 1.
+
+[Báo cáo](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_p3_loop/R1C_verifier/REPORT.md) · [Nhật ký](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_p3_loop/R1C_verifier/TRIALS.md) · [CSV core](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_p3_loop/R1C_verifier/results/gcp_core_summary/cells.csv) · [Log GCP](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_p3_loop/R1C_verifier/logs/gcp_pipeline.log)

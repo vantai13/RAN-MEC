@@ -1,0 +1,7 @@
+# SYS2 · Kiểm tiếp điều kiện 120 m khi giữ nguyên simulator và contract
+
+Người phụ trách **Doan Van Tai**, 07/12/2026. Động cơ exploration từ nominal đã mở, với số ca làm mất sàn dương 1/81 ở 120 m, 8/83 ở 360 m và 22/76 ở 650 m. Rút cửa sổ audit chưa tăng coverage. Báo cáo chính giữ NARROW. Ta kiểm một miền cố định trong lab dựa trên tham số biết trước, 120 m, vì sàn một slot hiếm khi thiếu tại điểm này trong cả hai panel cũ. Kết quả đọc như validation có điều kiện trong mô phỏng của riêng miền này.
+
+Phép bổ sung dùng hai panel mới và độc lập theo cfg, RR Reserved50 EPA 3 km/h với lỗi PHY và HARQ. Giữ phân phối product-uniform của rate/nền/prefill và mọi biến kỹ thuật. Cố định 120 m cho cả calibration và truth. Hai panel n=160 mỗi bên, seed rời toàn bộ SYS1/SYS2. Giữ score ladder ban đầu, SLO 5%, nominal risk 5%, deadline chính 12 ms. Chỉ mở truth sau khi source, config và calibration receipt đã được khóa. Không thử khoảng cách khác.
+
+Reading rule cho phép nói useful trong miền bổ sung nếu cả hai lớp compliance xuất hiện, joint invalid rate ≤5%, empirical correct coverage ≥25% và không có false approval dưới premise đúng. Ghi mọi false approval kể cả khi contract sai, kèm mức vi phạm. Dự báo điểm chọn sẽ có floor dương và useful tại 12 ms. Exchangeability cho law cố định 120 m đã chọn từ development, sau đó calibration/truth mới lấy từ miền này. Điều kiện distance ở đây là tham số lab và chưa đại diện cho telemetry làm guard triển khai.

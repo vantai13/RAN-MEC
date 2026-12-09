@@ -1,0 +1,301 @@
+PIPELINE_START 2026-12-08T17:06:27+00:00 nproc=32
+
+[notice] A new release of pip is available: 26.1.1 -> 26.3
+[notice] To update, run: /home/ubuntu/p3r2/reports/2026-12-08_p3_math/M10_v23/.venv/bin/python3 -m pip install --upgrade pip
+py 3.14.5 numpy 2.5.3 scipy 1.18.1
+c8df8df912d8c462eae00a8fa635220eb36db0ee7e7127d3a5a807cea24bd847  /home/ubuntu/p3r2/reports/2026-12-08_p3_math/M2_params/params.yaml
+80714bef5cf76b95670d86518baddc6bb5930d4293262e96d7637d5a26a3d21f  /home/ubuntu/p3r2/reports/2026-12-08_p3_math/M4_mech/mech.yaml
+9ce15972f6c74fe3ccdc7f6b2d26f92854028b951a6d8f92cba5a222472a8880  /home/ubuntu/p3r2/reports/2026-12-08_p3_loop/R2A_coupling/results/claude_slot_methods_manifest_v2.jsonl
+.FFFFFFFFFF.                                                             [100%]
+=================================== FAILURES ===================================
+______ test_dispatch_retains_m10_g3_semantics_and_cross_path_is_symmetric ______
+
+    def test_dispatch_retains_m10_g3_semantics_and_cross_path_is_symmetric():
+>       ep = EpisodeInputs(Cell(env="uma"), 18000)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_r2a.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+p3m/mobility.py:224: in __init__
+    base = base_scenario(cell.env, cell.rivals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+p3m/mobility.py:77: in base_scenario
+    return scenario_for(dict(regime=REGIME[env], generator="G3", competitors=rivals,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+job = {'regime': 'urban_macro_vr_g3', 'generator': 'G3', 'competitors': 1, 'axis': None, ...}
+
+    def scenario_for(job):
+        m2 = m2_entries()
+>       common = m2["regimes"]["common"]["value"]
+                 ^^^^^^^^^^^^^
+E       KeyError: 'regimes'
+
+runs/e3_config.py:68: KeyError
+_____________ test_solo_latest_ingress_agrees_with_scalar_service ______________
+
+    def test_solo_latest_ingress_agrees_with_scalar_service():
+>       run = Evaluation(Cell(env="uma", size=10), 28001, "upstream")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_r2a.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+p3m/coupling.py:80: in __init__
+    self.ep = EpisodeInputs(cell, seed)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+p3m/mobility.py:224: in __init__
+    base = base_scenario(cell.env, cell.rivals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+p3m/mobility.py:77: in base_scenario
+    return scenario_for(dict(regime=REGIME[env], generator="G3", competitors=rivals,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+job = {'regime': 'urban_macro_vr_g3', 'generator': 'G3', 'competitors': 1, 'axis': None, ...}
+
+    def scenario_for(job):
+        m2 = m2_entries()
+>       common = m2["regimes"]["common"]["value"]
+                 ^^^^^^^^^^^^^
+E       KeyError: 'regimes'
+
+runs/e3_config.py:68: KeyError
+___________ test_slot_source_only_reduces_to_m10_and_matches_control ___________
+
+    def test_slot_source_only_reduces_to_m10_and_matches_control():
+>       run = Evaluation(Cell(env="uma"), 18001, "slot")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_r2a.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+p3m/coupling.py:80: in __init__
+    self.ep = EpisodeInputs(cell, seed)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+p3m/mobility.py:224: in __init__
+    base = base_scenario(cell.env, cell.rivals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+p3m/mobility.py:77: in base_scenario
+    return scenario_for(dict(regime=REGIME[env], generator="G3", competitors=rivals,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+job = {'regime': 'urban_macro_vr_g3', 'generator': 'G3', 'competitors': 1, 'axis': None, ...}
+
+    def scenario_for(job):
+        m2 = m2_entries()
+>       common = m2["regimes"]["common"]["value"]
+                 ^^^^^^^^^^^^^
+E       KeyError: 'regimes'
+
+runs/e3_config.py:68: KeyError
+_______ test_anchor_and_bitrate_do_not_change_with_controller_or_cadence _______
+
+    def test_anchor_and_bitrate_do_not_change_with_controller_or_cadence():
+        cell = Cell(env="uma")
+>       slow = EpisodeInputs(cell, 18001)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_r2a.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+p3m/mobility.py:224: in __init__
+    base = base_scenario(cell.env, cell.rivals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+p3m/mobility.py:77: in base_scenario
+    return scenario_for(dict(regime=REGIME[env], generator="G3", competitors=rivals,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+job = {'regime': 'urban_macro_vr_g3', 'generator': 'G3', 'competitors': 1, 'axis': None, ...}
+
+    def scenario_for(job):
+        m2 = m2_entries()
+>       common = m2["regimes"]["common"]["value"]
+                 ^^^^^^^^^^^^^
+E       KeyError: 'regimes'
+
+runs/e3_config.py:68: KeyError
+______ test_missing_a3_is_distinct_and_horizon_contains_full_dirty_rounds ______
+
+    def test_missing_a3_is_distinct_and_horizon_contains_full_dirty_rounds():
+        from p3m.migration import slots
+        from p3m.mobility import CAP_MS
+    
+        assert first_a3(np.array([0.] * 12), 3, 0, 0, 11, 1) is None
+        cell = Cell(size=50, dynamic=.2, bw=1, overhead=10, reestablish=200,
+                    t310=200, interruption=50, env="uma")
+>       ep = EpisodeInputs(cell, 28000)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_r2a.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+p3m/mobility.py:224: in __init__
+    base = base_scenario(cell.env, cell.rivals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+p3m/mobility.py:77: in base_scenario
+    return scenario_for(dict(regime=REGIME[env], generator="G3", competitors=rivals,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+job = {'regime': 'urban_macro_vr_g3', 'generator': 'G3', 'competitors': 1, 'axis': None, ...}
+
+    def scenario_for(job):
+        m2 = m2_entries()
+>       common = m2["regimes"]["common"]["value"]
+                 ^^^^^^^^^^^^^
+E       KeyError: 'regimes'
+
+runs/e3_config.py:68: KeyError
+____________ test_radio_safety_and_deferred_edge_commit_known_case _____________
+
+    def test_radio_safety_and_deferred_edge_commit_known_case():
+        from p3m.readiness import controller
+    
+>       ep = EpisodeInputs(Cell(size=50, dynamic=.2, env="uma", interruption=20), 28001)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_r2a.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+p3m/mobility.py:224: in __init__
+    base = base_scenario(cell.env, cell.rivals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+p3m/mobility.py:77: in base_scenario
+    return scenario_for(dict(regime=REGIME[env], generator="G3", competitors=rivals,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+job = {'regime': 'urban_macro_vr_g3', 'generator': 'G3', 'competitors': 1, 'axis': None, ...}
+
+    def scenario_for(job):
+        m2 = m2_entries()
+>       common = m2["regimes"]["common"]["value"]
+                 ^^^^^^^^^^^^^
+E       KeyError: 'regimes'
+
+runs/e3_config.py:68: KeyError
+__________ test_frame_rule_uses_only_releases_observable_at_execution __________
+
+    def test_frame_rule_uses_only_releases_observable_at_execution():
+        from p3m.readiness import controller
+    
+        cell = Cell(size=10, env="uma", burst=2)
+>       ep = EpisodeInputs(cell, 28001)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_r2a.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+p3m/mobility.py:224: in __init__
+    base = base_scenario(cell.env, cell.rivals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+p3m/mobility.py:77: in base_scenario
+    return scenario_for(dict(regime=REGIME[env], generator="G3", competitors=rivals,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+job = {'regime': 'urban_macro_vr_g3', 'generator': 'G3', 'competitors': 1, 'axis': None, ...}
+
+    def scenario_for(job):
+        m2 = m2_entries()
+>       common = m2["regimes"]["common"]["value"]
+                 ^^^^^^^^^^^^^
+E       KeyError: 'regimes'
+
+runs/e3_config.py:68: KeyError
+_____ test_matched_preparation_reduces_to_static_hint_when_already_started _____
+
+    def test_matched_preparation_reduces_to_static_hint_when_already_started():
+        from p3m.readiness import controller
+    
+>       ep = EpisodeInputs(Cell(size=2.3, env="uma", lead=200, accuracy=1), 28000)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_r2a.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+p3m/mobility.py:224: in __init__
+    base = base_scenario(cell.env, cell.rivals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+p3m/mobility.py:77: in base_scenario
+    return scenario_for(dict(regime=REGIME[env], generator="G3", competitors=rivals,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+job = {'regime': 'urban_macro_vr_g3', 'generator': 'G3', 'competitors': 1, 'axis': None, ...}
+
+    def scenario_for(job):
+        m2 = m2_entries()
+>       common = m2["regimes"]["common"]["value"]
+                 ^^^^^^^^^^^^^
+E       KeyError: 'regimes'
+
+runs/e3_config.py:68: KeyError
+________ test_forced_source_failure_keeps_rlf_and_reestablishment_cost _________
+
+    def test_forced_source_failure_keeps_rlf_and_reestablishment_cost():
+        from p3m.readiness import controller
+    
+>       ep = EpisodeInputs(Cell(size=50, env="uma"), 28000)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_r2a.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+p3m/mobility.py:224: in __init__
+    base = base_scenario(cell.env, cell.rivals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+p3m/mobility.py:77: in base_scenario
+    return scenario_for(dict(regime=REGIME[env], generator="G3", competitors=rivals,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+job = {'regime': 'urban_macro_vr_g3', 'generator': 'G3', 'competitors': 1, 'axis': None, ...}
+
+    def scenario_for(job):
+        m2 = m2_entries()
+>       common = m2["regimes"]["common"]["value"]
+                 ^^^^^^^^^^^^^
+E       KeyError: 'regimes'
+
+runs/e3_config.py:68: KeyError
+_______ test_static_wait_sensitivity_executes_from_the_immutable_anchor ________
+
+    def test_static_wait_sensitivity_executes_from_the_immutable_anchor():
+>       ep = EpisodeInputs(Cell(env="uma"), 28001)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_r2a.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+p3m/mobility.py:224: in __init__
+    base = base_scenario(cell.env, cell.rivals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+p3m/mobility.py:77: in base_scenario
+    return scenario_for(dict(regime=REGIME[env], generator="G3", competitors=rivals,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+job = {'regime': 'urban_macro_vr_g3', 'generator': 'G3', 'competitors': 1, 'axis': None, ...}
+
+    def scenario_for(job):
+        m2 = m2_entries()
+>       common = m2["regimes"]["common"]["value"]
+                 ^^^^^^^^^^^^^
+E       KeyError: 'regimes'
+
+runs/e3_config.py:68: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_r2a.py::test_dispatch_retains_m10_g3_semantics_and_cross_path_is_symmetric
+FAILED tests/test_r2a.py::test_solo_latest_ingress_agrees_with_scalar_service
+FAILED tests/test_r2a.py::test_slot_source_only_reduces_to_m10_and_matches_control
+FAILED tests/test_r2a.py::test_anchor_and_bitrate_do_not_change_with_controller_or_cadence
+FAILED tests/test_r2a.py::test_missing_a3_is_distinct_and_horizon_contains_full_dirty_rounds
+FAILED tests/test_r2a.py::test_radio_safety_and_deferred_edge_commit_known_case
+FAILED tests/test_r2a.py::test_frame_rule_uses_only_releases_observable_at_execution
+FAILED tests/test_r2a.py::test_matched_preparation_reduces_to_static_hint_when_already_started
+FAILED tests/test_r2a.py::test_forced_source_failure_keeps_rlf_and_reestablishment_cost
+FAILED tests/test_r2a.py::test_static_wait_sensitivity_executes_from_the_immutable_anchor
+10 failed, 2 passed in 1.04s
+PYTEST_R2A_EXIT 1
+.......                                                                  [100%]
+7 passed in 1.23s
+PYTEST_R2C_EXIT 0
+R2A_SHARD 3 exit=1 2026-12-08T17:06:48+00:00
+R2A_SHARD 0 exit=1 2026-12-08T17:06:48+00:00
+R2A_SHARD 2 exit=1 2026-12-08T17:06:48+00:00
+R2A_SHARD 5 exit=1 2026-12-08T17:06:48+00:00
+R2A_SHARD 7 exit=1 2026-12-08T17:06:48+00:00
+R2A_SHARD 8 exit=1 2026-12-08T17:06:49+00:00
+R2A_SHARD 4 exit=1 2026-12-08T17:06:49+00:00
+R2A_SHARD 10 exit=1 2026-12-08T17:06:49+00:00
+R2A_SHARD 9 exit=1 2026-12-08T17:06:49+00:00
+R2A_SHARD 1 exit=1 2026-12-08T17:06:49+00:00
+R2A_SHARD 6 exit=1 2026-12-08T17:06:49+00:00
+R2C_TRAIN exit=0 2026-12-08T17:23:36+00:00
+R2C_TEST exit=0 2026-12-08T17:25:59+00:00

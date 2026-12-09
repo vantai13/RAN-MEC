@@ -1,0 +1,9 @@
+**R1B · REFORM.** Kết quả ủng hộ việc mở hold sớm bằng S4 ở hai design G6 hold 20 ms. Gain của tag S2 sau khi tune CN trung bình là **−0,031 frame/cutover trên 48 cell**.
+
+- **G6, cửa sổ 200 ms:** S4 giảm loss từ **1,10 xuống 0,50 và 0,60 frame/cutover** trên hai design, mỗi design có 10 seed ghép cặp. Cận dưới CI 95% là **+0,20 frame/cutover** ở cả hai design. Tỷ lệ rival đúng hạn tăng **0,83 và 1,67 điểm phần trăm**. Tune trực tiếp theo loss cho cùng kết quả.
+- **Ngưỡng toàn tập local:** Sau khi tune CN, **2/12 loss cell** đạt trực tiếp và **4/12** đạt khi so theo frontier trong dải rival đã đo. Cả bốn cell thuộc G6. Ở cửa sổ 100 ms, hai design G6 này giảm **5,00–6,67 điểm phần trăm** rival so với baseline chính.
+- **Kiểm chứng:** Đã chạy premise từ CSV Claude khởi động lại, tune và đánh giá S0/S0w, S1–S4 cùng hai reformulation. Pytest đạt **85/85** và oracle ghi nhận **0/1.960** lượt vượt cận. Lỗi chấm CSV do capacity bằng 0 đã được sửa, giữ đủ 240 cặp design và seed.
+
+Local đã chấm **192/1.776 cell cấu hình** sau tuning. Lệnh và đầu vào cho lưới đầy đủ nằm trong RUNPLAN. Báo cáo ghi **Doan Van Tai** theo AGENTS.md.
+
+[Báo cáo và lệnh đã chạy](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_p3_loop/R1B_bridge/REPORT.md) · [Kết quả từng cell](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_p3_loop/R1B_bridge/results/score_final_cells.csv) · [Log explore](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_p3_loop/R1B_bridge/results/test_compact.log) · [Mã chạy](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_p3_loop/R1B_bridge/code/screen/bridge_eval.py) · [RUNPLAN](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_p3_loop/R1B_bridge/RUNPLAN.md)

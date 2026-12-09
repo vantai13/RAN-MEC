@@ -1,0 +1,388 @@
+{
+  "panel": "late_eva",
+  "candidate": "queue_g3_b44_t332_fit",
+  "comparator": "fixed_g3_b44_t332_fit",
+  "clauses": {
+    "activation_gain_pp10": true,
+    "positive_whole_panel": true,
+    "main_paired_p_lt_05": true,
+    "old320_zero": true,
+    "old336_zero": false,
+    "competing_delivery_at_least_98pct": true,
+    "competing_no_extra_total_misses": true,
+    "competing_no_per_packet_reversal": true
+  },
+  "joint_pass": false,
+  "lower_cost_no_observed_compliance_loss_vs_actuator": true,
+  "active_n": 36,
+  "active_gains": 7,
+  "active_losses": 0,
+  "summary": {
+    "oracles": {
+      "any_compliant": 61,
+      "joint_packet_preservation": 57,
+      "eligible": 36,
+      "gains_any": 12,
+      "gains_joint": 8
+    },
+    "overall": {
+      "radio3_now": {
+        "n": 108,
+        "compliant": 49,
+        "offered": 23328,
+        "late": 7896,
+        "wait_mean_ms": 0.0,
+        "forced": 0,
+        "bg_rx": 21921,
+        "bg_late": 11518,
+        "pairs": {
+          "long_g2": {
+            "gained": 0,
+            "lost": 11,
+            "comp_delta": -0.10185185185185185,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 0,
+            "old_336_reversal": 78
+          },
+          "queue_g3_b44_t324_fit": {
+            "gained": 0,
+            "lost": 8,
+            "comp_delta": -0.07407407407407407,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 31,
+            "old_336_reversal": 224
+          },
+          "fixed_g3_b44_t332_fit": {
+            "gained": 0,
+            "lost": 7,
+            "comp_delta": -0.06481481481481481,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 0,
+            "old_336_reversal": 62
+          },
+          "queue_g3_b44_t332_fit": {
+            "gained": 0,
+            "lost": 7,
+            "comp_delta": -0.06481481481481481,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 0,
+            "old_336_reversal": 62
+          }
+        },
+        "packet": {
+          "bg_reversed": 0,
+          "bg_recovered": 0,
+          "target_reversed": 0,
+          "target_recovered": 0,
+          "bg_pairs_harmed": 0,
+          "old336_bg_clean_compliant": 49,
+          "commanded_loan_slot_groups": 0,
+          "competing_prb_delta": 0,
+          "protected_prb_delta": 0
+        },
+        "deadline_margin_p05_p50_p95_ms_delivered": [
+          -10.779999,
+          2.220001,
+          8.220001
+        ]
+      },
+      "long_g2": {
+        "n": 108,
+        "compliant": 60,
+        "offered": 23328,
+        "late": 6046,
+        "wait_mean_ms": 0.0,
+        "forced": 0,
+        "bg_rx": 21784,
+        "bg_late": 11782,
+        "pairs": {
+          "radio3_now": {
+            "gained": 11,
+            "lost": 0,
+            "comp_delta": 0.10185185185185185,
+            "p_one_sided": 0.00048828125,
+            "old_320_reversal": 0,
+            "old_336_reversal": 18
+          },
+          "queue_g3_b44_t324_fit": {
+            "gained": 4,
+            "lost": 1,
+            "comp_delta": 0.027777777777777776,
+            "p_one_sided": 0.1875,
+            "old_320_reversal": 31,
+            "old_336_reversal": 159
+          },
+          "fixed_g3_b44_t332_fit": {
+            "gained": 4,
+            "lost": 0,
+            "comp_delta": 0.037037037037037035,
+            "p_one_sided": 0.0625,
+            "old_320_reversal": 0,
+            "old_336_reversal": 1
+          },
+          "queue_g3_b44_t332_fit": {
+            "gained": 4,
+            "lost": 0,
+            "comp_delta": 0.037037037037037035,
+            "p_one_sided": 0.0625,
+            "old_320_reversal": 0,
+            "old_336_reversal": 1
+          }
+        },
+        "packet": {
+          "bg_reversed": 268,
+          "bg_recovered": 4,
+          "target_reversed": 18,
+          "target_recovered": 1868,
+          "bg_pairs_harmed": 18,
+          "old336_bg_clean_compliant": 48,
+          "commanded_loan_slot_groups": 2592,
+          "competing_prb_delta": -7446,
+          "protected_prb_delta": 7446
+        },
+        "deadline_margin_p05_p50_p95_ms_delivered": [
+          -8.779999,
+          3.220001,
+          8.220001
+        ]
+      },
+      "queue_g3_b44_t324_fit": {
+        "n": 108,
+        "compliant": 57,
+        "offered": 23328,
+        "late": 6457,
+        "wait_mean_ms": 0.0,
+        "forced": 0,
+        "bg_rx": 22007,
+        "bg_late": 11437,
+        "pairs": {
+          "radio3_now": {
+            "gained": 8,
+            "lost": 0,
+            "comp_delta": 0.07407407407407407,
+            "p_one_sided": 0.00390625,
+            "old_320_reversal": 0,
+            "old_336_reversal": 22
+          },
+          "long_g2": {
+            "gained": 1,
+            "lost": 4,
+            "comp_delta": -0.027777777777777776,
+            "p_one_sided": 0.96875,
+            "old_320_reversal": 0,
+            "old_336_reversal": 17
+          },
+          "fixed_g3_b44_t332_fit": {
+            "gained": 1,
+            "lost": 0,
+            "comp_delta": 0.009259259259259259,
+            "p_one_sided": 0.5,
+            "old_320_reversal": 0,
+            "old_336_reversal": 17
+          },
+          "queue_g3_b44_t332_fit": {
+            "gained": 1,
+            "lost": 0,
+            "comp_delta": 0.009259259259259259,
+            "p_one_sided": 0.5,
+            "old_320_reversal": 0,
+            "old_336_reversal": 17
+          }
+        },
+        "packet": {
+          "bg_reversed": 1,
+          "bg_recovered": 82,
+          "target_reversed": 22,
+          "target_recovered": 1461,
+          "bg_pairs_harmed": 1,
+          "old336_bg_clean_compliant": 57,
+          "commanded_loan_slot_groups": 3906,
+          "competing_prb_delta": -6073,
+          "protected_prb_delta": 6073
+        },
+        "deadline_margin_p05_p50_p95_ms_delivered": [
+          -8.779999,
+          3.220001,
+          8.220001
+        ]
+      },
+      "fixed_g3_b44_t332_fit": {
+        "n": 108,
+        "compliant": 56,
+        "offered": 23328,
+        "late": 6889,
+        "wait_mean_ms": 0.0,
+        "forced": 0,
+        "bg_rx": 21935,
+        "bg_late": 11508,
+        "pairs": {
+          "radio3_now": {
+            "gained": 7,
+            "lost": 0,
+            "comp_delta": 0.06481481481481481,
+            "p_one_sided": 0.0078125,
+            "old_320_reversal": 0,
+            "old_336_reversal": 17
+          },
+          "long_g2": {
+            "gained": 0,
+            "lost": 4,
+            "comp_delta": -0.037037037037037035,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 0,
+            "old_336_reversal": 16
+          },
+          "queue_g3_b44_t324_fit": {
+            "gained": 0,
+            "lost": 1,
+            "comp_delta": -0.009259259259259259,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 31,
+            "old_336_reversal": 174
+          },
+          "queue_g3_b44_t332_fit": {
+            "gained": 0,
+            "lost": 0,
+            "comp_delta": 0.0,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 0,
+            "old_336_reversal": 0
+          }
+        },
+        "packet": {
+          "bg_reversed": 0,
+          "bg_recovered": 10,
+          "target_reversed": 17,
+          "target_recovered": 1024,
+          "bg_pairs_harmed": 0,
+          "old336_bg_clean_compliant": 56,
+          "commanded_loan_slot_groups": 3888,
+          "competing_prb_delta": -5588,
+          "protected_prb_delta": 5588
+        },
+        "deadline_margin_p05_p50_p95_ms_delivered": [
+          -8.779999,
+          3.220001,
+          8.220001
+        ]
+      },
+      "queue_g3_b44_t332_fit": {
+        "n": 108,
+        "compliant": 56,
+        "offered": 23328,
+        "late": 6889,
+        "wait_mean_ms": 0.0,
+        "forced": 0,
+        "bg_rx": 21935,
+        "bg_late": 11508,
+        "pairs": {
+          "radio3_now": {
+            "gained": 7,
+            "lost": 0,
+            "comp_delta": 0.06481481481481481,
+            "p_one_sided": 0.0078125,
+            "old_320_reversal": 0,
+            "old_336_reversal": 17
+          },
+          "long_g2": {
+            "gained": 0,
+            "lost": 4,
+            "comp_delta": -0.037037037037037035,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 0,
+            "old_336_reversal": 16
+          },
+          "queue_g3_b44_t324_fit": {
+            "gained": 0,
+            "lost": 1,
+            "comp_delta": -0.009259259259259259,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 31,
+            "old_336_reversal": 174
+          },
+          "fixed_g3_b44_t332_fit": {
+            "gained": 0,
+            "lost": 0,
+            "comp_delta": 0.0,
+            "p_one_sided": 1.0,
+            "old_320_reversal": 0,
+            "old_336_reversal": 0
+          }
+        },
+        "packet": {
+          "bg_reversed": 0,
+          "bg_recovered": 10,
+          "target_reversed": 17,
+          "target_recovered": 1024,
+          "bg_pairs_harmed": 0,
+          "old336_bg_clean_compliant": 56,
+          "commanded_loan_slot_groups": 3228,
+          "competing_prb_delta": -4391,
+          "protected_prb_delta": 4391
+        },
+        "deadline_margin_p05_p50_p95_ms_delivered": [
+          -8.779999,
+          3.220001,
+          8.220001
+        ]
+      }
+    },
+    "compliant_slices": {
+      "radio3_now": {
+        "3/0": 8,
+        "4/0": 8,
+        "5/0": 0,
+        "3/1": 11,
+        "4/1": 7,
+        "5/1": 0,
+        "3/2": 8,
+        "4/2": 7,
+        "5/2": 0
+      },
+      "long_g2": {
+        "3/0": 8,
+        "4/0": 8,
+        "5/0": 0,
+        "3/1": 11,
+        "4/1": 7,
+        "5/1": 0,
+        "3/2": 9,
+        "4/2": 9,
+        "5/2": 8
+      },
+      "queue_g3_b44_t324_fit": {
+        "3/0": 8,
+        "4/0": 8,
+        "5/0": 0,
+        "3/1": 11,
+        "4/1": 7,
+        "5/1": 0,
+        "3/2": 10,
+        "4/2": 9,
+        "5/2": 4
+      },
+      "fixed_g3_b44_t332_fit": {
+        "3/0": 8,
+        "4/0": 8,
+        "5/0": 0,
+        "3/1": 11,
+        "4/1": 7,
+        "5/1": 0,
+        "3/2": 9,
+        "4/2": 9,
+        "5/2": 4
+      },
+      "queue_g3_b44_t332_fit": {
+        "3/0": 8,
+        "4/0": 8,
+        "5/0": 0,
+        "3/1": 11,
+        "4/1": 7,
+        "5/1": 0,
+        "3/2": 9,
+        "4/2": 9,
+        "5/2": 4
+      }
+    }
+  }
+}

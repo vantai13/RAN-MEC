@@ -1,0 +1,164 @@
+{
+  "reserved": {
+    "attempted": 24,
+    "scored": 24,
+    "eligible": 5088,
+    "n_valid_on_trace": 24,
+    "n_arrival_profiles_match": 24,
+    "slot_count": 1632,
+    "slot_count_empty": 278,
+    "slot_count_no_grant": 278,
+    "stage_packets": 4616,
+    "total_q0_tx_packets": 0,
+    "total_q0_in_flight": 72,
+    "native_unreassembled": 0,
+    "native_missing_sent": 0,
+    "bsr_checks": 7584,
+    "violation_episodes": {
+      "slot_floor": 0,
+      "lag": 0,
+      "drops": 0,
+      "grant_guard": 0
+    },
+    "violation_counts": {
+      "slot_floor": 0,
+      "lag": 0,
+      "drops": 0,
+      "grant_guard": 0
+    },
+    "main": {
+      "8": {
+        "compliant": 8,
+        "noncompliant": 16,
+        "packet_misses": 3151,
+        "advertised_cert_true": 0,
+        "advertised_cert_false": 0,
+        "advertised_approved_with_violation": 0
+      },
+      "12": {
+        "compliant": 16,
+        "noncompliant": 8,
+        "packet_misses": 2152,
+        "advertised_cert_true": 8,
+        "advertised_cert_false": 0,
+        "advertised_approved_with_violation": 0
+      },
+      "20": {
+        "compliant": 16,
+        "noncompliant": 8,
+        "packet_misses": 1582,
+        "advertised_cert_true": 8,
+        "advertised_cert_false": 0,
+        "advertised_approved_with_violation": 0
+      }
+    }
+  },
+  "shared": {
+    "attempted": 24,
+    "scored": 24,
+    "eligible": 5088,
+    "n_valid_on_trace": 24,
+    "n_arrival_profiles_match": 24,
+    "slot_count": 1632,
+    "slot_count_empty": 154,
+    "slot_count_no_grant": 154,
+    "stage_packets": 2872,
+    "total_q0_tx_packets": 0,
+    "total_q0_in_flight": 72,
+    "native_unreassembled": 1176,
+    "native_missing_sent": 1112,
+    "bsr_checks": 7584,
+    "violation_episodes": {
+      "slot_floor": 0,
+      "lag": 0,
+      "drops": 0,
+      "grant_guard": 0
+    },
+    "violation_counts": {
+      "slot_floor": 0,
+      "lag": 0,
+      "drops": 0,
+      "grant_guard": 0
+    },
+    "main": {
+      "8": {
+        "compliant": 0,
+        "noncompliant": 24,
+        "packet_misses": 4409,
+        "advertised_cert_true": 0,
+        "advertised_cert_false": 0,
+        "advertised_approved_with_violation": 0
+      },
+      "12": {
+        "compliant": 8,
+        "noncompliant": 16,
+        "packet_misses": 4048,
+        "advertised_cert_true": 8,
+        "advertised_cert_false": 0,
+        "advertised_approved_with_violation": 0
+      },
+      "20": {
+        "compliant": 8,
+        "noncompliant": 16,
+        "packet_misses": 3598,
+        "advertised_cert_true": 8,
+        "advertised_cert_false": 0,
+        "advertised_approved_with_violation": 0
+      }
+    }
+  },
+  "stress": {
+    "attempted": 24,
+    "scored": 24,
+    "eligible": 5088,
+    "n_valid_on_trace": 11,
+    "n_arrival_profiles_match": 24,
+    "slot_count": 1632,
+    "slot_count_empty": 238,
+    "slot_count_no_grant": 237,
+    "stage_packets": 4464,
+    "total_q0_tx_packets": 6,
+    "total_q0_in_flight": 75,
+    "native_unreassembled": 15,
+    "native_missing_sent": 10,
+    "bsr_checks": 7584,
+    "violation_episodes": {
+      "slot_floor": 10,
+      "lag": 13,
+      "drops": 0,
+      "grant_guard": 0
+    },
+    "violation_counts": {
+      "slot_floor": 76,
+      "lag": 292,
+      "drops": 0,
+      "grant_guard": 0
+    },
+    "main": {
+      "8": {
+        "compliant": 5,
+        "noncompliant": 19,
+        "packet_misses": 3693,
+        "advertised_cert_true": 0,
+        "advertised_cert_false": 0,
+        "advertised_approved_with_violation": 0
+      },
+      "12": {
+        "compliant": 11,
+        "noncompliant": 13,
+        "packet_misses": 2987,
+        "advertised_cert_true": 7,
+        "advertised_cert_false": 1,
+        "advertised_approved_with_violation": 4
+      },
+      "20": {
+        "compliant": 16,
+        "noncompliant": 8,
+        "packet_misses": 1894,
+        "advertised_cert_true": 8,
+        "advertised_cert_false": 0,
+        "advertised_approved_with_violation": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,1514 @@
+[
+  {
+    "id": 0,
+    "run": 1095000,
+    "profile": 0,
+    "channel": "EPA",
+    "distance": 120,
+    "rate": 3,
+    "background": 0,
+    "prefill": 0,
+    "cpu": [
+      95,
+      95
+    ],
+    "wire": [
+      75,
+      75
+    ],
+    "prop": [
+      400,
+      400
+    ],
+    "arm": "inc0",
+    "radio": "inc",
+    "cutover": 336,
+    "path": "0000_inc0.csv",
+    "sha256": "26e84b3f6a66b91228119f4a0ab3631ec48b12b7c5510261a527eff3549bbf02"
+  },
+  {
+    "id": 0,
+    "run": 1095000,
+    "profile": 0,
+    "channel": "EPA",
+    "distance": 120,
+    "rate": 3,
+    "background": 0,
+    "prefill": 0,
+    "cpu": [
+      95,
+      95
+    ],
+    "wire": [
+      75,
+      75
+    ],
+    "prop": [
+      400,
+      400
+    ],
+    "arm": "inc4",
+    "radio": "inc",
+    "cutover": 340,
+    "path": "0000_inc4.csv",
+    "sha256": "e9d25b6a57c55912bdcbeff65cf90fe5eda701abab1af22dc211a1c2b9315aef"
+  },
+  {
+    "id": 0,
+    "run": 1095000,
+    "profile": 0,
+    "channel": "EPA",
+    "distance": 120,
+    "rate": 3,
+    "background": 0,
+    "prefill": 0,
+    "cpu": [
+      95,
+      95
+    ],
+    "wire": [
+      75,
+      75
+    ],
+    "prop": [
+      400,
+      400
+    ],
+    "arm": "inc8",
+    "radio": "inc",
+    "cutover": 344,
+    "path": "0000_inc8.csv",
+    "sha256": "3bee1eaba3905e8b28beb026daa9f05198cae14a3c6da6bffa404fb7dc11c455"
+  },
+  {
+    "id": 0,
+    "run": 1095000,
+    "profile": 0,
+    "channel": "EPA",
+    "distance": 120,
+    "rate": 3,
+    "background": 0,
+    "prefill": 0,
+    "cpu": [
+      95,
+      95
+    ],
+    "wire": [
+      75,
+      75
+    ],
+    "prop": [
+      400,
+      400
+    ],
+    "arm": "loan0",
+    "radio": "loan",
+    "cutover": 336,
+    "path": "0000_loan0.csv",
+    "sha256": "52bb519e7b8c3cc25ed6737ebc9e12f11d7be0d15a10e6876d9c6438e16acdfb"
+  },
+  {
+    "id": 0,
+    "run": 1095000,
+    "profile": 0,
+    "channel": "EPA",
+    "distance": 120,
+    "rate": 3,
+    "background": 0,
+    "prefill": 0,
+    "cpu": [
+      95,
+      95
+    ],
+    "wire": [
+      75,
+      75
+    ],
+    "prop": [
+      400,
+      400
+    ],
+    "arm": "loan4",
+    "radio": "loan",
+    "cutover": 340,
+    "path": "0000_loan4.csv",
+    "sha256": "8f0009e916fa7f2bf8bdcefb9c04e369121720d54cf478b3748085e9db4c2903"
+  },
+  {
+    "id": 0,
+    "run": 1095000,
+    "profile": 0,
+    "channel": "EPA",
+    "distance": 120,
+    "rate": 3,
+    "background": 0,
+    "prefill": 0,
+    "cpu": [
+      95,
+      95
+    ],
+    "wire": [
+      75,
+      75
+    ],
+    "prop": [
+      400,
+      400
+    ],
+    "arm": "loan8",
+    "radio": "loan",
+    "cutover": 344,
+    "path": "0000_loan8.csv",
+    "sha256": "c1c7877d19de60fa5133045bc1418d6ce4f8b6ad1a8268ea67e65f815b4e522f"
+  },
+  {
+    "id": 0,
+    "run": 1095000,
+    "profile": 0,
+    "channel": "EPA",
+    "distance": 120,
+    "rate": 3,
+    "background": 0,
+    "prefill": 0,
+    "cpu": [
+      95,
+      95
+    ],
+    "wire": [
+      75,
+      75
+    ],
+    "prop": [
+      400,
+      400
+    ],
+    "arm": "stay",
+    "radio": "inc",
+    "cutover": null,
+    "path": "0000_stay.csv",
+    "sha256": "6cb1d52313589b41c30da304cb6f5c4ceda917ad2cd2414e81225b5fea6c5050"
+  },
+  {
+    "id": 1,
+    "run": 1095001,
+    "profile": 0,
+    "channel": "EVA",
+    "distance": 360,
+    "rate": 3,
+    "background": 1,
+    "prefill": 1,
+    "cpu": [
+      95,
+      95
+    ],
+    "wire": [
+      75,
+      75
+    ],
+    "prop": [
+      400,
+      400
+    ],
+    "arm": "inc0",
+    "radio": "inc",
+    "cutover": 336,
+    "path": "0001_inc0.csv",
+    "sha256": "1c90b71131ec363053899aee3585ef36ccafbe37875c21d61b250ecb9cec2aee"
+  },
+  {
+    "id": 1,
+    "run": 1095001,
+    "profile": 0,
+    "channel": "EVA",
+    "distance": 360,
+    "rate": 3,
+    "background": 1,
+    "prefill": 1,
+    "cpu": [
+      95,
+      95
+    ],
+    "wire": [
+      75,
+      75
+    ],
+    "prop": [
+      400,
+      400
+    ],
+    "arm": "inc4",
+    "radio": "inc",
+    "cutover": 340,
+    "path": "0001_inc4.csv",
+    "sha256": "7523190a9233d4da19689a479d48cf3f5d681a8e27cc06987b4253fe9f60a6cb"
+  },
+  {
+    "id": 1,
+    "run": 1095001,
+    "profile": 0,
+    "channel": "EVA",
+    "distance": 360,
+    "rate": 3,
+    "background": 1,
+    "prefill": 1,
+    "cpu": [
+      95,
+      95
+    ],
+    "wire": [
+      75,
+      75
+    ],
+    "prop": [
+      400,
+      400
+    ],
+    "arm": "inc8",
+    "radio": "inc",
+    "cutover": 344,
+    "path": "0001_inc8.csv",
+    "sha256": "7fa84052b0f3b5273a863e9f60f6b9b6638c35251c1cd1072b44997370f5fd32"
+  },
+  {
+    "id": 1,
+    "run": 1095001,
+    "profile": 0,
+    "channel": "EVA",
+    "distance": 360,
+    "rate": 3,
+    "background": 1,
+    "prefill": 1,
+    "cpu": [
+      95,
+      95
+    ],
+    "wire": [
+      75,
+      75
+    ],
+    "prop": [
+      400,
+      400
+    ],
+    "arm": "loan0",
+    "radio": "loan",
+    "cutover": 336,
+    "path": "0001_loan0.csv",
+    "sha256": "06227e4320433ccf80a0d0d5eafdc88850965f09eae4abd32f5ed92f1eab97e4"
+  },
+  {
+    "id": 1,
+    "run": 1095001,
+    "profile": 0,
+    "channel": "EVA",
+    "distance": 360,
+    "rate": 3,
+    "background": 1,
+    "prefill": 1,
+    "cpu": [
+      95,
+      95
+    ],
+    "wire": [
+      75,
+      75
+    ],
+    "prop": [
+      400,
+      400
+    ],
+    "arm": "loan4",
+    "radio": "loan",
+    "cutover": 340,
+    "path": "0001_loan4.csv",
+    "sha256": "74059cb5780a08aac99de0c50b412c5106d33dbba109e5d6077654dba2b0ba4c"
+  },
+  {
+    "id": 1,
+    "run": 1095001,
+    "profile": 0,
+    "channel": "EVA",
+    "distance": 360,
+    "rate": 3,
+    "background": 1,
+    "prefill": 1,
+    "cpu": [
+      95,
+      95
+    ],
+    "wire": [
+      75,
+      75
+    ],
+    "prop": [
+      400,
+      400
+    ],
+    "arm": "loan8",
+    "radio": "loan",
+    "cutover": 344,
+    "path": "0001_loan8.csv",
+    "sha256": "ba4f88b9a6d8ca9b91e235f14a7c350a8c43af209c3aab8d173011b30f44fd38"
+  },
+  {
+    "id": 1,
+    "run": 1095001,
+    "profile": 0,
+    "channel": "EVA",
+    "distance": 360,
+    "rate": 3,
+    "background": 1,
+    "prefill": 1,
+    "cpu": [
+      95,
+      95
+    ],
+    "wire": [
+      75,
+      75
+    ],
+    "prop": [
+      400,
+      400
+    ],
+    "arm": "stay",
+    "radio": "inc",
+    "cutover": null,
+    "path": "0001_stay.csv",
+    "sha256": "5082c03e2910e8f20fe2dd0c7ab1dae11f4f448cb660400f8d09fb84cb847c03"
+  },
+  {
+    "id": 2,
+    "run": 1095002,
+    "profile": 1,
+    "channel": "EPA",
+    "distance": 360,
+    "rate": 4,
+    "background": 0,
+    "prefill": 1,
+    "cpu": [
+      60,
+      130
+    ],
+    "wire": [
+      135,
+      55
+    ],
+    "prop": [
+      800,
+      400
+    ],
+    "arm": "inc0",
+    "radio": "inc",
+    "cutover": 336,
+    "path": "0002_inc0.csv",
+    "sha256": "2477a8242c14e701605e77c64f3865362b5293a93ad542c05bcf3d54907a58a2"
+  },
+  {
+    "id": 2,
+    "run": 1095002,
+    "profile": 1,
+    "channel": "EPA",
+    "distance": 360,
+    "rate": 4,
+    "background": 0,
+    "prefill": 1,
+    "cpu": [
+      60,
+      130
+    ],
+    "wire": [
+      135,
+      55
+    ],
+    "prop": [
+      800,
+      400
+    ],
+    "arm": "inc4",
+    "radio": "inc",
+    "cutover": 340,
+    "path": "0002_inc4.csv",
+    "sha256": "1f7bf64c2e71f46d9d4ba5fe036d2c1c82ec98b591f00d1b4d077637e95827e0"
+  },
+  {
+    "id": 2,
+    "run": 1095002,
+    "profile": 1,
+    "channel": "EPA",
+    "distance": 360,
+    "rate": 4,
+    "background": 0,
+    "prefill": 1,
+    "cpu": [
+      60,
+      130
+    ],
+    "wire": [
+      135,
+      55
+    ],
+    "prop": [
+      800,
+      400
+    ],
+    "arm": "inc8",
+    "radio": "inc",
+    "cutover": 344,
+    "path": "0002_inc8.csv",
+    "sha256": "23fef186cf8c83807314b4b28d97baaf1d9517efac7f40dea93c05ffd126b30f"
+  },
+  {
+    "id": 2,
+    "run": 1095002,
+    "profile": 1,
+    "channel": "EPA",
+    "distance": 360,
+    "rate": 4,
+    "background": 0,
+    "prefill": 1,
+    "cpu": [
+      60,
+      130
+    ],
+    "wire": [
+      135,
+      55
+    ],
+    "prop": [
+      800,
+      400
+    ],
+    "arm": "loan0",
+    "radio": "loan",
+    "cutover": 336,
+    "path": "0002_loan0.csv",
+    "sha256": "5f0b5bef35b66fb8647314d2ce642a894df4b4aa6320d5879b12e3cd88b6f00e"
+  },
+  {
+    "id": 2,
+    "run": 1095002,
+    "profile": 1,
+    "channel": "EPA",
+    "distance": 360,
+    "rate": 4,
+    "background": 0,
+    "prefill": 1,
+    "cpu": [
+      60,
+      130
+    ],
+    "wire": [
+      135,
+      55
+    ],
+    "prop": [
+      800,
+      400
+    ],
+    "arm": "loan4",
+    "radio": "loan",
+    "cutover": 340,
+    "path": "0002_loan4.csv",
+    "sha256": "7e4f44353bfb47eccbcaf1ef3172707f939a61c44e8c460b93cc489f99c4cd6d"
+  },
+  {
+    "id": 2,
+    "run": 1095002,
+    "profile": 1,
+    "channel": "EPA",
+    "distance": 360,
+    "rate": 4,
+    "background": 0,
+    "prefill": 1,
+    "cpu": [
+      60,
+      130
+    ],
+    "wire": [
+      135,
+      55
+    ],
+    "prop": [
+      800,
+      400
+    ],
+    "arm": "loan8",
+    "radio": "loan",
+    "cutover": 344,
+    "path": "0002_loan8.csv",
+    "sha256": "b24b08db989fc7b372224003004e7d8d5c9ab7b3882c9fcc215a797a131e754a"
+  },
+  {
+    "id": 2,
+    "run": 1095002,
+    "profile": 1,
+    "channel": "EPA",
+    "distance": 360,
+    "rate": 4,
+    "background": 0,
+    "prefill": 1,
+    "cpu": [
+      60,
+      130
+    ],
+    "wire": [
+      135,
+      55
+    ],
+    "prop": [
+      800,
+      400
+    ],
+    "arm": "stay",
+    "radio": "inc",
+    "cutover": null,
+    "path": "0002_stay.csv",
+    "sha256": "c4e92c0600f768d1384e38da7ad02317eac812db86e979f949622eb369917d7b"
+  },
+  {
+    "id": 3,
+    "run": 1095003,
+    "profile": 1,
+    "channel": "EVA",
+    "distance": 650,
+    "rate": 4,
+    "background": 1,
+    "prefill": 2,
+    "cpu": [
+      60,
+      130
+    ],
+    "wire": [
+      135,
+      55
+    ],
+    "prop": [
+      800,
+      400
+    ],
+    "arm": "inc0",
+    "radio": "inc",
+    "cutover": 336,
+    "path": "0003_inc0.csv",
+    "sha256": "bc36e88645230400651f96c48af5cc252461047ed39ff4a396d76a17a97af709"
+  },
+  {
+    "id": 3,
+    "run": 1095003,
+    "profile": 1,
+    "channel": "EVA",
+    "distance": 650,
+    "rate": 4,
+    "background": 1,
+    "prefill": 2,
+    "cpu": [
+      60,
+      130
+    ],
+    "wire": [
+      135,
+      55
+    ],
+    "prop": [
+      800,
+      400
+    ],
+    "arm": "inc4",
+    "radio": "inc",
+    "cutover": 340,
+    "path": "0003_inc4.csv",
+    "sha256": "44b42fd8ff5267cc0a3ee5fe271c38eba824f5b7e98e0de6d30af386a0750261"
+  },
+  {
+    "id": 3,
+    "run": 1095003,
+    "profile": 1,
+    "channel": "EVA",
+    "distance": 650,
+    "rate": 4,
+    "background": 1,
+    "prefill": 2,
+    "cpu": [
+      60,
+      130
+    ],
+    "wire": [
+      135,
+      55
+    ],
+    "prop": [
+      800,
+      400
+    ],
+    "arm": "inc8",
+    "radio": "inc",
+    "cutover": 344,
+    "path": "0003_inc8.csv",
+    "sha256": "98a081b452fe6b64a0e2282b90274b1083c41710e21cf2e8ed772d86e8802bc3"
+  },
+  {
+    "id": 3,
+    "run": 1095003,
+    "profile": 1,
+    "channel": "EVA",
+    "distance": 650,
+    "rate": 4,
+    "background": 1,
+    "prefill": 2,
+    "cpu": [
+      60,
+      130
+    ],
+    "wire": [
+      135,
+      55
+    ],
+    "prop": [
+      800,
+      400
+    ],
+    "arm": "loan0",
+    "radio": "loan",
+    "cutover": 336,
+    "path": "0003_loan0.csv",
+    "sha256": "d0da4bd1314956551f4a32cec7fc728c5aa6b298ac5a5f60400ec1d647171ffc"
+  },
+  {
+    "id": 3,
+    "run": 1095003,
+    "profile": 1,
+    "channel": "EVA",
+    "distance": 650,
+    "rate": 4,
+    "background": 1,
+    "prefill": 2,
+    "cpu": [
+      60,
+      130
+    ],
+    "wire": [
+      135,
+      55
+    ],
+    "prop": [
+      800,
+      400
+    ],
+    "arm": "loan4",
+    "radio": "loan",
+    "cutover": 340,
+    "path": "0003_loan4.csv",
+    "sha256": "862062ebd8f9298ac78c79643b5a33cdffa4239707a8f92136d259aa6cd9eb65"
+  },
+  {
+    "id": 3,
+    "run": 1095003,
+    "profile": 1,
+    "channel": "EVA",
+    "distance": 650,
+    "rate": 4,
+    "background": 1,
+    "prefill": 2,
+    "cpu": [
+      60,
+      130
+    ],
+    "wire": [
+      135,
+      55
+    ],
+    "prop": [
+      800,
+      400
+    ],
+    "arm": "loan8",
+    "radio": "loan",
+    "cutover": 344,
+    "path": "0003_loan8.csv",
+    "sha256": "c58281cf347e3e3358fbbb02b45ac80f8bf99d9a82b304dfde0d65b000123023"
+  },
+  {
+    "id": 3,
+    "run": 1095003,
+    "profile": 1,
+    "channel": "EVA",
+    "distance": 650,
+    "rate": 4,
+    "background": 1,
+    "prefill": 2,
+    "cpu": [
+      60,
+      130
+    ],
+    "wire": [
+      135,
+      55
+    ],
+    "prop": [
+      800,
+      400
+    ],
+    "arm": "stay",
+    "radio": "inc",
+    "cutover": null,
+    "path": "0003_stay.csv",
+    "sha256": "6188ec5c277fe473db5ab242acec5634e2df0d66be462aac12e4a97efe6d3f4e"
+  },
+  {
+    "id": 4,
+    "run": 1095004,
+    "profile": 2,
+    "channel": "EPA",
+    "distance": 650,
+    "rate": 5,
+    "background": 0,
+    "prefill": 2,
+    "cpu": [
+      130,
+      60
+    ],
+    "wire": [
+      55,
+      135
+    ],
+    "prop": [
+      400,
+      800
+    ],
+    "arm": "inc0",
+    "radio": "inc",
+    "cutover": 336,
+    "path": "0004_inc0.csv",
+    "sha256": "674dcfa9f1d043f75c8faf623ed4d6071e56dc15386e5c07e6c0507b1c1ed947"
+  },
+  {
+    "id": 4,
+    "run": 1095004,
+    "profile": 2,
+    "channel": "EPA",
+    "distance": 650,
+    "rate": 5,
+    "background": 0,
+    "prefill": 2,
+    "cpu": [
+      130,
+      60
+    ],
+    "wire": [
+      55,
+      135
+    ],
+    "prop": [
+      400,
+      800
+    ],
+    "arm": "inc4",
+    "radio": "inc",
+    "cutover": 340,
+    "path": "0004_inc4.csv",
+    "sha256": "7d54e2e99524d5c7988947f7f40aec010b417b9531620b7cdaafc15bd1f810a8"
+  },
+  {
+    "id": 4,
+    "run": 1095004,
+    "profile": 2,
+    "channel": "EPA",
+    "distance": 650,
+    "rate": 5,
+    "background": 0,
+    "prefill": 2,
+    "cpu": [
+      130,
+      60
+    ],
+    "wire": [
+      55,
+      135
+    ],
+    "prop": [
+      400,
+      800
+    ],
+    "arm": "inc8",
+    "radio": "inc",
+    "cutover": 344,
+    "path": "0004_inc8.csv",
+    "sha256": "b1dec7a751fed1d368907b752087f350dee73e3d0968e01cc67c48754aebb62a"
+  },
+  {
+    "id": 4,
+    "run": 1095004,
+    "profile": 2,
+    "channel": "EPA",
+    "distance": 650,
+    "rate": 5,
+    "background": 0,
+    "prefill": 2,
+    "cpu": [
+      130,
+      60
+    ],
+    "wire": [
+      55,
+      135
+    ],
+    "prop": [
+      400,
+      800
+    ],
+    "arm": "loan0",
+    "radio": "loan",
+    "cutover": 336,
+    "path": "0004_loan0.csv",
+    "sha256": "d71ebf98cc8c8a44b5bce869dd4f39a43adeecf955905218fcd2203dc7135683"
+  },
+  {
+    "id": 4,
+    "run": 1095004,
+    "profile": 2,
+    "channel": "EPA",
+    "distance": 650,
+    "rate": 5,
+    "background": 0,
+    "prefill": 2,
+    "cpu": [
+      130,
+      60
+    ],
+    "wire": [
+      55,
+      135
+    ],
+    "prop": [
+      400,
+      800
+    ],
+    "arm": "loan4",
+    "radio": "loan",
+    "cutover": 340,
+    "path": "0004_loan4.csv",
+    "sha256": "108b3def82330e590f5e9d1a730b7dc801f1c99b3dd8158561e7ce7a2f9d4f57"
+  },
+  {
+    "id": 4,
+    "run": 1095004,
+    "profile": 2,
+    "channel": "EPA",
+    "distance": 650,
+    "rate": 5,
+    "background": 0,
+    "prefill": 2,
+    "cpu": [
+      130,
+      60
+    ],
+    "wire": [
+      55,
+      135
+    ],
+    "prop": [
+      400,
+      800
+    ],
+    "arm": "loan8",
+    "radio": "loan",
+    "cutover": 344,
+    "path": "0004_loan8.csv",
+    "sha256": "cf81ab7db3630d1f11af0cf34ca9c94b48d060867dfa7655f4d740030de69724"
+  },
+  {
+    "id": 4,
+    "run": 1095004,
+    "profile": 2,
+    "channel": "EPA",
+    "distance": 650,
+    "rate": 5,
+    "background": 0,
+    "prefill": 2,
+    "cpu": [
+      130,
+      60
+    ],
+    "wire": [
+      55,
+      135
+    ],
+    "prop": [
+      400,
+      800
+    ],
+    "arm": "stay",
+    "radio": "inc",
+    "cutover": null,
+    "path": "0004_stay.csv",
+    "sha256": "6e6a5e9f2d044d7ebdb545681b1ccd6be322a401d8da7ce94420cdc0d62a8b47"
+  },
+  {
+    "id": 5,
+    "run": 1095005,
+    "profile": 2,
+    "channel": "EVA",
+    "distance": 120,
+    "rate": 5,
+    "background": 1,
+    "prefill": 0,
+    "cpu": [
+      130,
+      60
+    ],
+    "wire": [
+      55,
+      135
+    ],
+    "prop": [
+      400,
+      800
+    ],
+    "arm": "inc0",
+    "radio": "inc",
+    "cutover": 336,
+    "path": "0005_inc0.csv",
+    "sha256": "889017185794e37a36e84962f495eb22f933f1f3b50449f2b35f782bf319db09"
+  },
+  {
+    "id": 5,
+    "run": 1095005,
+    "profile": 2,
+    "channel": "EVA",
+    "distance": 120,
+    "rate": 5,
+    "background": 1,
+    "prefill": 0,
+    "cpu": [
+      130,
+      60
+    ],
+    "wire": [
+      55,
+      135
+    ],
+    "prop": [
+      400,
+      800
+    ],
+    "arm": "inc4",
+    "radio": "inc",
+    "cutover": 340,
+    "path": "0005_inc4.csv",
+    "sha256": "51740e09463644466d4eac93ec367d328d2a0e01ad293cd0effe535348c4f61b"
+  },
+  {
+    "id": 5,
+    "run": 1095005,
+    "profile": 2,
+    "channel": "EVA",
+    "distance": 120,
+    "rate": 5,
+    "background": 1,
+    "prefill": 0,
+    "cpu": [
+      130,
+      60
+    ],
+    "wire": [
+      55,
+      135
+    ],
+    "prop": [
+      400,
+      800
+    ],
+    "arm": "inc8",
+    "radio": "inc",
+    "cutover": 344,
+    "path": "0005_inc8.csv",
+    "sha256": "d529746723d31f7aad44cf40e65c993c5c1e05857f1cc6efef9c6661629b08d8"
+  },
+  {
+    "id": 5,
+    "run": 1095005,
+    "profile": 2,
+    "channel": "EVA",
+    "distance": 120,
+    "rate": 5,
+    "background": 1,
+    "prefill": 0,
+    "cpu": [
+      130,
+      60
+    ],
+    "wire": [
+      55,
+      135
+    ],
+    "prop": [
+      400,
+      800
+    ],
+    "arm": "loan0",
+    "radio": "loan",
+    "cutover": 336,
+    "path": "0005_loan0.csv",
+    "sha256": "31d9e1eed3347be85197711644317ea8b168872b79cb9ddf1482fee08b4d1f9d"
+  },
+  {
+    "id": 5,
+    "run": 1095005,
+    "profile": 2,
+    "channel": "EVA",
+    "distance": 120,
+    "rate": 5,
+    "background": 1,
+    "prefill": 0,
+    "cpu": [
+      130,
+      60
+    ],
+    "wire": [
+      55,
+      135
+    ],
+    "prop": [
+      400,
+      800
+    ],
+    "arm": "loan4",
+    "radio": "loan",
+    "cutover": 340,
+    "path": "0005_loan4.csv",
+    "sha256": "8bf5fedda3c11ea07c9591708c749dcbd49d376e7adef55873e2226427f2f8b1"
+  },
+  {
+    "id": 5,
+    "run": 1095005,
+    "profile": 2,
+    "channel": "EVA",
+    "distance": 120,
+    "rate": 5,
+    "background": 1,
+    "prefill": 0,
+    "cpu": [
+      130,
+      60
+    ],
+    "wire": [
+      55,
+      135
+    ],
+    "prop": [
+      400,
+      800
+    ],
+    "arm": "loan8",
+    "radio": "loan",
+    "cutover": 344,
+    "path": "0005_loan8.csv",
+    "sha256": "b3c2ac504fa44d0dad7f8e6fd23a57a80a128d76936fe3cbdc747335a635c8f5"
+  },
+  {
+    "id": 5,
+    "run": 1095005,
+    "profile": 2,
+    "channel": "EVA",
+    "distance": 120,
+    "rate": 5,
+    "background": 1,
+    "prefill": 0,
+    "cpu": [
+      130,
+      60
+    ],
+    "wire": [
+      55,
+      135
+    ],
+    "prop": [
+      400,
+      800
+    ],
+    "arm": "stay",
+    "radio": "inc",
+    "cutover": null,
+    "path": "0005_stay.csv",
+    "sha256": "452085c890dd896a84dbb1ae46194455ab3f77589f4bbbe0d486bca70625e607"
+  },
+  {
+    "id": 6,
+    "run": 1095006,
+    "profile": 3,
+    "channel": "EPA",
+    "distance": 120,
+    "rate": 3,
+    "background": 0,
+    "prefill": 0,
+    "cpu": [
+      55,
+      150
+    ],
+    "wire": [
+      165,
+      55
+    ],
+    "prop": [
+      900,
+      400
+    ],
+    "arm": "inc0",
+    "radio": "inc",
+    "cutover": 336,
+    "path": "0006_inc0.csv",
+    "sha256": "f0b6d71ac59272ea445d14c244cda2a5502dc237a5fa5d4b41ae8bb25ab3bb5f"
+  },
+  {
+    "id": 6,
+    "run": 1095006,
+    "profile": 3,
+    "channel": "EPA",
+    "distance": 120,
+    "rate": 3,
+    "background": 0,
+    "prefill": 0,
+    "cpu": [
+      55,
+      150
+    ],
+    "wire": [
+      165,
+      55
+    ],
+    "prop": [
+      900,
+      400
+    ],
+    "arm": "inc4",
+    "radio": "inc",
+    "cutover": 340,
+    "path": "0006_inc4.csv",
+    "sha256": "54ec569d88216793f2449ec76bc199845e043a0a78ed246920f8ce924b29a0e2"
+  },
+  {
+    "id": 6,
+    "run": 1095006,
+    "profile": 3,
+    "channel": "EPA",
+    "distance": 120,
+    "rate": 3,
+    "background": 0,
+    "prefill": 0,
+    "cpu": [
+      55,
+      150
+    ],
+    "wire": [
+      165,
+      55
+    ],
+    "prop": [
+      900,
+      400
+    ],
+    "arm": "inc8",
+    "radio": "inc",
+    "cutover": 344,
+    "path": "0006_inc8.csv",
+    "sha256": "06ae61f300e0e70be96e7e394a4e241cc7f72588d059e3cac96e2fbd2533eea3"
+  },
+  {
+    "id": 6,
+    "run": 1095006,
+    "profile": 3,
+    "channel": "EPA",
+    "distance": 120,
+    "rate": 3,
+    "background": 0,
+    "prefill": 0,
+    "cpu": [
+      55,
+      150
+    ],
+    "wire": [
+      165,
+      55
+    ],
+    "prop": [
+      900,
+      400
+    ],
+    "arm": "loan0",
+    "radio": "loan",
+    "cutover": 336,
+    "path": "0006_loan0.csv",
+    "sha256": "2b0ea8578419b28573f2709062f113d3676a9ba9cb918f3ab59522d7a4d33c17"
+  },
+  {
+    "id": 6,
+    "run": 1095006,
+    "profile": 3,
+    "channel": "EPA",
+    "distance": 120,
+    "rate": 3,
+    "background": 0,
+    "prefill": 0,
+    "cpu": [
+      55,
+      150
+    ],
+    "wire": [
+      165,
+      55
+    ],
+    "prop": [
+      900,
+      400
+    ],
+    "arm": "loan4",
+    "radio": "loan",
+    "cutover": 340,
+    "path": "0006_loan4.csv",
+    "sha256": "384489933e0926c0da09113c11446927bbc28ab9be9cca94c6615140068f225f"
+  },
+  {
+    "id": 6,
+    "run": 1095006,
+    "profile": 3,
+    "channel": "EPA",
+    "distance": 120,
+    "rate": 3,
+    "background": 0,
+    "prefill": 0,
+    "cpu": [
+      55,
+      150
+    ],
+    "wire": [
+      165,
+      55
+    ],
+    "prop": [
+      900,
+      400
+    ],
+    "arm": "loan8",
+    "radio": "loan",
+    "cutover": 344,
+    "path": "0006_loan8.csv",
+    "sha256": "4dab1cc9af51de144d802548ac2d364e02a6c3ac1d3cf1249a04bf31fcb95624"
+  },
+  {
+    "id": 6,
+    "run": 1095006,
+    "profile": 3,
+    "channel": "EPA",
+    "distance": 120,
+    "rate": 3,
+    "background": 0,
+    "prefill": 0,
+    "cpu": [
+      55,
+      150
+    ],
+    "wire": [
+      165,
+      55
+    ],
+    "prop": [
+      900,
+      400
+    ],
+    "arm": "stay",
+    "radio": "inc",
+    "cutover": null,
+    "path": "0006_stay.csv",
+    "sha256": "1d7375a5a78e2d2e9b60e37661a56263e5dafdaf6031d725bd6ca3b49a2e3e19"
+  },
+  {
+    "id": 7,
+    "run": 1095007,
+    "profile": 3,
+    "channel": "EVA",
+    "distance": 360,
+    "rate": 3,
+    "background": 1,
+    "prefill": 1,
+    "cpu": [
+      55,
+      150
+    ],
+    "wire": [
+      165,
+      55
+    ],
+    "prop": [
+      900,
+      400
+    ],
+    "arm": "inc0",
+    "radio": "inc",
+    "cutover": 336,
+    "path": "0007_inc0.csv",
+    "sha256": "aa333c78c88b796835e97f41929d1464bc15043e73e9e169028c44d95b5c4fc3"
+  },
+  {
+    "id": 7,
+    "run": 1095007,
+    "profile": 3,
+    "channel": "EVA",
+    "distance": 360,
+    "rate": 3,
+    "background": 1,
+    "prefill": 1,
+    "cpu": [
+      55,
+      150
+    ],
+    "wire": [
+      165,
+      55
+    ],
+    "prop": [
+      900,
+      400
+    ],
+    "arm": "inc4",
+    "radio": "inc",
+    "cutover": 340,
+    "path": "0007_inc4.csv",
+    "sha256": "de8a7a27d94ce3048aa0dee2c21ac0ac7903789d540507cfc16c6a5e97bc3fba"
+  },
+  {
+    "id": 7,
+    "run": 1095007,
+    "profile": 3,
+    "channel": "EVA",
+    "distance": 360,
+    "rate": 3,
+    "background": 1,
+    "prefill": 1,
+    "cpu": [
+      55,
+      150
+    ],
+    "wire": [
+      165,
+      55
+    ],
+    "prop": [
+      900,
+      400
+    ],
+    "arm": "inc8",
+    "radio": "inc",
+    "cutover": 344,
+    "path": "0007_inc8.csv",
+    "sha256": "11bc3b404bd560f9594fcc952a51eace0141e9f2c70492f91b9219dc182c3594"
+  },
+  {
+    "id": 7,
+    "run": 1095007,
+    "profile": 3,
+    "channel": "EVA",
+    "distance": 360,
+    "rate": 3,
+    "background": 1,
+    "prefill": 1,
+    "cpu": [
+      55,
+      150
+    ],
+    "wire": [
+      165,
+      55
+    ],
+    "prop": [
+      900,
+      400
+    ],
+    "arm": "loan0",
+    "radio": "loan",
+    "cutover": 336,
+    "path": "0007_loan0.csv",
+    "sha256": "825b4212a8b8626b92d91008232c6f7fe4b11dd5f51cb898f99c60fbd0306c6d"
+  },
+  {
+    "id": 7,
+    "run": 1095007,
+    "profile": 3,
+    "channel": "EVA",
+    "distance": 360,
+    "rate": 3,
+    "background": 1,
+    "prefill": 1,
+    "cpu": [
+      55,
+      150
+    ],
+    "wire": [
+      165,
+      55
+    ],
+    "prop": [
+      900,
+      400
+    ],
+    "arm": "loan4",
+    "radio": "loan",
+    "cutover": 340,
+    "path": "0007_loan4.csv",
+    "sha256": "65d1d608cdae0fbf6bbfa611b4fea098ffe2803fa8d4222cedd4d9eceea51205"
+  },
+  {
+    "id": 7,
+    "run": 1095007,
+    "profile": 3,
+    "channel": "EVA",
+    "distance": 360,
+    "rate": 3,
+    "background": 1,
+    "prefill": 1,
+    "cpu": [
+      55,
+      150
+    ],
+    "wire": [
+      165,
+      55
+    ],
+    "prop": [
+      900,
+      400
+    ],
+    "arm": "loan8",
+    "radio": "loan",
+    "cutover": 344,
+    "path": "0007_loan8.csv",
+    "sha256": "c5f3cf08ad12b1b1e834d2decb673d0810e2f967cd1a0259ed0e4e2dcc1a25a7"
+  },
+  {
+    "id": 7,
+    "run": 1095007,
+    "profile": 3,
+    "channel": "EVA",
+    "distance": 360,
+    "rate": 3,
+    "background": 1,
+    "prefill": 1,
+    "cpu": [
+      55,
+      150
+    ],
+    "wire": [
+      165,
+      55
+    ],
+    "prop": [
+      900,
+      400
+    ],
+    "arm": "stay",
+    "radio": "inc",
+    "cutover": null,
+    "path": "0007_stay.csv",
+    "sha256": "12490ce4d50c69e4472878b59bd2feb23d224e1ce7ce447caff41436f2639734"
+  }
+]

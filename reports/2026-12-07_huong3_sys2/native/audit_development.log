@@ -1,0 +1,12 @@
+{
+  "e1": {
+    "checked_deadline_labels": 720,
+    "checked_resource_rows": 240,
+    "checked_hashes": 240
+  },
+  "e2": {
+    "checked_deadline_labels": 1296,
+    "checked_resource_rows": 432,
+    "checked_hashes": 432
+  }
+}

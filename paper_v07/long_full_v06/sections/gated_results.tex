@@ -1,0 +1,14 @@
+\subsection{Timing the intervention to preserve inherited deadlines}
+\label{subsec:guard}
+We first enable the spare allocation only when at least 10{,}000 inherited bytes remain at the decision event. This diagnostic threshold lies between the largest observed lower-load backlog (5{,}830 bytes) and the smallest heavy backlog (15{,}302 bytes) under stock. It is a fixed, workload-specific choice. Before the trigger, the implementation follows stock FIFO. On a second 180-run panel, stock and gated spare FIFO each comply in 79 episodes. Gated Burst7 and gated Prefix2380 comply in 125 and 124, respectively. The gate activates in 58 episodes and leaves the other 122 traces unchanged. The gated spare arms all introduce 25 old deadline reversals and recover four, so preserving baseline behavior up to 320~ms alone is insufficient.
+
+We then preserve stock behavior until the latest application deadline of the inherited cohort has elapsed. Each old packet's 12-ms deadline classification depends only on events up to its deadline. Where the traffic inputs and the packet path remain matched until the latest of those deadlines, changing the scheduler after that instant preserves the classification of every old packet. This argument does not bound the delivery times of packets that are already late. In the experiment, the last old release is at 319.22~ms. We enable service and admission changes after 331.22~ms and cancel scheduled refusals before that instant. Fig.~\ref{fig:guard_timing} shows the observation and action times.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{\input{figures/guard_timing}}
+\caption{Release and intervention times in the shared-cell preservation test. The shaded interval covers time from observing the inherited backlog to the last inherited deadline. The switch at 336~ms and each packet's release and deadline remain fixed.}
+\label{fig:guard_timing}
+\end{figure}
+
+On a third fresh panel, 66 of 180 runs activate the delayed intervention. We confirm identical behavioral traces to stock through the last inherited deadline and no change on all 114 runs below the backlog threshold. Stock, delayed spare FIFO, and delayed spare with Burst7 each meet the application SLA in 88 episodes, with identical compliance decisions. All three have zero compliant heavy episodes. Delayed Burst7 nevertheless reduces the total eligible misses from 12{,}650 under stock to 6{,}984, including its 448 refusals. At the RLC clock it passes 46 of the 66 heavy episodes. At the application clock those 46 cases still fail. The paired tests provide evidence of an intervention window in this experiment. Immediate allocation and budgeted admission help the new cohort, and delaying action past the inherited deadlines preserves the old cohort's deadline outcomes while losing the application compliance gain.

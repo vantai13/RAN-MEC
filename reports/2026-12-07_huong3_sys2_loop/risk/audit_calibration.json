@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "episodes": 240,
+    "compliant": 115,
+    "issued": 65,
+    "correct": 64,
+    "false": 1
+  },
+  "exact_screen_ub": 0.07091401853303769,
+  "false_witnesses": [
+    {
+      "id": 209,
+      "path": "cal2/209_d_all_reserved50.csv",
+      "ns3_run": 740209,
+      "distance": 360,
+      "rate": 1,
+      "prefill": 2,
+      "qTX": 29,
+      "qIF": 6,
+      "misses": 8,
+      "eligible": 71,
+      "nominal_score_numerator": 2,
+      "tail_max_ns": 9999999,
+      "floor2_shortfalls": 7
+    }
+  ]
+}

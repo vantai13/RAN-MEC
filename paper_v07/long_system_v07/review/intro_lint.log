@@ -1,0 +1,2 @@
+sections/introduction.tex:17: WARN [acronym] acronym FIFO is never defined in this file
+-- 0 ERROR, 1 WARN

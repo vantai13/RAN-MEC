@@ -1,0 +1,10 @@
+test_count_and_fraction_maxima_can_differ (test_p1.OracleTests.test_count_and_fraction_maxima_can_differ) ... ok
+test_exact_against_cartesian_and_cohort_oracle (test_p1.OracleTests.test_exact_against_cartesian_and_cohort_oracle) ... ok
+test_hand_cases (test_p1.OracleTests.test_hand_cases) ... ok
+test_service_and_initial_backlog_monotonicity (test_p1.OracleTests.test_service_and_initial_backlog_monotonicity) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.199s
+
+OK
+Independent exact checks on 876 Cartesian-oracle comparisons

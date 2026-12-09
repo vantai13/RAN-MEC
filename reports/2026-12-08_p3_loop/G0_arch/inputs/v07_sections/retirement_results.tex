@@ -1,0 +1,36 @@
+\section{Receiver-Guided Lending}
+\label{sec:retirement_results}
+\subsection{Setup}
+We evaluate the receiver rule on 162 matched episodes in each of EPA and EVA. Each panel combines three target distances, two competing profiles, three initial queue conditions, and three base release rates from three to five packets per millisecond. The propagation of the request and reply uses a separately modeled control channel. The main configurations use round-trip delays of 1 and 4~ms, split equally between the request and reply. The receiver checks outstanding deadlines every 0.25~ms. A loss condition drops the reply and retains the local expiry rule. The control messages have no resource footprint on the simulated LTE data bearer. We separately exercise the request and reply formats with UDP sockets on loopback.
+
+The controller records an inherited identifier as outstanding only if that packet was offered to the data path and its deadline has not elapsed at the request. Each request has a 16-byte header and eight bytes for each identifier and its corresponding deadline. The 16-byte reply records that the listed outcomes are settled. The loan can use up to four complete RBGs while keeping the competing bearer. It leaves a 16-byte headroom in the estimated TBS after accommodating the reported competing demand. The candidate acts only when the protected queue contains at least 2,120 bytes and the initial radio gate has been opened. The gate opens for an inherited queue of at least 10,000 bytes at 320~ms. The fixed 340-ms and 348-ms arms use the same lending policy and ceiling. The 332-ms arm retains the earlier three-group allocation to show the effect of acting before the full source cohort has retired.
+
+\input{ledger/receiver_rows}
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Application deadline compliance, total protected misses, and deadline reversals on the two native radio panels.}
+\label{tab:receiver}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{l|rrrr|rrrr}
+\hline
+& \multicolumn{4}{c|}{EPA} & \multicolumn{4}{c}{EVA}\\
+Policy & Compliant & Misses & Inherited & Competing & Compliant & Misses & Inherited & Competing\\
+\hline
+\ReceiverRows
+\hline
+\end{tabular}
+
+\smallskip
+\parbox{.93\textwidth}{Each panel contains 162 episodes. Reversal columns count packets that were timely under the radio incumbent and late under the given policy. Inherited releases precede the replica change at 336 ms.}
+\end{table*}
+
+\subsection{Deadline compliance and action time}
+\input{sections/receiver_findings}
+
+\begin{figure}[t]
+\centering
+\resizebox{0.94\columnwidth}{!}{\input{figures/receiver_timing}}
+\caption{First loan request among the episodes with the initial radio gate open.}
+\label{fig:receiver_timing}
+\end{figure}
+\input{sections/mac_comparison}

@@ -1,0 +1,3 @@
+main.tex:7: WARN [acronym] acronym RAN used before its definition
+main.tex:22: WARN [acronym] acronym RAN defined 2 times
+-- 0 ERROR, 2 WARN

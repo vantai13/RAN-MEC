@@ -1,0 +1,30 @@
+\documentclass[journal]{IEEEtran}
+\input{Definition.tex}
+\raggedbottom
+
+\begin{document}
+
+\title{\huge The Value of Cross-Domain Information for Deadline Certification of Edge Cutovers}
+\author{Doan~Van~Tai%
+\thanks{Doan Van Tai is with the Faculty of Computer Networks and Communications, University of Information Technology, Vietnam National University Ho Chi Minh City, Vietnam.}}
+\maketitle
+
+\begin{abstract}
+Redirecting new sessions to an edge replica can align a traffic burst with a reduction in downlink service. We study which arrival and service information is most valuable for certifying such a cutover under a common message budget. The certificate bounds the number of late packets using interval arrival limits, a service floor, carried backlog, and a shared uncertain clock offset. An exact robust reference on small queues separates conservatism due to the input contract, the bound, and the encoding. On the controlled panel, the full-input certificate approves 520 compliant episodes, and symmetric encoding at 64 bytes retains 450. Paired experiments show that burst timing can change which domain benefits more from an additional record when the starting descriptions already retain much of the profile. A larger queue evaluation measures the coverage of alternative encodings at common budgets. Long-Term Evolution simulations assess the availability of service information at a separate socket boundary. One-millisecond payload reserves are empty in the reference probes, and coarser reserves can leave service before an interior deadline unresolved.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Admission control, edge computing, network digital twin, service envelopes.
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+\input{sections/model}
+\input{sections/method}
+\input{sections/settings}
+\input{sections/evaluation}
+\input{sections/conclusion}
+\input{sections/appendices}
+
+\bibliographystyle{IEEEtran}
+\bibliography{IEEEabrv,ref}
+\end{document}

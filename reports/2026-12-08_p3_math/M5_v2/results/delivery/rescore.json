@@ -1,0 +1,34 @@
+{
+  "E1": {
+    "policy_episodes": 7680,
+    "capacity_slots": 3194880,
+    "cases": {
+      "cutover": 3840,
+      "control": 3840
+    },
+    "comparison_cells": 192,
+    "oracle_frontier_modes": {
+      "witness-optimal": 6880,
+      "MILP": 800
+    }
+  },
+  "E2": {
+    "policy_episodes": 144000,
+    "capacity_slots": 59904000,
+    "cases": {
+      "cutover": 72000,
+      "control": 72000
+    },
+    "comparison_cells": 3600,
+    "oracle_frontier_modes": {
+      "witness-optimal": 130071,
+      "MILP": 13929
+    }
+  },
+  "pilot_policy_episodes": {
+    "n78_smec_tdd_cg_g2_g4_G2_3d8d1a00a72c5422.json": 1104,
+    "urban_macro_vr_g3_G5_f46ba36f99cfa86f.json": 1080,
+    "urban_macro_vr_g3_G6_da26fdfeadc4900c.json": 1092,
+    "urban_micro_cg_g1_G1_e9b6290948be992f.json": 1104
+  }
+}

@@ -1,0 +1,17 @@
+DESIGN.md: OK
+capture_fresh.py: OK
+fresh_config.json: OK
+native/source.sha256: OK
+native/inputs.sha256: OK
+DESIGN.md: OK
+config.json: OK
+build.sh: OK
+native.cc: OK
+run.py: OK
+native: OK
+../../2026-12-07_huong3_sys1/experiment/reserved.cc: OK
+../../2026-12-07_huong3_sys1/experiment/summary.json: OK
+/home/vantai/research/simulators/ns-3-dev/build/lib/libns3.47-lte-default.so: OK
+/home/vantai/research/simulators/ns-3-dev/src/lte/model/fading-traces/fading_trace_EPA_3kmph.fad: OK
+/home/vantai/research/simulators/ns-3-dev/src/lte/model/fading-traces/fading_trace_EVA_60kmph.fad: OK
+cal2: 240 cases, 240 processes complete, 988494 events, wall 24.17 s

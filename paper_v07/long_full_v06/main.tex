@@ -1,0 +1,40 @@
+\documentclass[journal]{IEEEtran}
+\input{Definition.tex}
+\usepackage{url,tikz}
+\raggedbottom
+
+\begin{document}
+
+\title{\huge Deadline Certification Across RAN--MEC Cutovers with Inherited Backlog}
+\author{Tai~Van~Doan and Dang~Van~Huynh,~\IEEEmembership{Member,~IEEE}%
+\thanks{T. V. Doan and D. V. Huynh are with the Faculty of Computer Networks and Communications, University of Information Technology, Vietnam National University Ho Chi Minh City, Ho Chi Minh City, Vietnam (e-mails: email-redacted, email-redacted).}}
+\maketitle
+
+\begin{abstract}
+A planned edge cutover can concentrate traffic while packets from the previous dispatch path still occupy the protected radio queue. A verifier must determine whether sufficient service reaches the new packets before their application deadlines. We derive a conditional certificate for the missed-packet fraction from interval arrival limits, a service floor, initial backlog, and clock uncertainty. Approval is sound when the offered workload and available service satisfy those contracts. An exact reference separates contract, verification, and encoding losses. At a 96-byte message budget and an 8-ms queue deadline, supplying a within-block capacity cap increases certifications from zero to 210 of 490 compliant synthetic episodes. We then instrument LTE in ns-3 from application release to radio link control (RLC) reassembly. With a 12-ms application deadline and 5\% allowed misses, the dedicated allocation fails in all 18 heavy-backlog development episodes. A budgeted discard rule meets the target in 15 of those episodes when the clock starts later, at RLC ingress. Across 180 fresh paired shared-cell runs, enabling extra capacity and budgeted discards raises application compliance from 92 to 140 episodes and makes eight previously timely inherited packets late. Waiting until the inherited deadlines have elapsed preserves those deadlines but removes the compliance gain on another 180-run panel. The experiments identify the state and timing observations required to use a service description before a cutover.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Admission control, edge computing, network digital twin, service envelopes.
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+% Queue the two-column system figure before the model text so it can appear on the same page.
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/system_v04.pdf}
+\caption{Packet flow into the protected downlink queue (a) and exchange of the arrival and service contracts before the cutover (b).}
+\label{fig:system}
+\end{figure*}
+\input{sections/model}
+\input{sections/method}
+\input{sections/settings}
+\input{sections/evaluation}
+\input{sections/cutover}
+\input{sections/discussion}
+\input{sections/conclusion}
+\input{sections/appendices}
+
+\bibliographystyle{IEEEtran}
+\bibliography{IEEEabrv,ref}
+\end{document}

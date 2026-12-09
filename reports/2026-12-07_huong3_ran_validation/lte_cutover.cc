@@ -1,0 +1,206 @@
+#include "ns3/applications-module.h"
+#include "ns3/core-module.h"
+#include "ns3/internet-module.h"
+#include "ns3/lte-module.h"
+#include "ns3/mobility-module.h"
+#include "ns3/network-module.h"
+#include "ns3/point-to-point-module.h"
+
+#include <array>
+#include <cstdint>
+#include <iostream>
+#include <string>
+
+using namespace ns3;
+
+namespace
+{
+constexpr unsigned startSlot = 320;
+constexpr unsigned arrivalSlots = 48;
+constexpr unsigned udpBytes = 500;
+constexpr unsigned targetPort = 9000;
+constexpr unsigned crossPort = 9001;
+uint32_t targetSeq = 0;
+Ptr<LteUeNetDevice> targetDevice;
+
+void
+Write(const char* type, uint32_t seq, unsigned site, unsigned rnti, unsigned bytes)
+{
+    std::cout << type << ',' << Simulator::Now().GetNanoSeconds() << ',' << seq << ',' << site
+              << ',' << rnti << ',' << bytes << '\n';
+}
+
+void
+Receive(Ptr<Socket> socket)
+{
+    while (auto packet = socket->Recv())
+    {
+        SeqTsHeader header;
+        packet->RemoveHeader(header);
+        Write("rx", header.GetSeq(), 0, targetDevice->GetRrc()->GetRnti(), udpBytes);
+    }
+}
+
+void
+Grant(DlSchedulingCallbackInfo info)
+{
+    auto ms = Simulator::Now().GetMilliSeconds();
+    if (ms >= 232 && ms < 400 && info.rnti == targetDevice->GetRrc()->GetRnti())
+    {
+        Write("mac", 0, 0, info.rnti, info.sizeTb1 + info.sizeTb2);
+    }
+}
+
+void
+Send(Ptr<Socket> socket, unsigned count, unsigned site, bool target)
+{
+    for (unsigned i = 0; i < count; ++i)
+    {
+        SeqTsHeader header;
+        header.SetSeq(target ? targetSeq++ : 0);
+        auto packet = Create<Packet>(udpBytes - header.GetSerializedSize());
+        packet->AddHeader(header);
+        if (socket->Send(packet) != static_cast<int>(udpBytes))
+        {
+            NS_FATAL_ERROR("Unexpected UDP send result");
+        }
+        if (target)
+        {
+            Write("tx", header.GetSeq(), site, 0, udpBytes);
+        }
+    }
+}
+
+Ptr<Socket>
+Sender(Ptr<Node> node, Ipv4Address destination, uint16_t port)
+{
+    auto socket = Socket::CreateSocket(node, UdpSocketFactory::GetTypeId());
+    if (socket->Connect(InetSocketAddress(destination, port)) != 0)
+    {
+        NS_FATAL_ERROR("UDP sender connect failed");
+    }
+    return socket;
+}
+} // namespace
+
+int
+main(int argc, char** argv)
+{
+    unsigned distance = 120;
+    unsigned rate = 3;
+    unsigned bgMode = 1;
+    uint64_t run = 1;
+    std::string scheduler = "rr";
+    std::string fading;
+    bool probe = false;
+    CommandLine cmd(__FILE__);
+    cmd.AddValue("distance", "UE distance in metres", distance);
+    cmd.AddValue("rate", "Base target packets per millisecond in the change window", rate);
+    cmd.AddValue("background", "Competing load activity: 0 stable or 1 burst", bgMode);
+    cmd.AddValue("run", "RNG run", run);
+    cmd.AddValue("scheduler", "rr or pf", scheduler);
+    cmd.AddValue("fading", "ns-3 fading trace path; empty means no fast fading", fading);
+    cmd.AddValue("probe", "Saturated target traffic", probe);
+    cmd.Parse(argc, argv);
+    RngSeedManager::SetSeed(7122026);
+    RngSeedManager::SetRun(run);
+
+    Config::SetDefault("ns3::LteRlcUm::MaxTxBufferSize", UintegerValue(262144));
+    auto epc = CreateObject<PointToPointEpcHelper>();
+    auto lte = CreateObject<LteHelper>();
+    lte->SetEpcHelper(epc);
+    lte->SetSchedulerType(scheduler == "pf" ? "ns3::PfFfMacScheduler" : "ns3::RrFfMacScheduler");
+    lte->SetEnbDeviceAttribute("DlBandwidth", UintegerValue(25));
+    lte->SetEnbDeviceAttribute("UlBandwidth", UintegerValue(25));
+    if (!fading.empty())
+    {
+        lte->SetAttribute("FadingModel", StringValue("ns3::TraceFadingLossModel"));
+        lte->SetFadingModelAttribute("TraceFilename", StringValue(fading));
+        lte->SetFadingModelAttribute("TraceLength", TimeValue(Seconds(10)));
+        lte->SetFadingModelAttribute("SamplesNum", UintegerValue(10000));
+        lte->SetFadingModelAttribute("WindowSize", TimeValue(Seconds(0.5)));
+        lte->SetFadingModelAttribute("RbNum", UintegerValue(100));
+    }
+    auto pgw = epc->GetPgwNode();
+    NodeContainer replicas;
+    replicas.Create(2);
+    InternetStackHelper internet;
+    internet.Install(replicas);
+    PointToPointHelper wire;
+    wire.SetDeviceAttribute("DataRate", StringValue("1Gb/s"));
+    Ipv4StaticRoutingHelper routing;
+    for (unsigned i = 0; i < replicas.GetN(); ++i)
+    {
+        wire.SetChannelAttribute("Delay", TimeValue(MicroSeconds(i == 0 ? 400 : 900)));
+        auto link = wire.Install(NodeContainer(pgw, replicas.Get(i)));
+        Ipv4AddressHelper address;
+        address.SetBase(i == 0 ? "1.0.0.0" : "2.0.0.0", "255.255.255.0");
+        address.Assign(link);
+        routing.GetStaticRouting(replicas.Get(i)->GetObject<Ipv4>())
+            ->AddNetworkRouteTo(Ipv4Address("7.0.0.0"), Ipv4Mask("255.0.0.0"), 1);
+    }
+    NodeContainer enb, ue;
+    enb.Create(1);
+    ue.Create(2);
+    auto positions = CreateObject<ListPositionAllocator>();
+    positions->Add(Vector(0, 0, 20));
+    positions->Add(Vector(distance, 0, 1.5));
+    positions->Add(Vector(150, 30, 1.5));
+    MobilityHelper mobility;
+    mobility.SetPositionAllocator(positions);
+    mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+    mobility.Install(enb);
+    mobility.Install(ue);
+    const auto enbDevices = lte->InstallEnbDevice(enb);
+    const auto ueDevices = lte->InstallUeDevice(ue);
+    targetDevice = DynamicCast<LteUeNetDevice>(ueDevices.Get(0));
+    internet.Install(ue);
+    const auto addresses = epc->AssignUeIpv4Address(ueDevices);
+    for (unsigned i = 0; i < ue.GetN(); ++i)
+    {
+        routing.GetStaticRouting(ue.Get(i)->GetObject<Ipv4>())
+            ->SetDefaultRoute(epc->GetUeDefaultGatewayAddress(), 1);
+        lte->Attach(ueDevices.Get(i), enbDevices.Get(0));
+    }
+    lte->AssignStreams(enbDevices, 10);
+    lte->AssignStreams(ueDevices, 200);
+    auto sink = Socket::CreateSocket(ue.Get(0), UdpSocketFactory::GetTypeId());
+    sink->Bind(InetSocketAddress(Ipv4Address::GetAny(), targetPort));
+    sink->SetRecvCallback(MakeCallback(&Receive));
+    auto crossSink = Socket::CreateSocket(ue.Get(1), UdpSocketFactory::GetTypeId());
+    crossSink->Bind(InetSocketAddress(Ipv4Address::GetAny(), crossPort));
+    std::array<Ptr<Socket>, 2> sources = {Sender(replicas.Get(0), addresses.GetAddress(0), targetPort),
+                                         Sender(replicas.Get(1), addresses.GetAddress(0), targetPort)};
+    auto competitor = Sender(replicas.Get(0), addresses.GetAddress(1), crossPort);
+    DynamicCast<LteEnbNetDevice>(enbDevices.Get(0))->GetMac()->TraceConnectWithoutContext(
+        "DlScheduling", MakeCallback(&Grant));
+
+    std::cout << "kind,t_ns,seq,site,rnti,bytes\n";
+    auto jitter = CreateObject<UniformRandomVariable>();
+    jitter->SetStream(333);
+    const unsigned bgShift = jitter->GetInteger(0, 4);
+    const unsigned shapeShift = jitter->GetInteger(0, 3);
+    for (unsigned t = 220; t < 404; ++t)
+    {
+        const unsigned contest = bgMode == 0 ? 2 : (t >= startSlot + 8 + bgShift &&
+                                                        t < startSlot + 28 + bgShift
+                                                    ? 12
+                                                    : 1);
+        Simulator::Schedule(MilliSeconds(t) + MicroSeconds(110), &Send, competitor, contest, 0, false);
+        if (!probe && t >= startSlot + arrivalSlots)
+        {
+            continue;
+        }
+        const unsigned site = t >= startSlot + 16 ? 1 : 0;
+        unsigned packets = probe ? 30 : 1;
+        if (!probe && t >= startSlot)
+        {
+            const unsigned phase = t - startSlot;
+            packets = rate + (phase >= 14 + shapeShift && phase < 22 + shapeShift ? 3 : 0);
+        }
+        Simulator::Schedule(MilliSeconds(t) + MicroSeconds(220), &Send, sources[site], packets, site, true);
+    }
+    Simulator::Stop(MilliSeconds(420));
+    Simulator::Run();
+    Simulator::Destroy();
+}

@@ -1,0 +1,15 @@
+domain,generator,cells,loss_cells,best_S0,magnitude_primary_common,qualified_primary_common,qualified_frontier_primary_common,magnitude_including_reforms,qualified_including_reforms,qualified_frontier_including_reforms,magnitude_S1,qualified_S1,qualified_frontier_S1,magnitude_S2,qualified_S2,qualified_frontier_S2,magnitude_S3,qualified_S3,qualified_frontier_S3,magnitude_S4,qualified_S4,qualified_frontier_S4,magnitude_RC0,qualified_RC0,qualified_frontier_RC0,magnitude_RC2,qualified_RC2,qualified_frontier_RC2,magnitude_RG,qualified_RG,qualified_frontier_RG
+configured,all,192,46,0,14,12,18,14,12,18,0,0,0,2,2,6,2,2,6,12,10,16,2,2,0,2,2,6,0,0,0
+configured,G1,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+configured,G2,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+configured,G3,48,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,0,0,0
+configured,G4,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+configured,G5,16,10,0,2,2,2,2,2,2,0,0,0,2,2,2,2,2,2,0,0,0,0,0,0,2,2,2,0,0,0
+configured,G6,48,16,0,12,10,16,12,10,16,0,0,0,0,0,4,0,0,4,12,10,16,0,0,0,0,0,4,0,0,0
+tuned,all,48,12,0,4,2,4,4,2,4,0,0,0,0,0,1,0,0,1,4,2,4,0,0,0,0,0,1,0,0,0
+tuned,G1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+tuned,G2,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+tuned,G3,12,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+tuned,G4,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+tuned,G5,4,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+tuned,G6,12,4,0,4,2,4,4,2,4,0,0,0,0,0,1,0,0,1,4,2,4,0,0,0,0,0,1,0,0,0

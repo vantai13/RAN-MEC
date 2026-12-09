@@ -1,0 +1,1253 @@
+{
+  "verdict": "STOP",
+  "design_mode": "exploratory_audit_of_exposed_panels",
+  "splits": [
+    {
+      "split": "2/2",
+      "bytes": 56,
+      "rows": 672,
+      "compliant": 540,
+      "noncompliant": 132,
+      "methods": {
+        "dp": {
+          "true": 0,
+          "false": 0,
+          "mean_bound": 20.833333333333332,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "edge": {
+          "true": 0,
+          "false": 0,
+          "mean_bound": 20.833333333333332,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "ran": {
+          "true": 0,
+          "false": 0,
+          "mean_bound": 15.770833333333334,
+          "mean_reduction_packets": 5.0625,
+          "bound_reduced": 616
+        },
+        "joint": {
+          "true": 0,
+          "false": 0,
+          "mean_bound": 15.770833333333334,
+          "mean_reduction_packets": 5.0625,
+          "bound_reduced": 616
+        },
+        "full": {
+          "true": 520,
+          "false": 0,
+          "mean_bound": 1.3199404761904763,
+          "mean_reduction_packets": 19.513392857142858,
+          "bound_reduced": 672
+        }
+      },
+      "joint_gain": 0,
+      "joint_gain_pp": 0.0,
+      "edge_gain": 0,
+      "ran_gain": 0,
+      "one_side_union_gain": 0,
+      "joint_only_over_union": 0,
+      "full_gap_recovery": 0.0,
+      "cut_pairs": 8064,
+      "decoded_pairs": 7728
+    },
+    {
+      "split": "3/2",
+      "bytes": 60,
+      "rows": 672,
+      "compliant": 540,
+      "noncompliant": 132,
+      "methods": {
+        "dp": {
+          "true": 31,
+          "false": 0,
+          "mean_bound": 19.446428571428573,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "edge": {
+          "true": 38,
+          "false": 0,
+          "mean_bound": 18.883928571428573,
+          "mean_reduction_packets": 0.5625,
+          "bound_reduced": 130
+        },
+        "ran": {
+          "true": 31,
+          "false": 0,
+          "mean_bound": 12.782738095238095,
+          "mean_reduction_packets": 6.663690476190476,
+          "bound_reduced": 588
+        },
+        "joint": {
+          "true": 38,
+          "false": 0,
+          "mean_bound": 12.549107142857142,
+          "mean_reduction_packets": 6.897321428571429,
+          "bound_reduced": 602
+        },
+        "full": {
+          "true": 520,
+          "false": 0,
+          "mean_bound": 1.3199404761904763,
+          "mean_reduction_packets": 18.126488095238095,
+          "bound_reduced": 658
+        }
+      },
+      "joint_gain": 7,
+      "joint_gain_pp": 1.2962962962962963,
+      "edge_gain": 7,
+      "ran_gain": 0,
+      "one_side_union_gain": 7,
+      "joint_only_over_union": 0,
+      "full_gap_recovery": 0.014314928425357873,
+      "cut_pairs": 72576,
+      "decoded_pairs": 69552
+    },
+    {
+      "split": "2/3",
+      "bytes": 60,
+      "rows": 672,
+      "compliant": 540,
+      "noncompliant": 132,
+      "methods": {
+        "dp": {
+          "true": 336,
+          "false": 0,
+          "mean_bound": 4.291666666666667,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "edge": {
+          "true": 336,
+          "false": 0,
+          "mean_bound": 4.291666666666667,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "ran": {
+          "true": 336,
+          "false": 0,
+          "mean_bound": 4.291666666666667,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "joint": {
+          "true": 336,
+          "false": 0,
+          "mean_bound": 4.291666666666667,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "full": {
+          "true": 520,
+          "false": 0,
+          "mean_bound": 1.3199404761904763,
+          "mean_reduction_packets": 2.9717261904761907,
+          "bound_reduced": 349
+        }
+      },
+      "joint_gain": 0,
+      "joint_gain_pp": 0.0,
+      "edge_gain": 0,
+      "ran_gain": 0,
+      "one_side_union_gain": 0,
+      "joint_only_over_union": 0,
+      "full_gap_recovery": 0.0,
+      "cut_pairs": 44352,
+      "decoded_pairs": 27888
+    },
+    {
+      "split": "4/2",
+      "bytes": 64,
+      "rows": 672,
+      "compliant": 540,
+      "noncompliant": 132,
+      "methods": {
+        "dp": {
+          "true": 40,
+          "false": 0,
+          "mean_bound": 18.142857142857142,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "edge": {
+          "true": 40,
+          "false": 0,
+          "mean_bound": 18.142857142857142,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "ran": {
+          "true": 40,
+          "false": 0,
+          "mean_bound": 12.068452380952381,
+          "mean_reduction_packets": 6.074404761904762,
+          "bound_reduced": 566
+        },
+        "joint": {
+          "true": 40,
+          "false": 0,
+          "mean_bound": 12.068452380952381,
+          "mean_reduction_packets": 6.074404761904762,
+          "bound_reduced": 566
+        },
+        "full": {
+          "true": 520,
+          "false": 0,
+          "mean_bound": 1.3199404761904763,
+          "mean_reduction_packets": 16.822916666666668,
+          "bound_reduced": 652
+        }
+      },
+      "joint_gain": 0,
+      "joint_gain_pp": 0.0,
+      "edge_gain": 0,
+      "ran_gain": 0,
+      "one_side_union_gain": 0,
+      "joint_only_over_union": 0,
+      "full_gap_recovery": 0.0,
+      "cut_pairs": 290304,
+      "decoded_pairs": 166152
+    },
+    {
+      "split": "3/3",
+      "bytes": 64,
+      "rows": 672,
+      "compliant": 540,
+      "noncompliant": 132,
+      "methods": {
+        "dp": {
+          "true": 450,
+          "false": 0,
+          "mean_bound": 2.8363095238095237,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "edge": {
+          "true": 450,
+          "false": 0,
+          "mean_bound": 2.8080357142857144,
+          "mean_reduction_packets": 0.028273809523809524,
+          "bound_reduced": 17
+        },
+        "ran": {
+          "true": 450,
+          "false": 0,
+          "mean_bound": 2.8363095238095237,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "joint": {
+          "true": 450,
+          "false": 0,
+          "mean_bound": 2.8080357142857144,
+          "mean_reduction_packets": 0.028273809523809524,
+          "bound_reduced": 17
+        },
+        "full": {
+          "true": 520,
+          "false": 0,
+          "mean_bound": 1.3199404761904763,
+          "mean_reduction_packets": 1.5163690476190477,
+          "bound_reduced": 234
+        }
+      },
+      "joint_gain": 0,
+      "joint_gain_pp": 0.0,
+      "edge_gain": 0,
+      "ran_gain": 0,
+      "one_side_union_gain": 0,
+      "joint_only_over_union": 0,
+      "full_gap_recovery": 0.0,
+      "cut_pairs": 399168,
+      "decoded_pairs": 250992
+    },
+    {
+      "split": "2/4",
+      "bytes": 64,
+      "rows": 672,
+      "compliant": 540,
+      "noncompliant": 132,
+      "methods": {
+        "dp": {
+          "true": 476,
+          "false": 0,
+          "mean_bound": 2.4583333333333335,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "edge": {
+          "true": 476,
+          "false": 0,
+          "mean_bound": 2.4583333333333335,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "ran": {
+          "true": 476,
+          "false": 0,
+          "mean_bound": 2.4583333333333335,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "joint": {
+          "true": 476,
+          "false": 0,
+          "mean_bound": 2.4583333333333335,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "full": {
+          "true": 520,
+          "false": 0,
+          "mean_bound": 1.3199404761904763,
+          "mean_reduction_packets": 1.1383928571428572,
+          "bound_reduced": 293
+        }
+      },
+      "joint_gain": 0,
+      "joint_gain_pp": 0.0,
+      "edge_gain": 0,
+      "ran_gain": 0,
+      "one_side_union_gain": 0,
+      "joint_only_over_union": 0,
+      "full_gap_recovery": 0.0,
+      "cut_pairs": 147840,
+      "decoded_pairs": 34608
+    },
+    {
+      "split": "4/3",
+      "bytes": 68,
+      "rows": 672,
+      "compliant": 540,
+      "noncompliant": 132,
+      "methods": {
+        "dp": {
+          "true": 476,
+          "false": 0,
+          "mean_bound": 2.494047619047619,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "edge": {
+          "true": 476,
+          "false": 0,
+          "mean_bound": 2.494047619047619,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "ran": {
+          "true": 476,
+          "false": 0,
+          "mean_bound": 2.494047619047619,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "joint": {
+          "true": 476,
+          "false": 0,
+          "mean_bound": 2.494047619047619,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "full": {
+          "true": 520,
+          "false": 0,
+          "mean_bound": 1.3199404761904763,
+          "mean_reduction_packets": 1.1741071428571428,
+          "bound_reduced": 204
+        }
+      },
+      "joint_gain": 0,
+      "joint_gain_pp": 0.0,
+      "edge_gain": 0,
+      "ran_gain": 0,
+      "one_side_union_gain": 0,
+      "joint_only_over_union": 0,
+      "full_gap_recovery": 0.0,
+      "cut_pairs": 1596672,
+      "decoded_pairs": 599592
+    },
+    {
+      "split": "3/4",
+      "bytes": 68,
+      "rows": 672,
+      "compliant": 540,
+      "noncompliant": 132,
+      "methods": {
+        "dp": {
+          "true": 506,
+          "false": 0,
+          "mean_bound": 1.4985119047619047,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "edge": {
+          "true": 516,
+          "false": 0,
+          "mean_bound": 1.4613095238095237,
+          "mean_reduction_packets": 0.03720238095238095,
+          "bound_reduced": 25
+        },
+        "ran": {
+          "true": 506,
+          "false": 0,
+          "mean_bound": 1.4985119047619047,
+          "mean_reduction_packets": 0,
+          "bound_reduced": 0
+        },
+        "joint": {
+          "true": 516,
+          "false": 0,
+          "mean_bound": 1.4613095238095237,
+          "mean_reduction_packets": 0.03720238095238095,
+          "bound_reduced": 25
+        },
+        "full": {
+          "true": 520,
+          "false": 0,
+          "mean_bound": 1.3199404761904763,
+          "mean_reduction_packets": 0.17857142857142858,
+          "bound_reduced": 85
+        }
+      },
+      "joint_gain": 10,
+      "joint_gain_pp": 1.8518518518518519,
+      "edge_gain": 10,
+      "ran_gain": 0,
+      "one_side_union_gain": 10,
+      "joint_only_over_union": 0,
+      "full_gap_recovery": 0.7142857142857143,
+      "cut_pairs": 1330560,
+      "decoded_pairs": 311472
+    }
+  ],
+  "best_fixed": [
+    {
+      "bytes": 56,
+      "split": "2/2",
+      "dp": 0,
+      "joint_same_split": 0,
+      "best_joint": 0,
+      "same_full": 520
+    },
+    {
+      "bytes": 60,
+      "split": "2/3",
+      "dp": 336,
+      "joint_same_split": 336,
+      "best_joint": 336,
+      "same_full": 520
+    },
+    {
+      "bytes": 64,
+      "split": "2/4",
+      "dp": 476,
+      "joint_same_split": 476,
+      "best_joint": 476,
+      "same_full": 520
+    },
+    {
+      "bytes": 68,
+      "split": "3/4",
+      "dp": 506,
+      "joint_same_split": 516,
+      "best_joint": 516,
+      "same_full": 520
+    }
+  ],
+  "frontier": [
+    {
+      "panel": "P1",
+      "deadline": "all",
+      "budget": 52,
+      "kind": "balanced",
+      "spent": 52,
+      "split": "2/1",
+      "compliant": 540,
+      "noncompliant": 132,
+      "true": 0,
+      "false": 0,
+      "full": 520
+    },
+    {
+      "panel": "P1",
+      "deadline": "all",
+      "budget": 56,
+      "kind": "balanced",
+      "spent": 56,
+      "split": "2/2",
+      "compliant": 540,
+      "noncompliant": 132,
+      "true": 0,
+      "false": 0,
+      "full": 520
+    },
+    {
+      "panel": "P1",
+      "deadline": "all",
+      "budget": 60,
+      "kind": "balanced",
+      "spent": 60,
+      "split": "3/2",
+      "compliant": 540,
+      "noncompliant": 132,
+      "true": 31,
+      "false": 0,
+      "full": 520
+    },
+    {
+      "panel": "P1",
+      "deadline": "all",
+      "budget": 64,
+      "kind": "balanced",
+      "spent": 64,
+      "split": "3/3",
+      "compliant": 540,
+      "noncompliant": 132,
+      "true": 450,
+      "false": 0,
+      "full": 520
+    },
+    {
+      "panel": "P1",
+      "deadline": "all",
+      "budget": 68,
+      "kind": "balanced",
+      "spent": 68,
+      "split": "4/3",
+      "compliant": 540,
+      "noncompliant": 132,
+      "true": 476,
+      "false": 0,
+      "full": 520
+    },
+    {
+      "panel": "P1",
+      "deadline": "all",
+      "budget": 72,
+      "kind": "balanced",
+      "spent": 72,
+      "split": "4/4",
+      "compliant": 540,
+      "noncompliant": 132,
+      "true": 520,
+      "false": 0,
+      "full": 520
+    },
+    {
+      "panel": "P1",
+      "deadline": "all",
+      "budget": 80,
+      "kind": "balanced",
+      "spent": 80,
+      "split": "5/5",
+      "compliant": 540,
+      "noncompliant": 132,
+      "true": 520,
+      "false": 0,
+      "full": 520
+    },
+    {
+      "panel": "P1",
+      "deadline": "all",
+      "budget": 96,
+      "kind": "balanced",
+      "spent": 96,
+      "split": "7/7",
+      "compliant": 540,
+      "noncompliant": 132,
+      "true": 520,
+      "false": 0,
+      "full": 520
+    },
+    {
+      "panel": "P1",
+      "deadline": "all",
+      "budget": 128,
+      "kind": "balanced",
+      "spent": 128,
+      "split": "11/11",
+      "compliant": 540,
+      "noncompliant": 132,
+      "true": 520,
+      "false": 0,
+      "full": 520
+    },
+    {
+      "panel": "P1",
+      "deadline": "all",
+      "budget": 256,
+      "kind": "balanced",
+      "spent": 136,
+      "split": "11/13",
+      "compliant": 540,
+      "noncompliant": 132,
+      "true": 520,
+      "false": 0,
+      "full": 520
+    },
+    {
+      "panel": "P1",
+      "deadline": "all",
+      "budget": 512,
+      "kind": "balanced",
+      "spent": 136,
+      "split": "11/13",
+      "compliant": 540,
+      "noncompliant": 132,
+      "true": 520,
+      "false": 0,
+      "full": 520
+    },
+    {
+      "panel": "larger",
+      "deadline": 4,
+      "budget": 52,
+      "kind": "balanced",
+      "spent": 52,
+      "split": "2/1",
+      "compliant": 391,
+      "noncompliant": 257,
+      "true": 79,
+      "false": 0,
+      "full": 279
+    },
+    {
+      "panel": "larger",
+      "deadline": 8,
+      "budget": 52,
+      "kind": "balanced",
+      "spent": 52,
+      "split": "2/1",
+      "compliant": 550,
+      "noncompliant": 98,
+      "true": 153,
+      "false": 0,
+      "full": 488
+    },
+    {
+      "panel": "larger",
+      "deadline": 12,
+      "budget": 52,
+      "kind": "balanced",
+      "spent": 52,
+      "split": "2/1",
+      "compliant": 624,
+      "noncompliant": 24,
+      "true": 203,
+      "false": 0,
+      "full": 591
+    },
+    {
+      "panel": "larger",
+      "deadline": 4,
+      "budget": 56,
+      "kind": "balanced",
+      "spent": 56,
+      "split": "2/2",
+      "compliant": 391,
+      "noncompliant": 257,
+      "true": 85,
+      "false": 0,
+      "full": 279
+    },
+    {
+      "panel": "larger",
+      "deadline": 8,
+      "budget": 56,
+      "kind": "balanced",
+      "spent": 56,
+      "split": "2/2",
+      "compliant": 550,
+      "noncompliant": 98,
+      "true": 180,
+      "false": 0,
+      "full": 488
+    },
+    {
+      "panel": "larger",
+      "deadline": 12,
+      "budget": 56,
+      "kind": "balanced",
+      "spent": 56,
+      "split": "2/2",
+      "compliant": 624,
+      "noncompliant": 24,
+      "true": 293,
+      "false": 0,
+      "full": 591
+    },
+    {
+      "panel": "larger",
+      "deadline": 4,
+      "budget": 60,
+      "kind": "balanced",
+      "spent": 60,
+      "split": "3/2",
+      "compliant": 391,
+      "noncompliant": 257,
+      "true": 85,
+      "false": 0,
+      "full": 279
+    },
+    {
+      "panel": "larger",
+      "deadline": 8,
+      "budget": 60,
+      "kind": "balanced",
+      "spent": 60,
+      "split": "3/2",
+      "compliant": 550,
+      "noncompliant": 98,
+      "true": 181,
+      "false": 0,
+      "full": 488
+    },
+    {
+      "panel": "larger",
+      "deadline": 12,
+      "budget": 60,
+      "kind": "balanced",
+      "spent": 60,
+      "split": "3/2",
+      "compliant": 624,
+      "noncompliant": 24,
+      "true": 294,
+      "false": 0,
+      "full": 591
+    },
+    {
+      "panel": "larger",
+      "deadline": 4,
+      "budget": 64,
+      "kind": "balanced",
+      "spent": 64,
+      "split": "3/3",
+      "compliant": 391,
+      "noncompliant": 257,
+      "true": 118,
+      "false": 0,
+      "full": 279
+    },
+    {
+      "panel": "larger",
+      "deadline": 8,
+      "budget": 64,
+      "kind": "balanced",
+      "spent": 64,
+      "split": "3/3",
+      "compliant": 550,
+      "noncompliant": 98,
+      "true": 281,
+      "false": 0,
+      "full": 488
+    },
+    {
+      "panel": "larger",
+      "deadline": 12,
+      "budget": 64,
+      "kind": "balanced",
+      "spent": 64,
+      "split": "3/3",
+      "compliant": 624,
+      "noncompliant": 24,
+      "true": 443,
+      "false": 0,
+      "full": 591
+    },
+    {
+      "panel": "larger",
+      "deadline": 4,
+      "budget": 68,
+      "kind": "balanced",
+      "spent": 68,
+      "split": "4/3",
+      "compliant": 391,
+      "noncompliant": 257,
+      "true": 118,
+      "false": 0,
+      "full": 279
+    },
+    {
+      "panel": "larger",
+      "deadline": 8,
+      "budget": 68,
+      "kind": "balanced",
+      "spent": 68,
+      "split": "4/3",
+      "compliant": 550,
+      "noncompliant": 98,
+      "true": 286,
+      "false": 0,
+      "full": 488
+    },
+    {
+      "panel": "larger",
+      "deadline": 12,
+      "budget": 68,
+      "kind": "balanced",
+      "spent": 68,
+      "split": "4/3",
+      "compliant": 624,
+      "noncompliant": 24,
+      "true": 447,
+      "false": 0,
+      "full": 591
+    },
+    {
+      "panel": "larger",
+      "deadline": 4,
+      "budget": 72,
+      "kind": "balanced",
+      "spent": 72,
+      "split": "4/4",
+      "compliant": 391,
+      "noncompliant": 257,
+      "true": 133,
+      "false": 0,
+      "full": 279
+    },
+    {
+      "panel": "larger",
+      "deadline": 8,
+      "budget": 72,
+      "kind": "balanced",
+      "spent": 72,
+      "split": "4/4",
+      "compliant": 550,
+      "noncompliant": 98,
+      "true": 328,
+      "false": 0,
+      "full": 488
+    },
+    {
+      "panel": "larger",
+      "deadline": 12,
+      "budget": 72,
+      "kind": "balanced",
+      "spent": 72,
+      "split": "4/4",
+      "compliant": 624,
+      "noncompliant": 24,
+      "true": 479,
+      "false": 0,
+      "full": 591
+    },
+    {
+      "panel": "larger",
+      "deadline": 4,
+      "budget": 80,
+      "kind": "balanced",
+      "spent": 80,
+      "split": "5/5",
+      "compliant": 391,
+      "noncompliant": 257,
+      "true": 146,
+      "false": 0,
+      "full": 279
+    },
+    {
+      "panel": "larger",
+      "deadline": 8,
+      "budget": 80,
+      "kind": "balanced",
+      "spent": 80,
+      "split": "5/5",
+      "compliant": 550,
+      "noncompliant": 98,
+      "true": 358,
+      "false": 0,
+      "full": 488
+    },
+    {
+      "panel": "larger",
+      "deadline": 12,
+      "budget": 80,
+      "kind": "balanced",
+      "spent": 80,
+      "split": "5/5",
+      "compliant": 624,
+      "noncompliant": 24,
+      "true": 497,
+      "false": 0,
+      "full": 591
+    },
+    {
+      "panel": "larger",
+      "deadline": 4,
+      "budget": 96,
+      "kind": "balanced",
+      "spent": 96,
+      "split": "7/7",
+      "compliant": 391,
+      "noncompliant": 257,
+      "true": 163,
+      "false": 0,
+      "full": 279
+    },
+    {
+      "panel": "larger",
+      "deadline": 8,
+      "budget": 96,
+      "kind": "balanced",
+      "spent": 96,
+      "split": "7/7",
+      "compliant": 550,
+      "noncompliant": 98,
+      "true": 377,
+      "false": 0,
+      "full": 488
+    },
+    {
+      "panel": "larger",
+      "deadline": 12,
+      "budget": 96,
+      "kind": "balanced",
+      "spent": 96,
+      "split": "7/7",
+      "compliant": 624,
+      "noncompliant": 24,
+      "true": 512,
+      "false": 0,
+      "full": 591
+    },
+    {
+      "panel": "larger",
+      "deadline": 4,
+      "budget": 128,
+      "kind": "balanced",
+      "spent": 128,
+      "split": "11/11",
+      "compliant": 391,
+      "noncompliant": 257,
+      "true": 190,
+      "false": 0,
+      "full": 279
+    },
+    {
+      "panel": "larger",
+      "deadline": 8,
+      "budget": 128,
+      "kind": "balanced",
+      "spent": 128,
+      "split": "11/11",
+      "compliant": 550,
+      "noncompliant": 98,
+      "true": 409,
+      "false": 0,
+      "full": 488
+    },
+    {
+      "panel": "larger",
+      "deadline": 12,
+      "budget": 128,
+      "kind": "balanced",
+      "spent": 128,
+      "split": "11/11",
+      "compliant": 624,
+      "noncompliant": 24,
+      "true": 538,
+      "false": 0,
+      "full": 591
+    },
+    {
+      "panel": "larger",
+      "deadline": 4,
+      "budget": 256,
+      "kind": "balanced",
+      "spent": 256,
+      "split": "27/27",
+      "compliant": 391,
+      "noncompliant": 257,
+      "true": 262,
+      "false": 0,
+      "full": 279
+    },
+    {
+      "panel": "larger",
+      "deadline": 8,
+      "budget": 256,
+      "kind": "balanced",
+      "spent": 256,
+      "split": "27/27",
+      "compliant": 550,
+      "noncompliant": 98,
+      "true": 476,
+      "false": 0,
+      "full": 488
+    },
+    {
+      "panel": "larger",
+      "deadline": 12,
+      "budget": 256,
+      "kind": "balanced",
+      "spent": 256,
+      "split": "27/27",
+      "compliant": 624,
+      "noncompliant": 24,
+      "true": 582,
+      "false": 0,
+      "full": 591
+    },
+    {
+      "panel": "larger",
+      "deadline": 4,
+      "budget": 512,
+      "kind": "balanced",
+      "spent": 476,
+      "split": "49/60",
+      "compliant": 391,
+      "noncompliant": 257,
+      "true": 279,
+      "false": 0,
+      "full": 279
+    },
+    {
+      "panel": "larger",
+      "deadline": 8,
+      "budget": 512,
+      "kind": "balanced",
+      "spent": 476,
+      "split": "49/60",
+      "compliant": 550,
+      "noncompliant": 98,
+      "true": 488,
+      "false": 0,
+      "full": 488
+    },
+    {
+      "panel": "larger",
+      "deadline": 12,
+      "budget": 512,
+      "kind": "balanced",
+      "spent": 476,
+      "split": "49/60",
+      "compliant": 624,
+      "noncompliant": 24,
+      "true": 591,
+      "false": 0,
+      "full": 591
+    },
+    {
+      "panel": "larger",
+      "deadline": 4,
+      "budget": 64,
+      "kind": "frozen_2_4",
+      "spent": 64,
+      "split": "2/4",
+      "compliant": 391,
+      "noncompliant": 257,
+      "true": 132,
+      "false": 0,
+      "full": 279
+    },
+    {
+      "panel": "larger",
+      "deadline": 8,
+      "budget": 64,
+      "kind": "frozen_2_4",
+      "spent": 64,
+      "split": "2/4",
+      "compliant": 550,
+      "noncompliant": 98,
+      "true": 322,
+      "false": 0,
+      "full": 488
+    },
+    {
+      "panel": "larger",
+      "deadline": 12,
+      "budget": 64,
+      "kind": "frozen_2_4",
+      "spent": 64,
+      "split": "2/4",
+      "compliant": 624,
+      "noncompliant": 24,
+      "true": 469,
+      "false": 0,
+      "full": 591
+    }
+  ],
+  "denominator": {
+    "contracts": 1800,
+    "exact_ratio": 1090,
+    "exact_count": 1089,
+    "full_certificate": 1089,
+    "denominator_only_loss": 1,
+    "bound_only_loss": 0
+  },
+  "denominator_by_n_min": [
+    {
+      "n_min": 10,
+      "contracts": 360,
+      "exact_ratio": 216,
+      "exact_count": 215,
+      "full_certificate": 215,
+      "denominator_only_loss": 1,
+      "bound_only_loss": 0
+    },
+    {
+      "n_min": 20,
+      "contracts": 360,
+      "exact_ratio": 216,
+      "exact_count": 216,
+      "full_certificate": 216,
+      "denominator_only_loss": 0,
+      "bound_only_loss": 0
+    },
+    {
+      "n_min": 30,
+      "contracts": 360,
+      "exact_ratio": 216,
+      "exact_count": 216,
+      "full_certificate": 216,
+      "denominator_only_loss": 0,
+      "bound_only_loss": 0
+    },
+    {
+      "n_min": 39,
+      "contracts": 360,
+      "exact_ratio": 216,
+      "exact_count": 216,
+      "full_certificate": 216,
+      "denominator_only_loss": 0,
+      "bound_only_loss": 0
+    },
+    {
+      "n_min": 40,
+      "contracts": 360,
+      "exact_ratio": 226,
+      "exact_count": 226,
+      "full_certificate": 226,
+      "denominator_only_loss": 0,
+      "bound_only_loss": 0
+    }
+  ],
+  "denominator_witness": {
+    "id": 1675,
+    "peak": [
+      40,
+      6,
+      8,
+      6
+    ],
+    "rate": 12,
+    "burst": 24,
+    "n_min": 10,
+    "floor_pattern": "dip_recovery",
+    "floor": [
+      15,
+      7,
+      18,
+      18,
+      15,
+      15
+    ],
+    "deadline": 3,
+    "backlog": 2,
+    "clock_radius": 1,
+    "feasible_min": 10,
+    "feasible_max": 56,
+    "traces": 15633,
+    "worst_count": 1,
+    "worst_ratio": [
+      1,
+      36
+    ],
+    "full_bound": 1,
+    "exact_ratio_approve": true,
+    "count_approve": false,
+    "bound_approve": false,
+    "count_witness": {
+      "arrivals": [
+        36,
+        0,
+        0,
+        0
+      ],
+      "offset": 1,
+      "n": 36,
+      "misses": 1
+    },
+    "ratio_witness": {
+      "arrivals": [
+        36,
+        0,
+        0,
+        0
+      ],
+      "offset": 1,
+      "n": 36,
+      "misses": 1
+    },
+    "maxima_by_volume": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  "primary_rescued_ids": [],
+  "primary_rescued_worst_offset_set_changes": 0,
+  "primary_rescued_same_first_offset_partition_changes": 0,
+  "critical_slot_refinements": {
+    "checked": 1344,
+    "reduced": 377,
+    "max_reduction_packets": 4
+  },
+  "cut_pairs": 3889536,
+  "decoded_pairs": 1467984
+}

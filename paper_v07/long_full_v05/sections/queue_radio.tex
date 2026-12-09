@@ -1,0 +1,27 @@
+\subsection{Native LTE queue measurements}
+\label{subsec:native_lte}
+
+We instrument a separate ns-3 LTE experiment to measure where service is observed inside the radio path. The setup uses one base station, two user devices, and two edge replicas. The regular panel crosses round-robin and proportional-fair schedulers, three distances, two offered loads, two competing traffic profiles, and two repetitions. At $336$~ms the sender redirects new traffic to the destination replica. The deadline begins when a tagged packet enters the downlink radio link control (RLC) queue at the base station and ends when it is reassembled by RLC at the user device. We log queue ingress, fragments submitted to the MAC layer, receiver reassembly, transmit-buffer reports, and the transport block size of each grant. Byte tags identify the original packet across fragments. The regular configurations have matched high-load probes. Eight paired runs without the taps reproduce the sender, receiver, and grant traces of the instrumented runs.
+
+The 48 regular runs contain 5{,}664 eligible packets. A total of 1{,}835 are submitted to MAC across multiple slots, and all reassemble in a later slot than their last submission. The median time from last submission to reassembly is 3.0~ms. At the start of the arrival window, 61 packets still have bytes queued at the base station and 109 additional packets are awaiting reassembly after leaving that queue. A bound based only on transmit backlog omits this in-flight work when the endpoint is receiver reassembly. The 68-slot target grant vector changes in 24 of 48 regular and saturated pairings. Thus increasing the offered load can change the observed resources of the protected bearer.
+
+\begin{table}[t]
+\caption{Retrospective decisions using MAC grants as packet capacity at the RLC boundary.}
+\label{tab:native_mac}
+\centering\footnotesize
+\begin{tabular}{@{}rrr@{}}
+\hline
+Deadline (ms) & Compliant approved & Noncompliant approved \\
+\hline
+8 & 0/0 & 14/48 \\
+12 & 21/21 & 2/27 \\
+20 & 23/23 & 1/25 \\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:native_mac} gives a diagnostic using the realized arrivals and MAC grant sizes divided by the size of one 530-byte packet entering RLC, rounded down. Interpreting those counts as slotwise service leads to false approvals at each tested deadline. Replaying with observed reassembly counts reproduces the labels on these same traces. Reassembly counts are departures from the realized workload and by themselves do not identify available capacity when the queue runs empty or the workload changes. Shifting the grant proxy by the measured median latency and including in-flight work in the starting count still yields 12, two, and one false approvals at the three deadlines. Accounting for the recorded RLC header sizes leaves those decisions unchanged. The native experiment therefore identifies the service boundary and its measurement requirements. A queue-level service floor used before the cutover requires an additional guarantee on scheduler and completion behavior.
+
+\subsubsection{Controlled completion replay}
+
+A separate packet replay in the ns-3 event simulator implements the FIFO with an explicit service opportunity in every slot. We use the same 600 synthetic episodes from Section~\ref{subsec:block_results}, queue packet identifiers, and measure their completion events for the three deadlines. All 1{,}800 episode-by-deadline labels match the analytical evaluation across 253{,}200 eligible packets. In 6{,}337 slots the queue is empty, no packets arrive, and the service opportunity is positive. These slots show the difference between declared capacity and observed departures directly. With the corresponding 64-byte messages, the replay labels give the same 212 correct approvals for the slot floor and zero for either block description at 8~ms. This checks the implementation on common inputs with known capacity. The radio observations above use the native LTE protocol stack and its measured event times.

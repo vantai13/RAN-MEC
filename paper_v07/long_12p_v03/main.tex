@@ -1,0 +1,37 @@
+\documentclass[journal]{IEEEtran}
+\input{Definition.tex}
+\raggedbottom
+
+\begin{document}
+
+\title{\huge The Value of Cross-Domain Information for Deadline Certification of Edge Cutovers}
+\author{Tai~Van~Doan and Dang~Van~Huynh,~\IEEEmembership{Member,~IEEE}%
+\thanks{T. V. Doan and D. V. Huynh are with the Faculty of Computer Networks and Communications, University of Information Technology, Vietnam National University Ho Chi Minh City, Ho Chi Minh City, Vietnam (e-mails: email-redacted, email-redacted).}}
+\maketitle
+
+\begin{abstract}
+Redirecting new sessions to an edge replica can align a traffic burst with a reduction in downlink service. We study which arrival and service information helps certify such a cutover under a common message budget. We derive a bound on the number of late packets from interval arrival limits, a service floor, the initial backlog, and uncertainty in the clock offset. An exact robust reference separates losses from the input contract, the bound, and the encoding. Of 540 compliant episodes in a controlled queue evaluation, the full-input certificate approves 520, and symmetric encoding at 64 bytes approves 450. In a matched comparison from a finer starting encoding, changing only the timing of the burst can reverse which domain's additional record enables approval. A larger queue evaluation compares approval coverage at common budgets. In Long-Term Evolution simulations, the calibrated 1-ms payload reserve is zero at the socket boundary in the reference setting. Coarser reserves retain payload but can leave service before a deadline inside a block unresolved.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Admission control, edge computing, network digital twin, service envelopes.
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+% Queue the two-column system figure before the model text so it can appear on the same page.
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/system_v03.pdf}
+\caption{Packet flow into the protected downlink queue (a) and exchange of the arrival and service contracts before the cutover (b).}
+\label{fig:system}
+\end{figure*}
+\input{sections/model}
+\input{sections/method}
+\input{sections/settings}
+\input{sections/evaluation}
+\input{sections/conclusion}
+\input{sections/appendices}
+
+\bibliographystyle{IEEEtran}
+\bibliography{IEEEabrv,ref}
+\end{document}

@@ -1,0 +1,7 @@
+**R1A · REFORM.** Đã hoàn tất 1.080 cấu hình upstream, 539 cấu hình kiểm tra cơ chế và 15 cấu hình slot, mỗi cấu hình dùng 10 seed train và 10 seed test. Bộ regression cuối đạt **89/89 test**. [Log kiểm thử](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_p3_loop/R1A_commit/results/r1a_tests_final.log)
+
+- **Slot, miền có neo nguồn:** đạt ngưỡng ở **1/3 loss cell tại W = 100 ms** và **0/2 tại W = 200 ms**. Ca duy nhất đạt ngưỡng giảm loss từ 0,5 xuống 0 frame/cutover, nhưng gain bằng 0 khi chấm cùng tập frame từ trigger.
+- **Ca 10 MB, 1 Gb/s:** M4 giảm loss từ **8,5 xuống 7,8 frame/cutover** so với B1, tương đương **8,2%**, với CI 95% từ −0,2 đến 1,5. Trên cửa sổ chung tính đủ thời gian chờ, B2 đạt **8,9** so với **9,0** của M4. M4 dùng thêm 8 ms overlap.
+- **Ca stress 200 MB, 25 Gb/s:** M4 giảm loss từ **6,9 xuống 6,0 frame/cutover** so với B1. Gain **13,0%** có CI 95% từ 0,7 đến 1,0 frame/cutover, dưới ngưỡng tương đối 20%.
+
+Kết quả ủng hộ việc kiểm tra tiếp fallback với baseline có cùng ngân sách overlap. Grid đầy đủ **139.968 cấu hình** còn chờ chạy GCP. [Báo cáo và lệnh tái lập](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_p3_loop/R1A_commit/REPORT.md) · [Bảng kết quả slot](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_p3_loop/R1A_commit/results/slot_combined/regions.csv) · [Mã mô hình](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_p3_loop/R1A_commit/code/p3m/migration.py) · [Kế hoạch GCP](/home/vantai/brainstorm_idea/r2/reports/2026-12-08_p3_loop/R1A_commit/RUNPLAN.md)

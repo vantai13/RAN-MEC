@@ -1,0 +1,37 @@
+\documentclass[journal]{IEEEtran}
+\input{Definition.tex}
+\raggedbottom
+
+\begin{document}
+
+\title{\huge The Value of Cross-Domain Information for Deadline Certification of Edge Cutovers}
+\author{Tai~Van~Doan and Dang~Van~Huynh,~\IEEEmembership{Member,~IEEE}%
+\thanks{T. V. Doan and D. V. Huynh are with the Faculty of Computer Networks and Communications, University of Information Technology, Vietnam National University Ho Chi Minh City, Ho Chi Minh City, Vietnam (e-mails: email-redacted, email-redacted).}}
+\maketitle
+
+\begin{abstract}
+A planned edge cutover can concentrate packet arrivals while downlink service falls. We study which information about these two processes helps certify a cutover under a common message budget. A finite-window certificate bounds the number of late packets from interval arrival limits, available service, initial backlog, and clock uncertainty. An exact robust reference separates the coverage losses due to contracts, the count bound, and encoding. At 64 bytes, exhaustive choice of segment boundaries adds no approvals to the tested fixed splits in a controlled queue evaluation. Changing only burst timing can reverse which domain's additional record enables approval, and evaluations with different service recovery profiles show that this decision reversal is sensitive to the profiles. We derive service floors for deadlines inside a block using block reserves and slot capacity caps. In a calibrated queue evaluation at 96 bytes and 8~ms, adding a charged cap increases approvals from zero to 210 of 490 compliant episodes, compared with 260 using a slot floor. A native Long-Term Evolution (LTE) audit identifies fragmentation and in-flight backlog between transmit and reassembly, and shows where grant-based packet counts can mislabel cutovers. The results locate the loss of coverage at the information and measurement boundaries of the verifier.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Admission control, edge computing, network digital twin, service envelopes.
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+% Queue the two-column system figure before the model text so it can appear on the same page.
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/system_v04.pdf}
+\caption{Packet flow into the protected downlink queue (a) and exchange of the arrival and service contracts before the cutover (b).}
+\label{fig:system}
+\end{figure*}
+\input{sections/model}
+\input{sections/method}
+\input{sections/settings}
+\input{sections/evaluation}
+\input{sections/conclusion}
+\input{sections/appendices}
+
+\bibliographystyle{IEEEtran}
+\bibliography{IEEEabrv,ref}
+\end{document}

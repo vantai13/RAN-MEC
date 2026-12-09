@@ -1,0 +1,37 @@
+**Provenance:** Claude (reviewer kỹ thuật) · Brief `claude.md` · 07/12/2026 · Phụ trách: Doan Van Tai · Không chạy tool, không sửa file. Giữ nguyên mục tiêu cutover, metric, giả định, kết quả đã có.
+
+## A. Lỗi bắt buộc sửa (trước khi lên 12 trang)
+
+**A1. Hợp đồng tại hàng đợi ≠ probe socket.** Mục II định nghĩa đồng hồ deadline bắt đầu khi gói vào lớp downlink được bảo vệ, và $\ell_i^{(j)}$ là *service của hàng đợi đó*. Probe LTE đo payload nhận tại UE tính từ socket gửi, bao cả EPC và hai đường 0,4/0,9 ms. Hai đại lượng khác biên và khác độ phân giải. Phải nói rõ trong abstract và intro (hiện chỉ nói ở §IV-C và một câu cuối §IV-F): reserve từ probe **chưa** là $\ell$ hợp lệ cho certificate. Bỏ ghép ngầm giữa deadline 8 ms hàng đợi và 20 ms socket; nêu 20 ms là mốc *khác bài toán*, không phải phiên bản nới lỏng. Thêm: probe đo *hoàn thành dưới tải chào*, chỉ là cận dưới của service nếu hàng đợi backlogged liên tục ở mọi tick — bằng chứng saturation (30→60 gói/ms cho 1.471 gói ở cả hai mức; grant MAC > payload 96/96 và 60/60) ủng hộ chiều cận theo *byte*, nhưng không chứng minh backlogged mọi slot.
+
+**A2. Giới hạn 12 ms là kết quả âm chính, đang bị chôn.** Reserve 1 ms rỗng ở 96/96 EPA; 8 ms giữ 33%; 12 ms giữ 76,9% nhưng khối rộng bằng chính deadline dài nhất đã kiểm. Nghĩa là: **ở độ phân giải mà certificate cần, probe không cho thông tin nào; ở độ phân giải probe cho thông tin, certificate không dùng được.** Đưa câu này lên abstract/intro thay vì "retains about one third". Đồng thời sửa "In this letter" trong abstract — bài đích là journal 12 trang.
+
+**A3. Thông tin của multi-bucket.** Ví dụ hai slot (capacity 6 và 0) chỉ chứng minh: **họ tổng kết phụ thuộc độ dài interval không phân biệt được vị trí burst**. Đó là mệnh đề tồn tại, không phải lời giải thích cho 13 ca. Không được dùng nó để claim "hybrid > multi-bucket". Phát biểu đúng: thông tin thời gian cục bộ là *cần*, và trong panel này nó đổi được 13 quyết định. Claim mạnh nhất và an toàn nhất là **bao hàm tập**: cả 309 ca multi-bucket duyệt đều được hybrid duyệt, 0 ca ngược lại — dùng cái này làm headline thay cho hiệu số.
+
+**A4. Hai phép tăng 41 và 13 không so sánh trực tiếp được.** (i) 41 là *phân bổ ở cùng codec*, 13 là *codec ở cùng phân bổ* — khác loại can thiệp. (ii) 2/4 được chọn trên development, 3/3 chỉ là điểm đối xứng của sweep, nên 3/3 không phải baseline trung lập; 41 chứa cả hiệu ứng lựa chọn. (iii) Multi-bucket cũng tăng 37 → hiệu ứng phân bổ là *chung cho cả hai giao diện*, không phải tính chất của hybrid. (iv) 13 có báo cáo ghép cặp (13/0/228), 41 thì không. Sửa: báo cáo cả hai dưới dạng cặp bất đồng hai chiều kèm khoảng tin cậy nhị thức chính xác, và giới hạn câu kết luận trong "panel này, 64 byte, 8 ms" — ở 4 ms thứ tự đã đảo.
+
+**A5. Joint clock.** Cần ghi thành giả định có thể vi phạm: $\max_j U_j$ chỉ sound khi offset là *một* giá trị cố định suốt episode; mọi drift hay dịch giữa kỳ phá tính sound. Việc mô phỏng kéo dài profile floor bằng giá trị đầu/cuối là **một phần của hợp đồng**, phải viết vào §II, nếu không $L_j$ không xác định ở hai đầu và bound có thể lạc quan. Thêm: $q_{\max}$ lấy từ backlog đầu kỳ *đo được* và $N_{\min}$ từ workload yêu cầu — tức dùng oracle. Vì vậy "0 duyệt sai trên 98 ca" là **kiểm tính nhất quán có điều kiện trên trình sinh**, không phải bằng chứng an toàn thực nghiệm; phải dán nhãn đúng.
+
+**A6. Rủi ro conformal.** Bảo đảm là marginal trên lượt rút calibration+test; score max-theo-khối hợp lệ với phụ thuộc trong probe; làm tròn xuống và chặn 0 là hậu xử lý bảo toàn. Ba điểm phải sửa: (a) 69,2% vs 65,2% ở V2 **không** là cải thiện khi cả hai đều 30/180 vi phạm (16,7% > α=0,10) — bỏ ngôn ngữ ưu thế; (b) EVA đổi *đồng thời* fading và khoảng cách → exchangeability bị phá, bảo đảm conformal **vô hiệu**, không chỉ là "không tách được hai hiệu ứng"; (c) nói rõ các bề rộng khối trong Fig. 5 không được chọn trên panel test, và union bound 95% chỉ phủ hai rule tại 8 ms.
+
+**A7. Prior claims.** Nền tham chiếu quá mỏng cho 12 trang. Phải đặt novelty đối chứng với: network calculus có service curve đo/không hoàn hảo, statistical/measurement-based network calculus, admission control TSN/DetNet, và conformal cho tài nguyên mạng. Novelty nên giới hạn ở *thông điệp biên giới hạn byte + phân bổ record giữa hai miền*, không claim đầu tiên về kiểm cutover bằng digital twin.
+
+## B. Đưa vào bài được ngay (từ proof và dữ liệu sẵn)
+
+Phần mở rộng 12 trang nên lấp bằng vật liệu đã có, không cần thí nghiệm mới: chứng minh Proposition 1 tách thành 2 lemma (cận backlog theo busy interval; tính hợp lệ của mọi phân hoạch) với phần hội tụ của interval closure; phân tích phức tạp $O(T^3)$/$O(|\mathcal J|T^2)$ và chi phí bộ nhớ; bảng hợp đồng–giả định–cơ chế thực thi; mục Related Work mới; mục Limitations gom A1–A6; trần phân bổ 322/313 như *chẩn đoán hậu kiểm*; selfcheck 11.673 lịch vét cạn và audit 787.320 trường như mục reproducibility; TCP replay nêu rõ chỉ kiểm dispatch/sequence trên đồng hồ logic.
+
+## C. Hai phân tích bổ sung từ dữ liệu sẵn
+
+**C1. Kiểm định ghép cặp cho mọi so sánh headline** (hybrid vs multi-bucket theo từng split/ngân sách/deadline; 2/4 vs 3/3 trong từng codec): báo cặp bất đồng hai chiều, McNemar/nhị thức chính xác, và kiểm bao hàm tập. Từ `audit.json`, `holdout_scores.csv`. *Giới hạn:* một trình sinh, development đã tiêu thụ cho lựa chọn; p-value chỉ nói về panel này, không suy ra ngoại suy.
+
+**C2. Phân rã lề chứng nhận** $\epsilon N_{\min}-U_j(T)$ cho 228 ca cùng abstain, và quy ràng buộc chặt về $Q_j$ (phía arrival), $z_j$ (phía service), hay $N_{\min}$; đối chiếu với excess-miss bound 107.872→68.657. Chỉ tái tính từ wire bound đã lưu. *Giới hạn:* chẩn đoán verifier chứ không phải hiện thực; attribution phụ thuộc offset do cấu trúc $\max_j$.
+
+## D. Ba hướng mở rộng
+
+**D1 (ƯU TIÊN). Floor theo slot đo trong trạng thái backlogged.** *Cơ chế:* bơm probe **qua chính lớp được bảo vệ** và duy trì backlog bão hòa liên tục, nên departures mỗi slot = service khả dụng, thay vì đo hoàn thành dưới tải chào ngoài hàng đợi. *Đối chứng:* certificate chạy với (i) service thực per-slot (oracle), (ii) floor 1 ms từ backlogged probe, (iii) block reserve dàn đều. *Bác bỏ:* nếu floor 1 ms vẫn rỗng ở đa số episode, hoặc duyệt đúng không đạt trong biên 5 điểm so với oracle. Đây là lỗ hổng duy nhất đang chặn mọi claim triển khai.
+
+**D2. Phân bổ byte như thiết kế thông tin.** *Cơ chế:* record phía service làm giảm slack của $z_j$ đúng tại các slot $Q_j$ lớn nhất. *Đối chứng:* trần per-episode đã tính (322/313), phân bổ ngẫu nhiên, và oracle per-episode. *Bác bỏ:* dữ liệu hiện tại gần như đã bác — hybrid 0 pp, multi-bucket 0,73 pp. Chỉ sống nếu mở lưới ngân sách (nhiều record hơn, ngân sách bất đối xứng, độ rộng record thay đổi) và trần mới vượt 1 pp.
+
+**D3. Bền vững của hợp đồng đồng hồ.** *Cơ chế:* thay offset đơn bằng envelope $\min_j \ell_i^{(j)}$ (sound với dịch bất kỳ) hoặc tập quỹ đạo offset. *Đối chứng:* envelope vs $\max_j$ hiện tại, cộng một trình sinh đối nghịch dịch offset giữa episode. *Bác bỏ:* nếu envelope mất >15 điểm duyệt đúng thì hợp đồng offset đơn là bắt buộc và phải kèm cơ chế đồng bộ thời gian thực thi; nếu trình sinh đối nghịch tạo duyệt sai dưới rule hiện tại thì đó là lỗi soundness trong phạm vi hợp đồng đã công bố.
+
+**Phân biệt rõ:** A1–A7 là sửa bắt buộc (diễn giải/phạm vi claim, không đổi số). C1–C2 làm được hôm nay. D1–D3 cần validation mới; chỉ D1 đáng làm trước.

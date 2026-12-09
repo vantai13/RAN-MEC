@@ -1,0 +1,33 @@
+{
+  "production_cells": 265,
+  "pilot_cells": 4,
+  "train_seeds_per_cell": 10,
+  "test_seeds_per_cell": 10,
+  "pilot_worker_cpu_seconds": {
+    "G2": 48.608223943,
+    "G3": 47.958110898,
+    "G4": 52.336375947,
+    "G5": 51.844599536000004
+  },
+  "pilot_worker_wall_seconds": {
+    "G2": 48.62374256899784,
+    "G3": 47.97597468499953,
+    "G4": 52.33800228199834,
+    "G5": 51.86961249799788
+  },
+  "pilot_test_worker_cpu_seconds": {
+    "G2": 25.04109174399998,
+    "G3": 26.701477095,
+    "G4": 28.35938162699999,
+    "G5": 28.136438752000004
+  },
+  "total_worker_cpu_seconds": 200.747310324,
+  "projected_cpu_seconds": 13869.139625955,
+  "workers": 32,
+  "parallel_efficiency_assumption": 0.9,
+  "projected_wall_seconds": 481.5673481234375,
+  "oracle_modes": {
+    "witness-optimal": 349,
+    "MILP": 326
+  }
+}

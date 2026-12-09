@@ -1,0 +1,56 @@
+\section{Evaluation Methodology}
+\label{sec:settings}
+The controlled FIFO panel uses exact enumeration to compare the certificate with a robust reference and varies burst timing within matched groups. The larger FIFO panel measures approval coverage for practical encodings and fixed splits across a broader set of conditions. Packet-level radio simulation assesses whether socket-to-terminal observations supply useful service descriptions for deadlines.
+
+\subsection{Controlled FIFO panel}
+\label{subsec:p1_settings}
+The controlled panel has ten eligible arrival slots and thirteen service slots. Each slot lasts 1~ms. Background traffic has two packets per slot. A one-slot burst raises arrivals to four packets. A two-slot burst supplies four and then three packets. The two burst shapes are shifted from $-3$ to $+3$~ms relative to the start of a service dip. Within each matched group, the burst size, total traffic, service sequence, deadline, initial backlog, and clock uncertainty are fixed. Planned service is three packets per slot, drops to zero or one for one or three slots, rises to five for two recovery slots, and returns to three. Realized service adds one packet at every fourth slot, starting with the fourth. The true offset is zero.
+
+The uncompressed edge envelope uses two or four as the planned slot peak and a token bucket with rate two and burst three packets. The count floor is 20 packets. We cross the timing factors with deadlines of 2, 3, and 4~ms, initial backlogs of zero and two packets, and service offset radii of zero and one slot, yielding 672 configurations. We count realized misses with a packet-level FIFO evaluator and compute the exact robust reference in~\eqref{eq:robust_oracle} by enumerating the feasible integer arrivals and clock offsets. We apply the same certificate to the uncompressed description and the hybrid encodings. The 60-byte comparison starts from 2/2 at 56 bytes. The comparison starting from 3/3 uses one additional record at a total budget of 68 bytes on the same panel. These paired comparisons characterize the constructed FIFO conditions.
+
+\subsection{Larger FIFO panel}
+Table~\ref{tab:settings} gives the FIFO parameters. The episode patterns include aligned traffic and service changes, short bursts, lagged service changes, and repeated oscillations. The arrival generator enforces a token bucket and slot-specific caps. The required workload yields $N_{\min}$. The realized service is at least the planned floor at one offset drawn from the declared range. The simulation extends either end of the floor profile with its endpoint value and uses the measured initial backlog as $q_{\max}$.
+
+\begin{table}[t]
+\caption{Parameters of the FIFO evaluation.}
+\label{tab:settings}
+\centering\footnotesize
+\begin{tabular}{ll}
+\hline
+Parameter & Value \\
+\hline
+Slot duration & 1 ms \\
+Arrival / service slots & $48$ / $60$ \\
+Clock offset radius & $0$, $1$, or $3$ slots \\
+Queue deadlines & $4$, $8$, and $12$ ms \\
+Allowed late fraction & $5\%$ \\
+Total message budget & $64$, $80$, and $96$ bytes \\
+Development / evaluation episodes & $324$ / $648$ \\
+\hline
+\end{tabular}
+\end{table}
+
+For the primary 64-byte, 8-ms comparison we choose each code's allocation from $(2,4)$, $(3,3)$, and $(4,2)$ edge and RAN records on the development episodes. Evaluation uses different random seeds, with varying cutover marks, bucket depths, and service floors. The symmetric allocations remain fixed across the budget and deadline sweep. A packet-level FIFO replay of realized arrivals and service labels each episode. A second reference uses uncompressed \emph{planning} bounds and the same certificate, so it measures the effect of encoding under the tested verifier. We report approvals among compliant episodes and false approvals among noncompliant episodes separately.
+
+The workload families are crossed with three nominal loads, three service margins, and three offset radii. Evaluation varies the phase marks and bucket depths and perturbs the planned service values. Appendix~\ref{app:repro} gives the generator parameters.
+
+The same workload and service realization determine the compliance label for every encoding. Thus the differences in paired decisions can be read without an assumption about independence between methods. We use the measurements on this factorial panel to describe the effects of the factors that were crossed. In particular, the observed frequency of compliance in the panel does not estimate its prevalence in an operational network.
+
+\subsection{Packet-level radio simulation}
+We use ns-3 to simulate one 25-resource-block Long-Term Evolution (LTE) cell with a target terminal and a competing terminal. The scheduler is round-robin or proportional-fair. Competing demand either remains steady or rises near the source switch. Two User Datagram Protocol (UDP) sources connect to the packet gateway through paths with 0.4 and 0.9~ms propagation delays. The target terminal stays on the same bearer when the source changes at 336~ms. The launch window begins at 320~ms and spans 48~ms. Here the deadline runs from the sending socket to the receiving terminal, and a missing packet counts as late.
+
+We use separately generated overload probes to forecast payload completions. They offer 30 packets of 500~bytes per millisecond. In 12 matched discovery placements, doubling that load leaves the number of deliveries unchanged in every placement. Medium access control (MAC) grant bytes exceed received payload bytes in all 96 reference overload probes. We therefore reserve received payload counts. This proxy includes effects between the two sockets and expresses the delivery of the probed load. The reference setting uses Extended Pedestrian A (EPA) fading. The transfer setting changes both the fading trace to Extended Vehicular A (EVA) and the target distances.
+
+Matched profiles use 72 development probes. A separate set of 96 development traffic episodes provides the socket deadline and the primary scores. Calibration uses 96 overload probes to obtain block reserves and 192 traffic episodes to obtain a distribution of scores on noncompliant episodes. Evaluation uses 96 overload probes and 240 traffic episodes. The transfer panel contains 60 overload probes and 96 traffic episodes. Profiles are matched by scheduler, competing traffic and distance in the reference setting. When the exact distance is absent, the transfer calculation uses the profiles matched by scheduler and competing traffic. We report that panel as a change of calibration domain.
+
+
+We divide each probe timeline into blocks of width $w$. Let $\hat y_k$ be the predicted number of deliveries in block $k$, taken as the mean across discovery probes matched by scheduler, competing demand, and distance. The final block uses its actual duration. We compare forecasts against observed counts $y_k$ on a separate calibration set, recording one score $\max_k(\hat y_k-y_k)$ per probe. We subtract the score at rank $\lceil(n+1)(1-\alpha)\rceil$ from each block forecast, truncate at zero, and round down. Here $n=96$ and $\alpha=0.10$. Under exchangeability, split conformal calibration~\cite{Angelopoulos:FTML:23} bounds the marginal probability that at least one block falls below its reserve. The joint event over blocks is covered by the maximum, even when blocks within a probe are dependent.
+
+We use a 20-ms deadline for the admission task. In discovery, the 8-ms socket-to-terminal deadline yielded no compliant episodes at the $5\%$ late-fraction target. The 20-ms setting provides compliant and noncompliant episodes for comparison. We compute a risk score from a queue forecast that uses the planned arrivals, pre-cutover outstanding packets, a lag estimated from recent delays, and predicted payload service. The score sums the predicted late fraction and $0.01$ times the mean predicted delay normalized by the forecast horizon. The four-slot and flat profiles share the same discovery probe data. The four-slot profile retains block averages, while the flat profile uses the average over the whole window. A separate baseline uses recent payload goodput as the service rate.
+
+For a given score, let $n_{\mathrm{bad}}$ be the number of noncompliant calibration episodes and $b_i$ their scores. With lower scores representing lower predicted risk, a candidate with score $x$ is approved if
+\begin{align}
+\frac{1+\#\{i:b_i\le x\}}{n_{\mathrm{bad}}+1}\le0.10 .
+\label{eq:rank}
+\end{align}
+Here $n_{\mathrm{bad}}=95$. Under exchangeability conditional on noncompliance for the fixed score, the inclusive rank controls the probability of approval of a noncompliant episode, marginally over calibration. This is a probability over episodes. The target $M/N\le\epsilon$ is a packet fraction within one episode.

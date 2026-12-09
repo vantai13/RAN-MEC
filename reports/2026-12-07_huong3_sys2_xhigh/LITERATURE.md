@@ -1,0 +1,6 @@
+# SYS2 · Kiểm nguồn link adaptation
+
+Người phụ trách **Doan Van Tai**, 07/12/2026. Câu hỏi là giảm MCS để giảm lỗi HARQ có tiền lệ và diễn giải thế nào trong stock ns-3 RR. Một lượt Web search gồm query theo đúng cụm Outer Loop Link Adaptation và URLLC, một query cho RR rộng băng, và locator từ source revision đã khóa. Giữ một tài liệu kỹ thuật và một paper đã xác minh DOI. Chỉ dùng tài liệu chính thức cho semantics. Không tải PDF mới.
+
+- ns-3 LTE Model Library, §19.1.7.4.1. RR dùng wideband CQI nhận được để chọn MCS và giữ cấu hình cấp phát khi HARQ phát lại. UE đã được cấp phát cho HARQ retransmission bị loại khỏi cấp phát truyền mới ở TTI đó. Source 3.47 xác nhận thời điểm nhận qua MAC SAP. [ns-3 Model Library](https://www2.nsnam.org/docs/models/html/lte-design.html#round-robin-rr-scheduler)
+- Peralta et al., Outer Loop Link Adaptation Enhancements for Ultra Reliable Low Latency Communications in 5G, VTC Spring 2022, DOI 10.1109/VTC2022-Spring54318.2022.9860717. DOI và publisher abstract đã xác thực. OLLA điều chỉnh link adaptation theo HARQ feedback để phục vụ mục tiêu BLER. Kết quả pilot cap CQI không được diễn giải là thuật toán link adaptation mới. [IEEE](https://doi.org/10.1109/VTC2022-Spring54318.2022.9860717)

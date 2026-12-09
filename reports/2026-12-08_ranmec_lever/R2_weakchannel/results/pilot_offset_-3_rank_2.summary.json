@@ -1,0 +1,2390 @@
+[
+  {
+    "dataset": "edaf",
+    "app": "AR",
+    "level": "nostress",
+    "lc_ues": 2,
+    "weak_ues": 0,
+    "rank": 2,
+    "seeds": 1,
+    "best_baseline": "P0",
+    "policies": {
+      "P0": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 3608,
+        "be_prbs": 35452,
+        "miss_prbs": 0,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P1": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 3608,
+        "be_prbs": 35452,
+        "miss_prbs": 0,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P2": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 3608,
+        "be_prbs": 35452,
+        "miss_prbs": 0,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P3": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 3608,
+        "be_prbs": 35452,
+        "miss_prbs": 0,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P4": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 3608,
+        "be_prbs": 35452,
+        "miss_prbs": 0,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P5": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 3608,
+        "be_prbs": 35452,
+        "miss_prbs": 0,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P6": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 3608,
+        "be_prbs": 35452,
+        "miss_prbs": 0,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "O": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0
+      },
+      "O_half": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "edaf",
+    "app": "AR",
+    "level": "nostress",
+    "lc_ues": 2,
+    "weak_ues": 1,
+    "rank": 2,
+    "seeds": 1,
+    "best_baseline": "P0",
+    "policies": {
+      "P0": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 5110,
+        "be_prbs": 33950,
+        "miss_prbs": 1177,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "jain_mean": 0.9878048780487805,
+        "jain_defined_seeds": 1
+      },
+      "P1": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 5110,
+        "be_prbs": 33950,
+        "miss_prbs": 1177,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "jain_mean": 0.9878048780487805,
+        "jain_defined_seeds": 1
+      },
+      "P2": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 5110,
+        "be_prbs": 33950,
+        "miss_prbs": 1177,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "jain_mean": 0.9878048780487805,
+        "jain_defined_seeds": 1
+      },
+      "P3": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 5110,
+        "be_prbs": 33950,
+        "miss_prbs": 1177,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "jain_mean": 0.9878048780487805,
+        "jain_defined_seeds": 1
+      },
+      "P4": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 5110,
+        "be_prbs": 33950,
+        "miss_prbs": 1177,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "jain_mean": 0.9878048780487805,
+        "jain_defined_seeds": 1
+      },
+      "P5": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 5110,
+        "be_prbs": 33950,
+        "miss_prbs": 1177,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "jain_mean": 0.9878048780487805,
+        "jain_defined_seeds": 1
+      },
+      "P6": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 5110,
+        "be_prbs": 33950,
+        "miss_prbs": 1177,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "jain_mean": 0.9878048780487805,
+        "jain_defined_seeds": 1
+      },
+      "O": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0
+      },
+      "O_half": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "edaf",
+    "app": "AR",
+    "level": "stress",
+    "lc_ues": 2,
+    "weak_ues": 0,
+    "rank": 2,
+    "seeds": 1,
+    "best_baseline": "P0",
+    "policies": {
+      "P0": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 3608,
+        "be_prbs": 35452,
+        "miss_prbs": 0,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P1": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 3608,
+        "be_prbs": 35452,
+        "miss_prbs": 0,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P2": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 3608,
+        "be_prbs": 35452,
+        "miss_prbs": 0,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P3": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 3608,
+        "be_prbs": 35452,
+        "miss_prbs": 0,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P4": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 3608,
+        "be_prbs": 35452,
+        "miss_prbs": 0,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P5": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 3608,
+        "be_prbs": 35452,
+        "miss_prbs": 0,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P6": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 3608,
+        "be_prbs": 35452,
+        "miss_prbs": 0,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "O": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0
+      },
+      "O_half": {
+        "met": 12,
+        "frames": 12,
+        "share_percent": 100.0,
+        "gap_pp": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "edaf",
+    "app": "AR",
+    "level": "stress",
+    "lc_ues": 2,
+    "weak_ues": 1,
+    "rank": 2,
+    "seeds": 1,
+    "best_baseline": "P0",
+    "policies": {
+      "P0": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 5110,
+        "be_prbs": 33950,
+        "miss_prbs": 1177,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "jain_mean": 0.9878048780487805,
+        "jain_defined_seeds": 1
+      },
+      "P1": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 5110,
+        "be_prbs": 33950,
+        "miss_prbs": 1177,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "jain_mean": 0.9878048780487805,
+        "jain_defined_seeds": 1
+      },
+      "P2": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 5110,
+        "be_prbs": 33950,
+        "miss_prbs": 1177,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "jain_mean": 0.9878048780487805,
+        "jain_defined_seeds": 1
+      },
+      "P3": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 5110,
+        "be_prbs": 33950,
+        "miss_prbs": 1177,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "jain_mean": 0.9878048780487805,
+        "jain_defined_seeds": 1
+      },
+      "P4": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 5110,
+        "be_prbs": 33950,
+        "miss_prbs": 1177,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "jain_mean": 0.9878048780487805,
+        "jain_defined_seeds": 1
+      },
+      "P5": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 5110,
+        "be_prbs": 33950,
+        "miss_prbs": 1177,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "jain_mean": 0.9878048780487805,
+        "jain_defined_seeds": 1
+      },
+      "P6": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0,
+        "lc_prbs": 5110,
+        "be_prbs": 33950,
+        "miss_prbs": 1177,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "jain_mean": 0.9878048780487805,
+        "jain_defined_seeds": 1
+      },
+      "O": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0
+      },
+      "O_half": {
+        "met": 9,
+        "frames": 12,
+        "share_percent": 75.0,
+        "gap_pp": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "edaf",
+    "app": "SS",
+    "level": "nostress",
+    "lc_ues": 2,
+    "weak_ues": 0,
+    "rank": 2,
+    "seeds": 1,
+    "best_baseline": "P1",
+    "policies": {
+      "P0": {
+        "met": 14,
+        "frames": 24,
+        "share_percent": 58.333333333333336,
+        "gap_pp": -33.33333333333333,
+        "lc_prbs": 8715,
+        "be_prbs": 30345,
+        "miss_prbs": 3601,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            12
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P1": {
+        "met": 22,
+        "frames": 24,
+        "share_percent": 91.66666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 9199,
+        "be_prbs": 29861,
+        "miss_prbs": 838,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            12,
+            12
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "jain_mean": 0.9918032786885246,
+        "jain_defined_seeds": 1
+      },
+      "P2": {
+        "met": 22,
+        "frames": 24,
+        "share_percent": 91.66666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 9199,
+        "be_prbs": 29861,
+        "miss_prbs": 838,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            12,
+            12
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "jain_mean": 0.9918032786885246,
+        "jain_defined_seeds": 1
+      },
+      "P3": {
+        "met": 22,
+        "frames": 24,
+        "share_percent": 91.66666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 9199,
+        "be_prbs": 29861,
+        "miss_prbs": 838,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            12,
+            12
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "jain_mean": 0.9918032786885246,
+        "jain_defined_seeds": 1
+      },
+      "P4": {
+        "met": 22,
+        "frames": 24,
+        "share_percent": 91.66666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 9199,
+        "be_prbs": 29861,
+        "miss_prbs": 838,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            12,
+            12
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "jain_mean": 0.9918032786885246,
+        "jain_defined_seeds": 1
+      },
+      "P5": {
+        "met": 22,
+        "frames": 24,
+        "share_percent": 91.66666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 9199,
+        "be_prbs": 29861,
+        "miss_prbs": 838,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            12,
+            12
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "jain_mean": 0.9918032786885246,
+        "jain_defined_seeds": 1
+      },
+      "P6": {
+        "met": 22,
+        "frames": 24,
+        "share_percent": 91.66666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 9199,
+        "be_prbs": 29861,
+        "miss_prbs": 838,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            12,
+            12
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "jain_mean": 0.9918032786885246,
+        "jain_defined_seeds": 1
+      },
+      "O": {
+        "met": 22,
+        "frames": 24,
+        "share_percent": 91.66666666666666,
+        "gap_pp": 0.0
+      },
+      "O_half": {
+        "met": 22,
+        "frames": 24,
+        "share_percent": 91.66666666666666,
+        "gap_pp": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "edaf",
+    "app": "SS",
+    "level": "nostress",
+    "lc_ues": 2,
+    "weak_ues": 1,
+    "rank": 2,
+    "seeds": 1,
+    "best_baseline": "P1",
+    "policies": {
+      "P0": {
+        "met": 10,
+        "frames": 24,
+        "share_percent": 41.66666666666667,
+        "gap_pp": -49.99999999999999,
+        "lc_prbs": 10845,
+        "be_prbs": 28215,
+        "miss_prbs": 6197,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            7,
+            12
+          ],
+          [
+            3,
+            12
+          ]
+        ],
+        "jain_mean": 0.8620689655172413,
+        "jain_defined_seeds": 1
+      },
+      "P1": {
+        "met": 22,
+        "frames": 24,
+        "share_percent": 91.66666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 12739,
+        "be_prbs": 26321,
+        "miss_prbs": 1049,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P2": {
+        "met": 22,
+        "frames": 24,
+        "share_percent": 91.66666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 12739,
+        "be_prbs": 26321,
+        "miss_prbs": 1049,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P3": {
+        "met": 22,
+        "frames": 24,
+        "share_percent": 91.66666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 12739,
+        "be_prbs": 26321,
+        "miss_prbs": 1049,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P4": {
+        "met": 22,
+        "frames": 24,
+        "share_percent": 91.66666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 12739,
+        "be_prbs": 26321,
+        "miss_prbs": 1049,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P5": {
+        "met": 22,
+        "frames": 24,
+        "share_percent": 91.66666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 12739,
+        "be_prbs": 26321,
+        "miss_prbs": 1049,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "P6": {
+        "met": 22,
+        "frames": 24,
+        "share_percent": 91.66666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 12739,
+        "be_prbs": 26321,
+        "miss_prbs": 1049,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 1
+      },
+      "O": {
+        "met": 22,
+        "frames": 24,
+        "share_percent": 91.66666666666666,
+        "gap_pp": 0.0
+      },
+      "O_half": {
+        "met": 22,
+        "frames": 24,
+        "share_percent": 91.66666666666666,
+        "gap_pp": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "edaf",
+    "app": "SS",
+    "level": "stress",
+    "lc_ues": 2,
+    "weak_ues": 0,
+    "rank": 2,
+    "seeds": 1,
+    "best_baseline": "P1",
+    "policies": {
+      "P0": {
+        "met": 8,
+        "frames": 24,
+        "share_percent": 33.33333333333333,
+        "gap_pp": -54.16666666666667,
+        "lc_prbs": 8715,
+        "be_prbs": 30345,
+        "miss_prbs": 5755,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            5,
+            12
+          ],
+          [
+            3,
+            12
+          ]
+        ],
+        "jain_mean": 0.9411764705882354,
+        "jain_defined_seeds": 1
+      },
+      "P1": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0,
+        "lc_prbs": 9199,
+        "be_prbs": 29861,
+        "miss_prbs": 1060,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            12
+          ]
+        ],
+        "jain_mean": 0.98,
+        "jain_defined_seeds": 1
+      },
+      "P2": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0,
+        "lc_prbs": 9199,
+        "be_prbs": 29861,
+        "miss_prbs": 1060,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            12
+          ]
+        ],
+        "jain_mean": 0.98,
+        "jain_defined_seeds": 1
+      },
+      "P3": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0,
+        "lc_prbs": 9199,
+        "be_prbs": 29861,
+        "miss_prbs": 1060,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            12
+          ]
+        ],
+        "jain_mean": 0.98,
+        "jain_defined_seeds": 1
+      },
+      "P4": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0,
+        "lc_prbs": 9199,
+        "be_prbs": 29861,
+        "miss_prbs": 1060,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            12
+          ]
+        ],
+        "jain_mean": 0.98,
+        "jain_defined_seeds": 1
+      },
+      "P5": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0,
+        "lc_prbs": 9199,
+        "be_prbs": 29861,
+        "miss_prbs": 1060,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            12
+          ]
+        ],
+        "jain_mean": 0.98,
+        "jain_defined_seeds": 1
+      },
+      "P6": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0,
+        "lc_prbs": 9199,
+        "be_prbs": 29861,
+        "miss_prbs": 1060,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            12
+          ]
+        ],
+        "jain_mean": 0.98,
+        "jain_defined_seeds": 1
+      },
+      "O": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0
+      },
+      "O_half": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "edaf",
+    "app": "SS",
+    "level": "stress",
+    "lc_ues": 2,
+    "weak_ues": 1,
+    "rank": 2,
+    "seeds": 1,
+    "best_baseline": "P1",
+    "policies": {
+      "P0": {
+        "met": 8,
+        "frames": 24,
+        "share_percent": 33.33333333333333,
+        "gap_pp": -45.83333333333333,
+        "lc_prbs": 10845,
+        "be_prbs": 28215,
+        "miss_prbs": 6801,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            5,
+            12
+          ],
+          [
+            3,
+            12
+          ]
+        ],
+        "jain_mean": 0.9411764705882354,
+        "jain_defined_seeds": 1
+      },
+      "P1": {
+        "met": 19,
+        "frames": 24,
+        "share_percent": 79.16666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 12739,
+        "be_prbs": 26321,
+        "miss_prbs": 2511,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            9,
+            12
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "jain_mean": 0.9972375690607735,
+        "jain_defined_seeds": 1
+      },
+      "P2": {
+        "met": 19,
+        "frames": 24,
+        "share_percent": 79.16666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 12739,
+        "be_prbs": 26321,
+        "miss_prbs": 2511,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            9,
+            12
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "jain_mean": 0.9972375690607735,
+        "jain_defined_seeds": 1
+      },
+      "P3": {
+        "met": 19,
+        "frames": 24,
+        "share_percent": 79.16666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 12739,
+        "be_prbs": 26321,
+        "miss_prbs": 2511,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            9,
+            12
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "jain_mean": 0.9972375690607735,
+        "jain_defined_seeds": 1
+      },
+      "P4": {
+        "met": 19,
+        "frames": 24,
+        "share_percent": 79.16666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 12739,
+        "be_prbs": 26321,
+        "miss_prbs": 2511,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            9,
+            12
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "jain_mean": 0.9972375690607735,
+        "jain_defined_seeds": 1
+      },
+      "P5": {
+        "met": 19,
+        "frames": 24,
+        "share_percent": 79.16666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 12739,
+        "be_prbs": 26321,
+        "miss_prbs": 2511,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            9,
+            12
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "jain_mean": 0.9972375690607735,
+        "jain_defined_seeds": 1
+      },
+      "P6": {
+        "met": 19,
+        "frames": 24,
+        "share_percent": 79.16666666666666,
+        "gap_pp": 0.0,
+        "lc_prbs": 12739,
+        "be_prbs": 26321,
+        "miss_prbs": 2511,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            9,
+            12
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "jain_mean": 0.9972375690607735,
+        "jain_defined_seeds": 1
+      },
+      "O": {
+        "met": 19,
+        "frames": 24,
+        "share_percent": 79.16666666666666,
+        "gap_pp": 0.0
+      },
+      "O_half": {
+        "met": 19,
+        "frames": 24,
+        "share_percent": 79.16666666666666,
+        "gap_pp": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "ranalyzer",
+    "app": "AR",
+    "level": "nostress",
+    "lc_ues": 2,
+    "weak_ues": 1,
+    "rank": 2,
+    "seeds": 2,
+    "best_baseline": "P1",
+    "policies": {
+      "P0": {
+        "met": 20,
+        "frames": 24,
+        "share_percent": 83.33333333333333,
+        "gap_pp": -4.166666666666669,
+        "lc_prbs": 13322,
+        "be_prbs": 64798,
+        "miss_prbs": 3268,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "jain_mean": 1.0,
+        "jain_defined_seeds": 2
+      },
+      "P1": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0,
+        "lc_prbs": 22605,
+        "be_prbs": 55515,
+        "miss_prbs": 1099,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "jain_mean": 0.9939024390243902,
+        "jain_defined_seeds": 2
+      },
+      "P2": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0,
+        "lc_prbs": 22605,
+        "be_prbs": 55515,
+        "miss_prbs": 1099,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "jain_mean": 0.9939024390243902,
+        "jain_defined_seeds": 2
+      },
+      "P3": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0,
+        "lc_prbs": 22605,
+        "be_prbs": 55515,
+        "miss_prbs": 1099,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "jain_mean": 0.9939024390243902,
+        "jain_defined_seeds": 2
+      },
+      "P4": {
+        "met": 16,
+        "frames": 24,
+        "share_percent": 66.66666666666667,
+        "gap_pp": -20.833333333333332,
+        "lc_prbs": 13593,
+        "be_prbs": 64527,
+        "miss_prbs": 3671,
+        "dropped": 6,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            6,
+            12
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "jain_mean": 0.9307692307692306,
+        "jain_defined_seeds": 2
+      },
+      "P5": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0,
+        "lc_prbs": 22605,
+        "be_prbs": 55515,
+        "miss_prbs": 1099,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "jain_mean": 0.9939024390243902,
+        "jain_defined_seeds": 2
+      },
+      "P6": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0,
+        "lc_prbs": 22605,
+        "be_prbs": 55515,
+        "miss_prbs": 1099,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "jain_mean": 0.9939024390243902,
+        "jain_defined_seeds": 2
+      },
+      "O": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0
+      },
+      "O_half": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "ranalyzer",
+    "app": "AR",
+    "level": "stress",
+    "lc_ues": 2,
+    "weak_ues": 1,
+    "rank": 2,
+    "seeds": 2,
+    "best_baseline": "P1",
+    "policies": {
+      "P0": {
+        "met": 19,
+        "frames": 24,
+        "share_percent": 79.16666666666666,
+        "gap_pp": -8.333333333333337,
+        "lc_prbs": 13322,
+        "be_prbs": 64798,
+        "miss_prbs": 3773,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            9,
+            12
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "jain_mean": 0.9959016393442623,
+        "jain_defined_seeds": 2
+      },
+      "P1": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0,
+        "lc_prbs": 22605,
+        "be_prbs": 55515,
+        "miss_prbs": 1099,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "jain_mean": 0.9939024390243902,
+        "jain_defined_seeds": 2
+      },
+      "P2": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0,
+        "lc_prbs": 22605,
+        "be_prbs": 55515,
+        "miss_prbs": 1099,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "jain_mean": 0.9939024390243902,
+        "jain_defined_seeds": 2
+      },
+      "P3": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0,
+        "lc_prbs": 22605,
+        "be_prbs": 55515,
+        "miss_prbs": 1099,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "jain_mean": 0.9939024390243902,
+        "jain_defined_seeds": 2
+      },
+      "P4": {
+        "met": 16,
+        "frames": 24,
+        "share_percent": 66.66666666666667,
+        "gap_pp": -20.833333333333332,
+        "lc_prbs": 13593,
+        "be_prbs": 64527,
+        "miss_prbs": 3671,
+        "dropped": 6,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            6,
+            12
+          ],
+          [
+            10,
+            12
+          ]
+        ],
+        "jain_mean": 0.9307692307692306,
+        "jain_defined_seeds": 2
+      },
+      "P5": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0,
+        "lc_prbs": 22605,
+        "be_prbs": 55515,
+        "miss_prbs": 1099,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "jain_mean": 0.9939024390243902,
+        "jain_defined_seeds": 2
+      },
+      "P6": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0,
+        "lc_prbs": 22605,
+        "be_prbs": 55515,
+        "miss_prbs": 1099,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "jain_mean": 0.9939024390243902,
+        "jain_defined_seeds": 2
+      },
+      "O": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0
+      },
+      "O_half": {
+        "met": 21,
+        "frames": 24,
+        "share_percent": 87.5,
+        "gap_pp": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "ranalyzer",
+    "app": "SS",
+    "level": "nostress",
+    "lc_ues": 2,
+    "weak_ues": 1,
+    "rank": 2,
+    "seeds": 2,
+    "best_baseline": "P1",
+    "policies": {
+      "P0": {
+        "met": 25,
+        "frames": 48,
+        "share_percent": 52.08333333333333,
+        "gap_pp": -31.25,
+        "lc_prbs": 16350,
+        "be_prbs": 61770,
+        "miss_prbs": 8370,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            17,
+            24
+          ],
+          [
+            8,
+            24
+          ]
+        ],
+        "jain_mean": 0.8747191011235955,
+        "jain_defined_seeds": 2
+      },
+      "P1": {
+        "met": 40,
+        "frames": 48,
+        "share_percent": 83.33333333333333,
+        "gap_pp": 0.0,
+        "lc_prbs": 41369,
+        "be_prbs": 36751,
+        "miss_prbs": 15383,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            24
+          ]
+        ],
+        "jain_mean": 0.9974875628109297,
+        "jain_defined_seeds": 2
+      },
+      "P2": {
+        "met": 40,
+        "frames": 48,
+        "share_percent": 83.33333333333333,
+        "gap_pp": 0.0,
+        "lc_prbs": 41369,
+        "be_prbs": 36751,
+        "miss_prbs": 15383,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            24
+          ]
+        ],
+        "jain_mean": 0.9974875628109297,
+        "jain_defined_seeds": 2
+      },
+      "P3": {
+        "met": 40,
+        "frames": 48,
+        "share_percent": 83.33333333333333,
+        "gap_pp": 0.0,
+        "lc_prbs": 41369,
+        "be_prbs": 36751,
+        "miss_prbs": 15383,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            24
+          ]
+        ],
+        "jain_mean": 0.9974875628109297,
+        "jain_defined_seeds": 2
+      },
+      "P4": {
+        "met": 32,
+        "frames": 48,
+        "share_percent": 66.66666666666666,
+        "gap_pp": -16.666666666666668,
+        "lc_prbs": 28096,
+        "be_prbs": 50024,
+        "miss_prbs": 9827,
+        "dropped": 11,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            13,
+            24
+          ],
+          [
+            19,
+            24
+          ]
+        ],
+        "jain_mean": 0.9628959276018101,
+        "jain_defined_seeds": 2
+      },
+      "P5": {
+        "met": 39,
+        "frames": 48,
+        "share_percent": 81.25,
+        "gap_pp": -2.0833333333333313,
+        "lc_prbs": 40545,
+        "be_prbs": 37575,
+        "miss_prbs": 14753,
+        "dropped": 2,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            19,
+            24
+          ],
+          [
+            20,
+            24
+          ]
+        ],
+        "jain_mean": 0.998868778280543,
+        "jain_defined_seeds": 2
+      },
+      "P6": {
+        "met": 40,
+        "frames": 48,
+        "share_percent": 83.33333333333333,
+        "gap_pp": 0.0,
+        "lc_prbs": 41272,
+        "be_prbs": 36848,
+        "miss_prbs": 15383,
+        "dropped": 0,
+        "downshifted": 1,
+        "downshifted_met": 1,
+        "saved_bytes": 20833,
+        "per_ue": [
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            24
+          ]
+        ],
+        "jain_mean": 0.9974875628109297,
+        "jain_defined_seeds": 2
+      },
+      "O": {
+        "met": 43,
+        "frames": 48,
+        "share_percent": 89.58333333333333,
+        "gap_pp": 6.25
+      },
+      "O_half": {
+        "met": 43,
+        "frames": 48,
+        "share_percent": 89.58333333333333,
+        "gap_pp": 6.25
+      }
+    }
+  },
+  {
+    "dataset": "ranalyzer",
+    "app": "SS",
+    "level": "stress",
+    "lc_ues": 2,
+    "weak_ues": 1,
+    "rank": 2,
+    "seeds": 2,
+    "best_baseline": "P1",
+    "policies": {
+      "P0": {
+        "met": 22,
+        "frames": 48,
+        "share_percent": 45.833333333333336,
+        "gap_pp": -31.25,
+        "lc_prbs": 16350,
+        "be_prbs": 61770,
+        "miss_prbs": 9449,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            13,
+            24
+          ],
+          [
+            9,
+            24
+          ]
+        ],
+        "jain_mean": 0.9310344827586207,
+        "jain_defined_seeds": 2
+      },
+      "P1": {
+        "met": 37,
+        "frames": 48,
+        "share_percent": 77.08333333333333,
+        "gap_pp": 0.0,
+        "lc_prbs": 41369,
+        "be_prbs": 36751,
+        "miss_prbs": 21234,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            17,
+            24
+          ],
+          [
+            20,
+            24
+          ]
+        ],
+        "jain_mean": 0.992521223554777,
+        "jain_defined_seeds": 2
+      },
+      "P2": {
+        "met": 37,
+        "frames": 48,
+        "share_percent": 77.08333333333333,
+        "gap_pp": 0.0,
+        "lc_prbs": 41369,
+        "be_prbs": 36751,
+        "miss_prbs": 21234,
+        "dropped": 0,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            17,
+            24
+          ],
+          [
+            20,
+            24
+          ]
+        ],
+        "jain_mean": 0.992521223554777,
+        "jain_defined_seeds": 2
+      },
+      "P3": {
+        "met": 37,
+        "frames": 48,
+        "share_percent": 77.08333333333333,
+        "gap_pp": 0.0,
+        "lc_prbs": 40739,
+        "be_prbs": 37381,
+        "miss_prbs": 20604,
+        "dropped": 1,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            17,
+            24
+          ],
+          [
+            20,
+            24
+          ]
+        ],
+        "jain_mean": 0.992521223554777,
+        "jain_defined_seeds": 2
+      },
+      "P4": {
+        "met": 30,
+        "frames": 48,
+        "share_percent": 62.5,
+        "gap_pp": -14.583333333333332,
+        "lc_prbs": 28096,
+        "be_prbs": 50024,
+        "miss_prbs": 14747,
+        "dropped": 11,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            9,
+            24
+          ],
+          [
+            21,
+            24
+          ]
+        ],
+        "jain_mean": 0.86076995748701,
+        "jain_defined_seeds": 2
+      },
+      "P5": {
+        "met": 36,
+        "frames": 48,
+        "share_percent": 75.0,
+        "gap_pp": -2.0833333333333313,
+        "lc_prbs": 40545,
+        "be_prbs": 37575,
+        "miss_prbs": 20604,
+        "dropped": 2,
+        "downshifted": 0,
+        "downshifted_met": 0,
+        "saved_bytes": 0,
+        "per_ue": [
+          [
+            16,
+            24
+          ],
+          [
+            20,
+            24
+          ]
+        ],
+        "jain_mean": 0.9835181133894472,
+        "jain_defined_seeds": 2
+      },
+      "P6": {
+        "met": 37,
+        "frames": 48,
+        "share_percent": 77.08333333333333,
+        "gap_pp": 0.0,
+        "lc_prbs": 41272,
+        "be_prbs": 36848,
+        "miss_prbs": 21234,
+        "dropped": 0,
+        "downshifted": 1,
+        "downshifted_met": 1,
+        "saved_bytes": 20833,
+        "per_ue": [
+          [
+            17,
+            24
+          ],
+          [
+            20,
+            24
+          ]
+        ],
+        "jain_mean": 0.992521223554777,
+        "jain_defined_seeds": 2
+      },
+      "O": {
+        "met": 40,
+        "frames": 48,
+        "share_percent": 83.33333333333333,
+        "gap_pp": 6.25
+      },
+      "O_half": {
+        "met": 40,
+        "frames": 48,
+        "share_percent": 83.33333333333333,
+        "gap_pp": 6.25
+      }
+    }
+  }
+]

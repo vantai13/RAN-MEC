@@ -1,0 +1,31 @@
+\section{Cutover Controller}
+\label{sec:system}
+Fig.~\ref{fig:systemloop} shows the two decision points. The edge announces the release plan and switches the destination socket for new packets at the dispatch epoch. The RAN reports unsent bytes and uses received channel quality to size transmission blocks. The receiver tracks reassembly by packet identifier. We measure latency from the application release at the edge to receiver reassembly and compare it with the packet deadline.
+
+\begin{figure*}[!t]
+\centering
+\input{figures/loop}
+\caption{The controller changes the replica for new releases, then uses receiver feedback and the competing queue report to determine when lending can begin.}
+\label{fig:systemloop}
+\end{figure*}
+
+\subsection{Replica change and candidate radio action}
+Both edge paths enter the same protected bearer. Before the change, the controller can reserve a partial resource block group (RBG) that would otherwise remain idle under the equal-group allocation. This configuration is the radio baseline. The edge can decline a bounded number of packets from the planned burst. Declined identifiers remain in the offered cohort. Their deadlines are missed.
+
+The additional radio action temporarily transfers complete RBGs from a competing bearer. It applies only when both bearers are eligible and leaves at least one complete allocation group for the competitor. The scheduler computes the transport block size (TBS) that the competing bearer can obtain with the groups that remain, using its reported channel quality. It reduces the number of groups transferred until the remaining block can hold the reported buffer volume with an overhead allowance. This rule bounds modeled byte capacity. A change in the interference, timing, or retransmissions can still change the competing packets' deadline outcomes. We therefore measure them by identifier.
+
+\subsection{Receiver notification and local expiry}
+Let \(\mathcal I\) contain admitted source packets released before the replica changes. Each \(i\in\mathcal I\) has an original deadline \(d_i\). At the change, the edge records the final set of inherited identifiers with unelapsed deadlines and sends a request to the receiver. At receiver time \(u\), a packet is settled if the receiver has observed its reassembly or if \(u-\delta>d_i\), where \(\delta\) bounds the difference between the receiver and deadline clocks. The receiver replies once all outcomes in the request are settled. The reply identifies the cutover. The simulator uses a common clock, with \(\delta=0\). The RAN can lend after receiving that reply or after the last inherited deadline has elapsed. During the wait, the incumbent radio policy and the original send times remain in force.
+
+\begin{property}[Inherited deadline preservation]
+\label{prop:retire}
+Suppose the data path and applied radio actions agree with the incumbent policy until the first loan. If lending starts after a correct receiver retirement notification or after \(\max_{i\in\mathcal I}d_i\), the inherited packets have the same on-time or late classifications under the two policies.
+\end{property}
+\begin{IEEEproof}
+Let the first differing action occur at time \(v\). Every inherited packet with \(d_i<v\) has a classification determined by the common events up to \(d_i\). For an inherited packet with \(d_i\ge v\), the notification requires that its reassembly occurred at or before the notification time. Its reassembly therefore precedes \(v\) and is common to both policies. These cases cover every admitted inherited packet. The common admission decisions are made before the loan.
+\end{IEEEproof}
+
+The property uses the original deadlines, including those of packets still between the sender and the RAN. It does not require estimating a hybrid automatic repeat request (HARQ) tail. Feedback delay or a lost reply can reduce the number of opportunities for lending. The expiry fallback leaves the inherited deadline classifications fixed even when feedback is absent. Later delivery times of already late packets may vary.
+
+\subsection{Checking feasibility before acting}
+The edge can also send interval arrival limits for a planned change. When the radio domain can promise service at the same queue boundary, the coordinator uses the conditional certificate in Section~\ref{sec:bound} to bound a missed-packet fraction. In the LTE implementation, queue reports and measured grants select actions and describe the available capacity. They do not, by themselves, supply the service contract assumed by the certificate.

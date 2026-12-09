@@ -1,0 +1,13 @@
+cv 0.0: cells 25 pairs 191 train 250 factor median 1.000 min 1.000 max 1.000 mean 1.000 cv 0.000 at floor 0/191
+  mean A_train 71.00  B 71.39  C 71.96  C-A_train 0.95  B-A_train 0.38  C-B 0.57
+  cells C-A_train>=1: 9/25  >=0.5: 16/25
+  A_train keys: ['0/r1', '0/r2', '0/r3', '0/r3', '0/r3', '0/r3', '0/r3', '0/r3', '20/r1', '20/r3', '240/r1', '240/r1', '300/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '40/r1', '60/r1', '60/r1']
+cv 0.25: cells 25 pairs 191 train 250 factor median 1.103 min 0.720 max 1.422 mean 1.122 cv 0.163 at floor 10/191
+  mean A_train 69.03  B 69.37  C 70.06  C-A_train 1.03  B-A_train 0.34  C-B 0.69
+  cells C-A_train>=1: 9/25  >=0.5: 17/25
+  A_train keys: ['0/r1', '0/r1', '0/r1', '0/r2', '0/r3', '0/r3', '0/r3', '0/r3', '20/r1', '20/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '40/r1', '80/r1', '80/r1']
+cv 0.5: cells 25 pairs 191 train 250 factor median 1.145 min 0.720 max 1.862 mean 1.222 cv 0.287 at floor 10/191
+  mean A_train 68.46  B 68.84  C 69.61  C-A_train 1.15  B-A_train 0.38  C-B 0.77
+  cells C-A_train>=1: 11/25  >=0.5: 17/25
+  A_train keys: ['0/r1', '0/r1', '0/r1', '0/r1', '0/r2', '0/r3', '0/r3', '0/r3', '100/r1', '100/r1', '20/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '320/r1', '60/r1', '80/r1']
+card: cv0.5 cells C-A_train>=1 11/25 (need >=9); increase over cv0 0.19 (need >=0.5) -> NO-GO

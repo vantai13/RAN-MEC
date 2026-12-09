@@ -1,0 +1,11 @@
+{
+  "cells": 3,
+  "explore_seed_pairs": 30,
+  "eligible_seed_pairs": 27,
+  "oracle_unique_routes": 5316,
+  "oracle_visited_routes": 2250,
+  "slot_runs": 3003,
+  "arm_rows_checked": 9000,
+  "oracle_budget_checks": 14280,
+  "pair_rows_checked": 300
+}

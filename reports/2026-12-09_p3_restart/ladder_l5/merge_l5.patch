@@ -1,0 +1,754 @@
+--- a/code/p3m/mobility.py
++++ b/code/p3m/mobility.py
+@@ -3,6 +3,7 @@
+ from dataclasses import dataclass, replace
+ from functools import lru_cache
+ from math import pi, sqrt
++from typing import TYPE_CHECKING
+ 
+ import numpy as np
+ from scipy.signal import lfilter
+@@ -12,6 +13,9 @@
+ from p3m.traffic import generate, xr_frame_batches
+ from runs.e3_config import scenario_for
+ 
++if TYPE_CHECKING:
++    from p3m.resync_slot import ResyncTrace
++
+ SLOT_MS = 0.5
+ MEASURE_MS = 20
+ ANCHOR_OFFSET = 3.0
+@@ -72,6 +76,8 @@
+     target_back: int = 0
+     reason: str = ""
+     safe_until: int | None = None
++    early_freeze: tuple[int, int] | None = None
++    resync: 'ResyncTrace | None' = None
+ 
+ 
+ @lru_cache(maxsize=64)
+@@ -110,8 +116,8 @@
+ 
+ 
+ @lru_cache(maxsize=512)
+-def local_radio(env, speed, rivals, los, seed):
+-    """Find the first genuine A3 entry along the entire realized straight route."""
++def route_radio(env, speed, rivals, los, seed):
++    """Whole-route measurements before the slot scorer crops the episode."""
+     g = base_scenario(env, rivals).channel
+     velo = speed / 3.6
+     measure = slots(MEASURE_MS, SLOT_MS)
+@@ -134,14 +140,24 @@
+     a3_reference = first_a3(delta, ANCHOR_OFFSET, 40//MEASURE_MS, route_anchor, len(delta)-1, 1)
+     if a3_reference is None:
+         raise ValueError(f"No sustained nominal A3 on route {env}/{speed}/{seed}")
++    return power, delta, route_anchor, a3_reference
++
++
++@lru_cache(maxsize=512)
++def local_radio(env, speed, rivals, los, seed):
++    """Find the first genuine A3 entry along the entire realized straight route."""
++    g = base_scenario(env, rivals).channel
++    velo = speed / 3.6
++    measure = slots(MEASURE_MS, SLOT_MS)
++    power, delta, route_anchor, a3_reference = route_radio(env, speed, rivals, los, seed)
+     # A common 240 ms lead covers the earliest hint and the queue warm-up.
+     anchor = slots(240, SLOT_MS) + seed % measure
+     # Retain whole-route shadow up to A3 and extend the local crop past every arm.
+     relative = np.arange(anchor + slots(1500, SLOT_MS)) - anchor
+     sample_at = route_anchor + relative / measure
+-    if sample_at[0] < 0 or sample_at[-1] > len(x) - 1:
++    if sample_at[0] < 0 or sample_at[-1] > len(delta) - 1:
+         raise ValueError(f"A3 entry too near a route endpoint {env}/{speed}/{seed}")
+-    rp = np.asarray([np.interp(sample_at, np.arange(len(x)), p) for p in power])
++    rp = np.asarray([np.interp(sample_at, np.arange(len(delta)), p) for p in power])
+     measured = delta[np.floor(sample_at + 1e-10).astype(int)]
+     doppler = velo * g.carrier_ghz * 1e9 / 299_792_458
+     dt = SLOT_MS / 1000
+@@ -329,33 +345,42 @@
+         ho, resume, rlf, out, back = self.radio_interval(self.stop)
+         return Plan(ho, resume, self.stop, self.stop, self.stop, rlf=rlf, target_out=out, target_back=back)
+ 
+-    def edge_departures(self, commit, end):
+-        """Same half-open G3 break, expiry and catch-up as M10, at frame resolution."""
+-        key = commit, end
++    def edge_departures(self, commit, end, early_freeze=None):
++        """Apply half-open G3 breaks to the same frame release and deadline clocks."""
++        key = commit, end, early_freeze
+         if key in self._paths:
+             return self._paths[key]
+         t = self.traffic
+         releases = self.releases
+         departures = releases.copy()
+-        held = np.flatnonzero((commit <= releases) & (releases < end))
+-        delay = 0
+-        latest = end
+-        for i in held:
+-            ready = end + slots(delay * 1000/t.catchup_fps, SLOT_MS) if t.catchup_fps else end
+-            if ready < self.deadlines[i]:
+-                departures[i] = ready
+-                delay += 1
+-                latest = ready
+-            else:
+-                departures[i] = self.stop
+-        departures[releases >= end] = np.maximum(departures[releases >= end], latest)
++        breaks = ((commit, end),)
++        if early_freeze is not None and early_freeze[0] < early_freeze[1]:
++            first, last = early_freeze
++            breaks = ((first, max(last, end)),) if last >= commit else ((first, last), *breaks)
++        for index, (start, finish) in enumerate(breaks):
++            # Catch-up still pending when a later pause opens is paused again.
++            pending = departures.copy() if index else releases
++            live = pending < self.stop if index else np.ones(len(pending), dtype=bool)
++            held = np.flatnonzero(live & (start <= pending) & (pending < finish))
++            delay = 0
++            latest = finish
++            for i in held:
++                ready = finish + slots(delay * 1000/t.catchup_fps, SLOT_MS) if t.catchup_fps else finish
++                if ready < self.deadlines[i]:
++                    departures[i] = ready
++                    delay += 1
++                    latest = ready
++                else:
++                    departures[i] = self.stop
++            after = live & (pending >= finish)
++            departures[after] = np.maximum(departures[after], latest)
+         if len(self._paths) >= 4096:
+             self._paths.clear()
+         self._paths[key] = departures
+         return departures
+ 
+     def ingress(self, plan):
+-        depart = self.edge_departures(plan.commit, plan.end_break)
++        depart = self.edge_departures(plan.commit, plan.end_break, plan.early_freeze)
+         target = self.releases >= plan.commit
+         remote = (depart >= plan.ho) != target
+         arrival = depart + np.where(target, self.traffic.path_b, self.traffic.path_a)
+--- a/code/p3m/ladder.py
++++ b/code/p3m/ladder.py
+@@ -10,6 +10,7 @@
+ from p3m.ladder_calibration import COLD, edgewarp_transfer
+ from p3m.migration import StateMigration, slots
+ from p3m.mobility import Cell, COHORT_W, Plan, SLOT_MS
++from p3m.resync_slot import REPLAY_MULTIPLIERS, make_plan
+ 
+ 
+ PROFILES = {
+@@ -31,13 +32,16 @@
+     "L3": ((50,), (100,), (200,)),
+     "L4": ((),),
+     "REF": ((0, "ready"), (80, "ready"), (160, "ready"), (320, "ready"), (80, "first")),
++    "L5": tuple((multiplier,) for multiplier in REPLAY_MULTIPLIERS),
++    "L5-coord": tuple((multiplier,) for multiplier in REPLAY_MULTIPLIERS),
+ }
+ TRAIN_SEEDS = tuple(range(18000, 18010))
+ TEST_SEEDS = tuple(range(88000, 88020))
+ PILOT_SEEDS = (88100, 88101)
+ GRIDS = {arm: tuple((*radio, *extra) for radio, extra in product(RADIO, extras))
+          for arm, extras in EXTRAS.items()}
+-PUBLISHED = ("L0", "L1", "L2", "L3", "L4")
++PUBLISHED = ("L0", "L1", "L2", "L3", "L4", "L5")
++COPY_BASED_ARMS = ("L0", "L1", "L2", "L3", "L4", "REF")
+ ORACLE_HOLDS_MS = tuple(range(0, 321, 40))
+ ORACLE_COMMIT_OFFSETS_MS = (-80, -40, 0, 20, 40, 80, 120, 200)
+ 
+@@ -73,9 +77,12 @@
+                       accuracy=HINT_ACCURACY[trace_class], **changes)
+ 
+ 
+-def resync_plan(ep, knobs) -> Plan:
+-    """Reserved runtime interface for ReSync. Keep L5 outside the executable menu."""
+-    raise NotImplementedError("L5 NOT_RUN pending full text of DOI 10.1109/TMC.2026.3716750")
++def resync_plan(ep, knobs, *, coordinator=False, input_scale=1.) -> Plan:
++    offset, ttt, multiplier = knobs
++    requested, _, reason = static_radio(ep, offset, ttt)
++    return make_plan(ep, ep.radio_interval(requested), reason, multiplier,
++                     lambda: cold(ep, requested, reason), coordinator=coordinator,
++                     input_scale=input_scale)
+ 
+ 
+ def radio_plan(ep, requested, start, commit, end, reason, copied=0., wrong=0.):
+@@ -138,8 +145,8 @@
+ 
+ def arm_plan(ep, arm, knobs):
+     """Evaluate an online arm from its fixed knobs, observed radio and copy events."""
+-    if arm == "L5":
+-        return resync_plan(ep, knobs)
++    if arm in ("L5", "L5-coord"):
++        return resync_plan(ep, knobs, coordinator=arm == "L5-coord")
+     offset, ttt, *extra = knobs
+     requested, ho, event = static_radio(ep, offset, ttt)
+     if arm == "L0":
+@@ -172,7 +179,7 @@
+ 
+ def remote_frame_bytes(ep, plan, window_index):
+     """Application frame payload traversing an inter-edge path before expiry."""
+-    departures = ep.edge_departures(plan.commit, plan.end_break)
++    departures = ep.edge_departures(plan.commit, plan.end_break, plan.early_freeze)
+     remote = (departures >= plan.ho) != (ep.releases >= plan.commit)
+     forwarded = remote & (departures < ep.stop) & ep.windows[window_index]
+     return int(ep.sizes[forwarded].sum())
+--- /dev/null
++++ b/code/p3m/resync_slot.py
+@@ -0,0 +1,219 @@
++"""Checkpoint, shared-link input forwarding and replay on the ladder slot clock."""
++
++from dataclasses import dataclass, replace
++from functools import lru_cache
++
++import numpy as np
++
++from p3m.migration import slots
++from p3m.mobility import MEASURE_MS, SLOT_MS, Plan, route_radio
++
++
++REPLAY_MULTIPLIERS = (1.5, 3, 10)
++PREDICTION_MS = 13_000
++HISTORY_MS = 2_000
++TRIGGER_DB = 2.5
++TRIGGER_MS = 500
++CANCEL_DB = -6.0
++CANCEL_MS = 3_000
++
++
++@dataclass(frozen=True)
++class ResyncTrace:
++    replay_multiplier: float
++    input_scale: float
++    input_rate: float
++    replay_rate: float
++    source_start: int
++    checkpoint_end: int
++    archive_start: int
++    archive_end: int
++    restore_end: int
++    ready_at: int | None
++    drain_at: int | None
++    input_stop: int
++    input_items: int
++    input_bytes: float
++    replayed_items: int
++    replay_work: float
++    archive_mb: float
++    replay_mb: float
++    wrong_archive_mb: float
++    wrong_replay_mb: float
++    aborted_at: int | None
++    complete: bool
++    steady_state_supported: bool
++
++
++@dataclass(frozen=True)
++class Attempt:
++    start: int
++    checkpoint_end: int
++    archive_start: int
++    archive_end: int
++    restore_end: int
++    archive_mb: float
++    mb_per_slot: float
++    input_rate: float
++    replay_rate: float
++    release: tuple
++    payload: tuple
++    forwarding_start: tuple
++    replay_start: tuple
++    replay_end: tuple
++
++    def progress(self, until):
++        """Half-open accounting at a stop boundary, including partial work."""
++        archive = min(self.archive_mb, max(0, until - self.archive_start) * self.mb_per_slot)
++        replay_mb = sum(min(size, max(0, until - start) * self.mb_per_slot)
++                        for size, start in zip(self.payload, self.forwarding_start, strict=True))
++        items = sum(end <= until for end in self.replay_end)
++        work = items
++        if items < len(self.replay_start) and self.replay_rate != float("inf"):
++            work += min(1., max(0., until - self.replay_start[items])
++                        * self.replay_rate * SLOT_MS / 1000)
++        return archive, replay_mb, items, work
++
++    def first_ready(self, until):
++        boundary = self.restore_end
++        for release, replay_end in zip(self.release, self.replay_end, strict=True):
++            if boundary <= release:
++                break
++            boundary = replay_end
++        return boundary if boundary <= until else None
++
++    @property
++    def drain_at(self):
++        return self.replay_end[-1] if self.replay_end else self.restore_end
++
++
++def attempt(model, start, inputs, input_rate, replay_multiplier, *,
++            source_setup_ms=0, create_ms=0):
++    """Compute the same FIFO completions as per-slot service with fractional carry."""
++    if input_rate < 0 or replay_multiplier <= 0 or (inputs and input_rate == 0):
++        raise ValueError("Invalid ReSync input or replay rate")
++    checkpoint_end = start + slots(model.overhead_ms, SLOT_MS)
++    archive_start = max(checkpoint_end + slots(source_setup_ms, SLOT_MS),
++                        start + slots(create_ms, SLOT_MS))
++    archive_end = archive_start + slots(model.mb / model.mb_ms, SLOT_MS)
++    restore_end = archive_end + slots(model.overhead_ms, SLOT_MS)
++    mb_per_slot = float(model.mb_ms * SLOT_MS)
++    replay_rate = input_rate * replay_multiplier if input_rate else 0.
++    work_per_slot = replay_rate * SLOT_MS / 1000
++    forward_cursor, replay_cursor = float(archive_end), float(restore_end)
++    releases, payloads, forwarding, replaying, replayed = [], [], [], [], []
++    for release, size_bytes in inputs:
++        # Input during checkpoint is held at the source and is outside the snapshot.
++        payload = size_bytes / 1_000_000
++        forward_start = max(forward_cursor, release, checkpoint_end)
++        forward_cursor = forward_start + payload / mb_per_slot
++        received = slots(forward_cursor * SLOT_MS, SLOT_MS)
++        replay_start = max(replay_cursor, received)
++        replay_cursor = replay_start + 1 / work_per_slot
++        releases.append(release)
++        payloads.append(payload)
++        forwarding.append(forward_start)
++        replaying.append(replay_start)
++        replayed.append(slots(replay_cursor * SLOT_MS, SLOT_MS))
++    return Attempt(start, checkpoint_end, archive_start, archive_end, restore_end, model.mb,
++                   mb_per_slot, input_rate, replay_rate, tuple(releases), tuple(payloads),
++                   tuple(forwarding), tuple(replaying), tuple(replayed))
++
++
++def trace(attempt_, input_stop, end, multiplier, scale, aborted_at=None):
++    a = attempt_
++    archive, forwarded, items, work = a.progress(end)
++    # Cancellation can truncate the input prefix. The checkpoint never changes release time.
++    count = sum(release < input_stop for release in a.release)
++    payload = a.payload[:count]
++    peak_mb_per_s = a.input_rate * max(payload, default=0.)
++    return ResyncTrace(multiplier, scale, a.input_rate, a.replay_rate, a.start,
++                       a.checkpoint_end, a.archive_start, a.archive_end, a.restore_end,
++                       a.first_ready(input_stop), a.drain_at if aborted_at is None else None,
++                       input_stop, len(payload), sum(payload) * 1_000_000, items, work,
++                       archive if aborted_at is None else 0., forwarded if aborted_at is None else 0.,
++                       archive if aborted_at is not None else 0.,
++                       forwarded if aborted_at is not None else 0., aborted_at,
++                       aborted_at is None and a.drain_at <= end,
++                       a.input_rate == 0 or (a.replay_rate > a.input_rate
++                                             and a.mb_per_slot * 1000 / SLOT_MS > peak_mb_per_s))
++
++
++def sustained(values, report_slots, start, stop, hold):
++    """First sampled completion of a timer that resets on a failed condition."""
++    entered = None
++    for index in range(np.searchsorted(report_slots, start), np.searchsorted(report_slots, stop)):
++        tick = int(report_slots[index])
++        if not values[index]:
++            entered = None
++            continue
++        if entered is None:
++            entered = tick
++        if tick - entered >= hold:
++            return tick
++    return None
++
++
++def projected_delta(delta, history, horizon):
++    """Causal trailing OLS of target-minus-source RSRP, in measurement ticks."""
++    estimate = np.full(len(delta), -np.inf)
++    for width in range(2, min(len(delta), history) + 1):
++        x = np.arange(width) - (width - 1) / 2
++        weights = (1 / width) + x * ((width - 1) / 2 + horizon) / (x @ x)
++        if width == history:
++            estimate[width - 1:] = np.correlate(delta, weights, mode="valid")
++        else:
++            estimate[width - 1] = delta[:width] @ weights
++    return estimate
++
++
++@lru_cache(maxsize=256)
++def coordinator_trace(env, speed, rivals, los, seed):
++    _, delta, route_anchor, _ = route_radio(env, speed, rivals, los, seed)
++    history = HISTORY_MS // MEASURE_MS + 1
++    forecast = projected_delta(delta, history, PREDICTION_MS / MEASURE_MS)
++    ticks = (np.arange(len(delta)) - route_anchor) * slots(MEASURE_MS, SLOT_MS)
++    return ticks, forecast > TRIGGER_DB, delta < CANCEL_DB
++
++
++def make_plan(ep, radio, reason, multiplier, cold_plan, *, coordinator=False, input_scale=1.):
++    """Route the source watermark to the candidate, then turn over service at HO."""
++    ho, resume, rlf, target_out, target_back = radio
++    if coordinator:
++        cell = ep.cell
++        ticks, triggers, cancels = coordinator_trace(cell.env, cell.speed, cell.rivals, cell.los, ep.seed)
++        ticks = ticks + ep.anchor
++        trigger = sustained(triggers, ticks, int(ticks[0]), ho, slots(TRIGGER_MS, SLOT_MS))
++    else:
++        trigger = ep.hint if ep.hint < ho else None
++    start = trigger if trigger is not None else ho
++    cutoff = min(ho, ep.stop)
++    inputs = [(int(release), int(size) * input_scale) for release, size in zip(ep.releases, ep.sizes, strict=True)
++              if start <= release < cutoff]
++    a = attempt(ep.model, start, inputs, ep.cell.fps, multiplier)
++    freeze = (start, a.checkpoint_end)
++    ready = a.first_ready(cutoff)
++    aborted = None
++    if coordinator and ready is not None:
++        aborted = sustained(cancels, ticks, ready, cutoff, slots(CANCEL_MS, SLOT_MS))
++    elif not coordinator and trigger is not None and ho < ep.stop and not ep.hint_correct:
++        aborted = ho
++    if aborted is not None:
++        observed = trace(a, aborted, aborted, multiplier, input_scale, aborted)
++        wasted = observed.wrong_archive_mb + observed.wrong_replay_mb
++        fallback = cold_plan()
++        # Target identification cannot interrupt an ongoing atomic checkpoint.
++        wait = max(0, a.checkpoint_end - ho)
++        observed = replace(observed, archive_mb=fallback.copied_mb,
++                           complete=fallback.end_break + wait <= ep.stop)
++        path = "coord_cancel_l1" if coordinator else "wrong_hint_l1"
++        return replace(fallback, copy_start=start, end_break=fallback.end_break + wait,
++                       copied_mb=fallback.copied_mb + wasted, wrong_mb=wasted,
++                       early_freeze=freeze, reason=f"{reason}|{path}", resync=observed)
++
++    end = max(ho, a.drain_at) if ho < ep.stop else ep.stop
++    observed = trace(a, cutoff, min(end, ep.stop), multiplier, input_scale)
++    path = ("coord" if coordinator else "shared_hint") if trigger is not None else "reactive"
++    return Plan(ho, resume, start, ho, end, copied_mb=observed.archive_mb + observed.replay_mb,
++                rlf=rlf, target_out=target_out, target_back=target_back, reason=f"{reason}|{path}",
++                early_freeze=freeze, resync=observed)
+--- a/code/runs/ladder.py
++++ b/code/runs/ladder.py
+@@ -15,13 +15,15 @@
+ 
+ from p3m.coupling import Evaluation
+ from p3m.ladder import (
+-    GRIDS, HINT_ACCURACY, HINT_LEADS_MS, PILOT_SEEDS, PROFILES, PUBLISHED,
+-    TEST_SEEDS, TRAIN_SEEDS, arm_plan, cell_for, choose_oracle, remote_frame_bytes,
++    COPY_BASED_ARMS, GRIDS, HINT_ACCURACY, HINT_LEADS_MS, PILOT_SEEDS, PROFILES, PUBLISHED,
++    TEST_SEEDS, TRAIN_SEEDS, arm_plan, cell_for, choose_oracle, remote_frame_bytes, resync_plan,
+ )
+ from p3m.mobility import COHORT_W, SLOT_MS
+ 
+ OPTIONS = tuple((arm, knobs) for arm, grid in GRIDS.items() for knobs in grid)
+ SIMPLICITY = {key: index for index, key in enumerate(OPTIONS)}
++MAIN_OPTIONS = tuple(key for key in OPTIONS if key[0] != "L5-coord")
++INPUT_SCALES = (.5, 2.)
+ 
+ 
+ def design():
+@@ -71,12 +73,15 @@
+         raise AssertionError("Rival frame cohort changed between arms")
+     fifo_bytes = evaluation.forwarded_fifo[evaluation.score_key(plan)][window]
+     path_bytes = remote_frame_bytes(ep, plan, window)
++    early = plan.early_freeze
++    freeze = 0 if early is None else (early[1] - early[0]) * SLOT_MS
+     return {
+         **asdict(outcome),
+         "rival_reference_met": baseline.rival_met,
+         "blocking_ms": None if plan.copy_start == ep.stop else
+                         max(0, plan.end_break - plan.ho) * SLOT_MS,
+         "service_freeze_ms": (plan.end_break - plan.commit) * SLOT_MS,
++        "early_freeze_ms": freeze,
+         "state_mb": plan.copied_mb,
+         "wrong_mb": plan.wrong_mb,
+         "path_bytes": path_bytes,
+@@ -104,23 +109,54 @@
+     wall, cpu = perf_counter(), process_time()
+     evaluation = Evaluation(cell, seed, "slot")
+     ep = evaluation.ep
+-    plans = {key: arm_plan(ep, *key) for key in OPTIONS}
++    plans = {key: arm_plan(ep, *key) for key in OPTIONS if key[0] in COPY_BASED_ARMS}
+     # The paired L1 anchor can vary by cell after tuning. During train the same
+     # canonical L1 is an additive constant for every candidate on a seed.
+     reference = plans[("L1", GRIDS["L1"][0]) if tuned is None else tuned["L1"]]
+     baseline = evaluation.score(reference)
+-    values = {key: tuple(metrics(evaluation, plan, w, baseline[w])
+-                         for w in range(len(COHORT_W))) for key, plan in plans.items()}
+-    oracle = None
++    def score(plan):
++        return tuple(metrics(evaluation, plan, w, baseline[w]) for w in range(len(COHORT_W)))
++
++    values = {key: score(plan) for key, plan in plans.items()}
++    timing = {}
++    for arm in ("L5", "L5-coord"):
++        keys = [(arm, knobs) for knobs in GRIDS[arm]]
++        if tuned is not None:
++            keys.remove(tuned[arm])
++            keys.insert(0, tuned[arm])
++        grid_cpu = process_time()
++        for key in keys:
++            start_cpu, evaluations = process_time(), evaluation.eval_count
++            plans[key] = arm_plan(ep, *key)
++            values[key] = score(plans[key])
++            if tuned is not None and key == tuned[arm]:
++                timing[f"{arm}_tuned_cpu_s"] = process_time() - start_cpu
++                timing[f"{arm}_tuned_slot_evaluations"] = evaluation.eval_count - evaluations
++        timing[f"{arm}_grid_cpu_s"] = process_time() - grid_cpu
++
++    oracle = copy_oracle = None
+     if split != "train":
+-        winners, sanity = choose_oracle(evaluation, plans)
+-        oracle = tuple((label(key), metrics(evaluation, plan, w, baseline[w]))
+-                       for w, (key, plan, _) in enumerate(winners))
+-        for w, (key, plan, _) in enumerate(winners):
+-            output.write(json.dumps(dict(kind="oracle", split=split, seed=seed,
+-                                         arm="oracle", choice=label(key), window_ms=COHORT_W[w],
+-                                         plan=asdict(plan), **oracle[w][1])) + "\n")
++        copy_options = {key: plan for key, plan in plans.items() if key[0] in COPY_BASED_ARMS}
++        copy_winners, _ = choose_oracle(evaluation, copy_options)
++        winners, sanity = choose_oracle(evaluation, {key: plans[key] for key in MAIN_OPTIONS})
++        oracle, copy_oracle = [
++            tuple((label(key), metrics(evaluation, plan, w, baseline[w]))
++                  for w, (key, plan, _) in enumerate(picks))
++            for picks in (winners, copy_winners)
++        ]
++        for name, picks, rows in (("oracle", winners, oracle), ("copy_oracle", copy_winners, copy_oracle)):
++            for w, (key, plan, _) in enumerate(picks):
++                output.write(json.dumps(dict(kind=name, split=split, seed=seed, arm=name,
++                                             choice=label(key), window_ms=COHORT_W[w],
++                                             plan=asdict(plan), **rows[w][1])) + "\n")
+         output.write(json.dumps(dict(kind="sanity", split=split, seed=seed, **sanity)) + "\n")
++        # The proxy size changes in this sensitivity only. Freeze training choices.
++        for scale in INPUT_SCALES:
++            plan = resync_plan(ep, tuned["L5"][1], input_scale=scale)
++            for w, row in enumerate(score(plan)):
++                output.write(json.dumps(dict(kind="input_sensitivity", split=split, seed=seed, arm="L5",
++                                             knobs=tuned["L5"][1], window_ms=COHORT_W[w],
++                                             plan=asdict(plan), **row)) + "\n")
+     for key, rows in values.items():
+         for w, row in enumerate(rows):
+             output.write(json.dumps(dict(kind="candidate", split=split, seed=seed,
+@@ -130,14 +166,18 @@
+     radio_hash = sha256()
+     for array in (ep.delta, ep.slow, ep.mcs, ep.capacity, *ep.rival_mcs):
+         radio_hash.update(array.tobytes())
++    input_hash = sha256()
++    for array in (ep.releases, ep.sizes, ep.deadlines, *ep.windows):
++        input_hash.update(array.tobytes())
+     output.write(json.dumps(dict(kind="episode", split=split, seed=seed,
+                                  anchor=ep.anchor, reference_ho=ep.reference_ho,
+                                  hint=ep.hint, hint_correct=ep.hint_correct,
+-                                 radio_sha256=radio_hash.hexdigest(), attainable=bool(ep.attainable),
++                                 radio_sha256=radio_hash.hexdigest(), input_sha256=input_hash.hexdigest(),
++                                 attainable=bool(ep.attainable),
+                                  slot_evaluations=evaluation.eval_count,
+-                                 cpu_s=process_time()-cpu, wall_s=perf_counter()-wall)) + "\n")
++                                 cpu_s=process_time()-cpu, wall_s=perf_counter()-wall, **timing)) + "\n")
+     output.flush()
+-    return values, oracle
++    return values, (oracle, copy_oracle)
+ 
+ 
+ def summarize(name, picks, rows, oracle_rows, cell, split, window):
+@@ -151,6 +191,7 @@
+                 miss_share=(offered - met) / offered,
+                 blocking_ms=mean(blocking) if blocking else "",
+                 service_freeze_ms=mean(row["service_freeze_ms"] for row in rows),
++                early_freeze_ms=mean(row["early_freeze_ms"] for row in rows),
+                 inter_edge_mb=mean(row["inter_edge_mb"] for row in rows),
+                 state_mb=mean(row["state_mb"] for row in rows),
+                 wrong_mb=mean(row["wrong_mb"] for row in rows),
+@@ -190,7 +231,8 @@
+ def score_cell(cell, split, tuned, values, oracles):
+     rows, headroom = [], []
+     for w, window in enumerate(COHORT_W):
+-        oracle_picks, oracle_rows = zip(*(record[w] for record in oracles), strict=True)
++        oracle_picks, oracle_rows = zip(*(record[0][w] for record in oracles), strict=True)
++        copy_picks, copy_rows = zip(*(record[1][w] for record in oracles), strict=True)
+ 
+         def collect(name, picks):
+             return summarize(name, [label(key) for key in picks],
+@@ -201,16 +243,15 @@
+             return collect(name, [pick] * len(values))
+ 
+         rows.extend(constant(arm, key) for arm, key in tuned.items())
+-        rows.append(dict(cell=cell_id(cell), region=cell.region, panel=cell.panel, split=split,
+-                         window_ms=window, arm="L5", status="NOT_RUN", episodes=0))
+         best = rank([tuned[arm] for arm in PUBLISHED], values, w)
+         best_row = constant(f"best_published_on_{split}", best)
+-        static = constant("best_static_in_hindsight", rank(OPTIONS, values, w))
++        static = constant("best_static_in_hindsight", rank(MAIN_OPTIONS, values, w))
+         adaptive = collect("best_per_seed_in_hindsight",
+-                           [rank(OPTIONS, (episode,), w) for episode in values])
++                           [rank(MAIN_OPTIONS, (episode,), w) for episode in values])
+         oracle = summarize("oracle", oracle_picks, oracle_rows, oracle_rows, cell, split, window)
+-        rows.extend((best_row, oracle))
+-        headroom.extend((best_row, constant("REF", tuned["REF"]), static, adaptive, oracle))
++        copy_oracle = summarize("copy_oracle", copy_picks, copy_rows, oracle_rows, cell, split, window)
++        rows.extend((best_row, copy_oracle, oracle))
++        headroom.extend((best_row, constant("REF", tuned["REF"]), static, adaptive, copy_oracle, oracle))
+     return rows, headroom
+ 
+ 
+--- a/code/runs/ladder_rescore.py
++++ b/code/runs/ladder_rescore.py
+@@ -14,7 +14,7 @@
+ 
+ def read_cell(path):
+     candidates = defaultdict(dict)
+-    oracle = defaultdict(dict)
++    oracle = {kind: defaultdict(dict) for kind in ("oracle", "copy_oracle")}
+     original = None
+     with gzip.open(path, "rt") as source:
+         header = json.loads(next(source))
+@@ -27,8 +27,8 @@
+             if row["kind"] == "candidate":
+                 key = row["arm"], tuple(row["knobs"])
+                 candidates[row["seed"]][row["window_ms"], key] = row
+-            if row["kind"] == "oracle":
+-                oracle[row["seed"]][row["window_ms"]] = row
++            if row["kind"] in oracle:
++                oracle[row["kind"]][row["seed"]][row["window_ms"]] = row
+ 
+     def episode(seed):
+         return {key: tuple(candidates[seed][window, key] for window in COHORT_W)
+@@ -43,10 +43,13 @@
+             for index, row in enumerate(outcomes):
+                 row["rival_reference_met"] = reference[index]["rival_met"]
+         winners = []
+-        for index, window in enumerate(COHORT_W):
+-            row = oracle[seed][window]
+-            row["rival_reference_met"] = reference[index]["rival_met"]
+-            winners.append((row["choice"], row))
++        for records in oracle.values():
++            picks = []
++            for index, window in enumerate(COHORT_W):
++                row = records[seed][window]
++                row["rival_reference_met"] = reference[index]["rival_met"]
++                picks.append((row["choice"], row))
++            winners.append(picks)
+         values.append(scores)
+         oracles.append(winners)
+     changed = [arm for arm in tuned if tuned[arm] != original[arm]]
+--- a/code/runs/ladder_pilot_ledger.py
++++ b/code/runs/ladder_pilot_ledger.py
+@@ -51,6 +51,7 @@
+             misses=offered-met, miss_share=1-met/offered,
+             blocking_ms=mean(float(r["blocking_ms"]) for r in members)
+                           if all(r["blocking_ms"] for r in members) else None,
++            early_freeze_ms=mean(float(r["early_freeze_ms"]) for r in members),
+             inter_edge_mb=mean(float(r["inter_edge_mb"]) for r in members),
+             wrong_mb=mean(float(r["wrong_mb"]) for r in members),
+             rival_met=sum(int(r["rival_met"]) for r in members),
+--- /dev/null
++++ b/tests/test_resync_slot.py
+@@ -0,0 +1,125 @@
++"""Analytical slot witnesses and integration of the two-break migration."""
++
++from dataclasses import asdict, replace
++import json
++from math import inf
++from types import SimpleNamespace
++
++import numpy as np
++import pytest
++
++from p3m.coupling import Evaluation
++from p3m.ladder import COPY_BASED_ARMS, GRIDS, PILOT_SEEDS, arm_plan, cell_for
++from p3m.migration import StateMigration
++from p3m.mobility import EpisodeInputs
++from p3m.resync_slot import attempt, projected_delta, sustained, trace
++from runs.ladder import MAIN_OPTIONS
++
++
++MODEL = StateMigration(1, .5, 5, 8, 1)
++CELL = cell_for("carmap23", "umi", 30, 60, 15, 5)
++
++
++def test_zero_input_archive_only():
++    a = attempt(MODEL, 10, [], 0, inf, source_setup_ms=1, create_ms=3)
++    assert (a.checkpoint_end, a.archive_start, a.archive_end, a.restore_end) == (12, 16, 18, 20)
++    assert a.first_ready(19) is None
++    assert a.first_ready(20) == a.drain_at == 20
++    assert a.progress(20) == (1., 0., 0, 0.)
++
++
++def test_infinite_replay_removes_service_backlog_but_keeps_forwarding():
++    inputs = [(10, 750_000), (11, 750_000), (12, 750_000)]
++    slow = attempt(MODEL, 10, inputs, 500, 1.5)
++    fast = attempt(MODEL, 10, inputs, 500, inf)
++    assert fast.replay_end == (16, 17, 19)
++    assert slow.replay_end == (19, 22, 24)
++    assert fast.progress(16)[:3] == (1., 1., 1)
++    assert slow.progress(16) == (1., 1., 0, 0.)
++    assert slow.progress(20)[2:] == pytest.approx((1, 1.5))
++    assert fast.first_ready(20) == 19
++
++
++def test_wrong_hint_falls_back_with_archive_and_input_bytes_once():
++    ep = EpisodeInputs(replace(CELL, accuracy=0.), PILOT_SEEDS[0])
++    radio = (3, 40)
++    l1 = arm_plan(ep, "L1", radio)
++    l5 = arm_plan(ep, "L5", (*radio, 3))
++    assert ep.hint < l1.ho and l5.reason.endswith("wrong_hint_l1")
++    assert (l5.ho, l5.resume, l5.commit, l5.end_break) == (l1.ho, l1.resume, l1.commit, l1.end_break)
++    assert l5.early_freeze == (ep.hint, l5.resync.checkpoint_end)
++    assert l5.resync.aborted_at == l1.ho
++    assert l5.resync.wrong_archive_mb == ep.model.mb
++    assert l5.resync.wrong_replay_mb > 0
++    assert l5.wrong_mb == l5.resync.wrong_archive_mb + l5.resync.wrong_replay_mb
++    assert l5.copied_mb == l1.copied_mb + l5.wrong_mb
++
++
++def test_wrong_hint_stops_in_flight_checkpoint_before_l1():
++    ep = EpisodeInputs(replace(CELL, accuracy=0.), PILOT_SEEDS[0])
++    l1 = arm_plan(ep, "L1", (3, 0))
++    ep.hint = l1.ho - 1
++    l5 = arm_plan(ep, "L5", (3, 0, 3))
++    assert l5.resync.aborted_at == l1.ho
++    assert l5.end_break == l1.end_break + l5.early_freeze[1] - l1.ho
++    assert l5.wrong_mb == 0
++
++
++def test_horizon_and_partial_waste():
++    a = attempt(MODEL, 0, [(1, 750_000), (2, 750_000)], 90, 3)
++    stopped = trace(a, 5, 5, 3, 1., aborted_at=5)
++    assert stopped.wrong_archive_mb == 1
++    assert stopped.wrong_replay_mb == .5
++    assert stopped.input_items == 2
++    assert stopped.archive_mb == stopped.replay_mb == stopped.replayed_items == 0
++    unfinished = trace(a, 4, 5, 3, 1.)
++    assert unfinished.archive_mb == 1 and unfinished.replay_mb == .5
++    assert not unfinished.complete
++
++
++def test_late_hint_and_rlf_start_at_real_handover():
++    ep = EpisodeInputs(CELL, PILOT_SEEDS[0])
++    ep.fail_a = ep.anchor - 2
++    ep.hint = ep.anchor
++    plan = arm_plan(ep, "L5", (3, 0, 3))
++    assert plan.ho == ep.fail_a == plan.copy_start == plan.commit
++    assert plan.reason == "rf_recovery|reactive"
++    assert plan.resync.input_items == 0
++    assert plan.end_break == plan.resync.restore_end
++
++
++def test_two_separate_breaks_and_deadline_expiry():
++    ep = SimpleNamespace(releases=np.array([0, 2, 3, 4, 5, 6, 7, 9, 11]),
++                         deadlines=np.array([8, 4, 9, 15, 15, 15, 15, 15, 20]),
++                         _paths={}, traffic=SimpleNamespace(catchup_fps=1000), stop=30)
++    depart = EpisodeInputs.edge_departures
++    np.testing.assert_array_equal(depart(ep, 6, 10, (2, 5)), [0, 30, 5, 10, 12, 14, 30, 30, 14])
++    np.testing.assert_array_equal(depart(ep, 6, 10, (2, 7)), depart(ep, 2, 10))
++
++
++def test_coordinator_fit_is_causal_and_timer_resets():
++    history = np.arange(14, dtype=float) * .25 + 3
++    forecast = projected_delta(history, 5, 10)
++    np.testing.assert_allclose(forecast[1:], history[1:] + 2.5)
++    history[8:] = -100
++    np.testing.assert_array_equal(projected_delta(history, 5, 10)[:8], forecast[:8])
++    ticks = np.arange(8) * 40
++    mask = np.array([False, True, True, False, True, True, True, True])
++    assert sustained(mask, ticks, 0, 280, 80) == 240
++    assert sustained(mask, ticks, 0, 240, 80) is None
++
++
++@pytest.mark.parametrize("family", ["L5", "L5-coord"])
++def test_resync_arm_shares_input_and_radio_draws(family):
++    evaluation = Evaluation(CELL, PILOT_SEEDS[0], "slot")
++    ep = evaluation.ep
++    reference = Evaluation(CELL, PILOT_SEEDS[0], "slot").ep
++    for knobs in GRIDS[family]:
++        plan = arm_plan(ep, family, knobs)
++        json.dumps(asdict(plan), allow_nan=False)
++        for name in ("delta", "mcs", "capacity", "releases", "sizes", "deadlines", "windows"):
++            np.testing.assert_array_equal(getattr(ep, name), getattr(reference, name))
++        assert evaluation.score(plan)[1].offered == int(reference.windows[1].sum())
++    main_arms = {key[0] for key in MAIN_OPTIONS}
++    assert main_arms == {*COPY_BASED_ARMS, "L5"}
++    assert len([key for key in MAIN_OPTIONS if key[0] == "L5"]) == 24

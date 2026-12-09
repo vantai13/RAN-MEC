@@ -1,0 +1,62 @@
+{
+  "dev": {
+    "audited": 1134,
+    "matched_cases": 54,
+    "observations": 6560,
+    "radio_activation": 342
+  },
+  "loan_dev": {
+    "audited": 1728,
+    "matched_cases": 54,
+    "observations": 1728,
+    "radio_activation": 558
+  },
+  "fit_dev": {
+    "audited": 648,
+    "matched_cases": 54,
+    "observations": 648,
+    "radio_activation": 198
+  },
+  "fit2_dev": {
+    "audited": 486,
+    "matched_cases": 54,
+    "observations": 486,
+    "radio_activation": 162
+  },
+  "truth_epa": {
+    "audited": 648,
+    "matched_cases": 108,
+    "observations": 648,
+    "radio_activation": 180
+  },
+  "truth_eva": {
+    "audited": 648,
+    "matched_cases": 108,
+    "observations": 648,
+    "radio_activation": 180
+  },
+  "late_epa": {
+    "audited": 540,
+    "matched_cases": 108,
+    "observations": 540,
+    "radio_activation": 180
+  },
+  "late_eva": {
+    "audited": 540,
+    "matched_cases": 108,
+    "observations": 540,
+    "radio_activation": 180
+  },
+  "blind_epa": {
+    "audited": 432,
+    "matched_cases": 108,
+    "observations": 432,
+    "radio_activation": 144
+  },
+  "expiry_probe": {
+    "audited": 432,
+    "matched_cases": 108,
+    "observations": 432,
+    "radio_activation": 144
+  }
+}

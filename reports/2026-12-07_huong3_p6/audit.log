@@ -1,0 +1,168 @@
+{
+  "modes": {
+    "regular": {
+      "pdcp_ingress": 10560,
+      "cohort_count": 5664,
+      "bsr_assertions": 10560,
+      "discarded_sdus": 0,
+      "scope_discards": 0,
+      "scope_reassembled": 5664,
+      "scope_submitted": 5664,
+      "scope_split_over_slots": 1835,
+      "scope_egress_not_same_ms": 5664,
+      "q0_bytes": 32330,
+      "q0_pending_tx": 61,
+      "q0_pending_reassembly": 170,
+      "q0_mac_inflight": 109,
+      "backlogged_start_slots": 2844,
+      "grants_no_submit_slots": 22,
+      "grants_no_completion_from_backlogged_slots": 49,
+      "completion_no_grant_slots": 52
+    },
+    "probe": {
+      "pdcp_ingress": 264960,
+      "cohort_count": 67680,
+      "bsr_assertions": 264960,
+      "discarded_sdus": 223251,
+      "scope_discards": 63008,
+      "scope_reassembled": 0,
+      "scope_submitted": 0,
+      "scope_split_over_slots": 0,
+      "scope_egress_not_same_ms": 0,
+      "q0_bytes": 12572677,
+      "q0_pending_tx": 23747,
+      "q0_pending_reassembly": 23962,
+      "q0_mac_inflight": 215,
+      "backlogged_start_slots": 3264,
+      "grants_no_submit_slots": 22,
+      "grants_no_completion_from_backlogged_slots": 50,
+      "completion_no_grant_slots": 17
+    }
+  },
+  "deadline_results_ms": {
+    "8": {
+      "compliant": 0,
+      "noncompliant": 48,
+      "misses_exact_ran": 3849,
+      "sender_deadline": {
+        "total_misses": 3983,
+        "exact_miss_count_changed_cases": 23,
+        "approved_compliant": 0,
+        "approved_noncompliant": 0
+      },
+      "actual_binned": {
+        "total_misses": 3849,
+        "exact_miss_count_changed_cases": 0,
+        "approved_compliant": 0,
+        "approved_noncompliant": 0
+      },
+      "mac_proxy": {
+        "total_misses": 3095,
+        "exact_miss_count_changed_cases": 48,
+        "approved_compliant": 0,
+        "approved_noncompliant": 14
+      },
+      "tx_proxy": {
+        "total_misses": 3203,
+        "exact_miss_count_changed_cases": 48,
+        "approved_compliant": 0,
+        "approved_noncompliant": 6
+      },
+      "reassembly_proxy": {
+        "total_misses": 3849,
+        "exact_miss_count_changed_cases": 0,
+        "approved_compliant": 0,
+        "approved_noncompliant": 0
+      }
+    },
+    "12": {
+      "compliant": 21,
+      "noncompliant": 27,
+      "misses_exact_ran": 2859,
+      "sender_deadline": {
+        "total_misses": 2941,
+        "exact_miss_count_changed_cases": 30,
+        "approved_compliant": 16,
+        "approved_noncompliant": 0
+      },
+      "actual_binned": {
+        "total_misses": 2859,
+        "exact_miss_count_changed_cases": 0,
+        "approved_compliant": 21,
+        "approved_noncompliant": 0
+      },
+      "mac_proxy": {
+        "total_misses": 2599,
+        "exact_miss_count_changed_cases": 28,
+        "approved_compliant": 21,
+        "approved_noncompliant": 2
+      },
+      "tx_proxy": {
+        "total_misses": 2635,
+        "exact_miss_count_changed_cases": 28,
+        "approved_compliant": 21,
+        "approved_noncompliant": 2
+      },
+      "reassembly_proxy": {
+        "total_misses": 2859,
+        "exact_miss_count_changed_cases": 0,
+        "approved_compliant": 21,
+        "approved_noncompliant": 0
+      }
+    },
+    "20": {
+      "compliant": 23,
+      "noncompliant": 25,
+      "misses_exact_ran": 2144,
+      "sender_deadline": {
+        "total_misses": 2218,
+        "exact_miss_count_changed_cases": 25,
+        "approved_compliant": 23,
+        "approved_noncompliant": 0
+      },
+      "actual_binned": {
+        "total_misses": 2144,
+        "exact_miss_count_changed_cases": 0,
+        "approved_compliant": 23,
+        "approved_noncompliant": 0
+      },
+      "mac_proxy": {
+        "total_misses": 1989,
+        "exact_miss_count_changed_cases": 24,
+        "approved_compliant": 23,
+        "approved_noncompliant": 1
+      },
+      "tx_proxy": {
+        "total_misses": 1981,
+        "exact_miss_count_changed_cases": 25,
+        "approved_compliant": 23,
+        "approved_noncompliant": 0
+      },
+      "reassembly_proxy": {
+        "total_misses": 2144,
+        "exact_miss_count_changed_cases": 0,
+        "approved_compliant": 23,
+        "approved_noncompliant": 0
+      }
+    }
+  },
+  "diagnostics": {
+    "tap_controls": 8,
+    "radio_pairs_grant_profile_differs": 24,
+    "radio_pairs_zero_backlog_at_slot_start_regular": 24,
+    "saturation_probe_all_slots_backlogged": 48,
+    "native_regular_slots": 3264,
+    "regular_episodes_q0_inflight_positive": 48,
+    "submit_to_reassemble_ns": [
+      2999999,
+      2999999,
+      9999999
+    ]
+  },
+  "raw": {
+    "regular": 48,
+    "probe": 48,
+    "bypass": 8
+  }
+}
+wall=3.55 maxrss=299764

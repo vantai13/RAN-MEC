@@ -1,0 +1,46 @@
+\subsection{Segmentation opportunity at a fixed allocation}
+\label{subsec:segmentation}
+
+The record comparisons change the numbers of records sent by the domains. We also test whether choosing different cut positions helps at a fixed split. For each domain we enumerate all partitions into its allotted number of nonempty segments. Edge segments use their maximum planned peak and retain the original token bucket. RAN segments use their minimum planned service floor. Proposition~\ref{prop:mono} shows that conservative values beyond these extrema cannot improve a certificate for the same cuts. Distinct partitions that decode to the same profiles can be evaluated once. We compare the profile-slack dynamic program with an edge oracle, a RAN oracle, and a joint oracle. Each single-domain oracle holds the other message fixed. The joint oracle minimizes the verifier's largest offset-specific count over pairs of admissible partitions. These comparisons use both planning profiles when scoring the alternatives and bound the opportunity available to a distributed encoder with the same record format.
+
+\begin{table}[t]
+\caption{Approvals among 540 compliant episodes with fixed record counts and alternative cuts.}
+\label{tab:segmentation}
+\centering\footnotesize
+\begin{tabular}{@{}rr|rrrr@{}}
+\hline
+Bytes & Edge/RAN & DP & Edge & RAN & Joint \\
+\hline
+56 & 2/2 & 0 & 0 & 0 & 0 \\
+60 & 3/2 & 31 & 38 & 31 & 38 \\
+60 & 2/3 & 336 & 336 & 336 & 336 \\
+64 & 4/2 & 40 & 40 & 40 & 40 \\
+64 & 3/3 & 450 & 450 & 450 & 450 \\
+64 & 2/4 & 476 & 476 & 476 & 476 \\
+68 & 4/3 & 476 & 476 & 476 & 476 \\
+68 & 3/4 & 506 & 516 & 506 & 516 \\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:segmentation} shows the results. At 64 bytes and 3/3, the joint oracle lowers the bound in 17 of 672 episodes and leaves the approval set unchanged. Among the nine compliant episodes with lower bounds, five are already approved and four remain above the one-packet threshold. At the best fixed split of 2/4, Edge has a single peak segment and four RAN segments can reproduce the service floor. At 68 bytes and 3/4, Edge-only and joint segmentation both add ten approvals, or 1.85 percentage points of coverage. The joint oracle adds no approvals outside the union of the two single-domain oracles. No method approves any of the 132 noncompliant episodes.
+
+At 68 bytes, one episode with a burst two slots before the service dip illustrates the gain. Moving the Edge cut from slot three to slot two lowers the worst count from two to one while using the same RAN floor. At clock offset $-1$, the lower peak before the burst reduces the workload cap of cohort $t=2$ from five to four packets. The deadline interval $[2,4)$ is unchanged, so the cohort cap decreases by one. The partition consisting of $[0,10)$ remains a minimizer. After the change all three considered offsets attain the worst count of one. This shows how a cut can affect a busy interval even when the decoded profile has greater total slack. Across the two splits with additional approvals, selecting among partitions tied for minimum profile slack produces none of the 17 additional approvals.
+
+\subsection{Byte budget and coverage saturation}
+\label{subsec:budget_frontier}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.87\textwidth]{figures/budget_coverage.pdf}
+\caption{Certification coverage as the profile message budget increases. Dotted lines give the full-input coverage at the corresponding deadline.}
+\label{fig:budget_frontier}
+\end{figure*}
+
+Fig.~\ref{fig:budget_frontier} shows the coverage of the hybrid description under a fixed near-even allocation. The wire format needs at least 52 bytes, consisting of two headers, a bucket, a peak segment, and a service segment. The controlled panel attains its full-input coverage of 520 out of 540 at 72 bytes. In the larger panel at 8~ms, coverage grows from 281 out of 550 at 64 bytes to 409 at 128 bytes and 476 at 256 bytes. At the 512-byte cap, a slotwise description uses 476 bytes and attains the full-input count of 488. The separate marker shows the fixed 2/4 split from the earlier comparison. The curves quantify the bandwidth required to recover coverage in these evaluations. The budgets are design points for the interface.
+
+\subsection{Sensitivity to the count denominator}
+\label{subsec:denominator}
+
+In the controlled timing panel the feasible volume lies within one integer approval threshold. To exercise the denominator separately, we enumerate integer arrival traces over four arrival slots with six service slots. We vary the peak profile, token bucket, service profile, deadline, backlog, clock radius, and $N_{\min}$. The experiment scores 1{,}800 contracts at a 5\% miss target, maximizing the count and fraction independently. The feasible count range crosses at least one integer threshold in 1{,}500 contracts.
+
+The exact fraction criterion accepts 1{,}090 contracts, while the worst count divided by $N_{\min}$ and the full-input certificate each accept 1{,}089. In the remaining contract accepted by the exact fraction, the feasible volume ranges from 10 to 56 packets. The worst count is one and the worst fraction is $1/36$. Using the common lower count gives $1/10$. This difference shows that the feasible joint distribution of counts and misses can matter even when the count bound is tight. The measured prevalence applies to the constructed collection of contracts.

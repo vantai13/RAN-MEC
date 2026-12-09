@@ -1,0 +1,2 @@
+/tmp/h3-ran-lint.tex:603: WARN [acronym] acronym LTE used before its definition
+-- 0 ERROR, 1 WARN

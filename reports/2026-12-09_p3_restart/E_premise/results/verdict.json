@@ -1,0 +1,185 @@
+{
+  "verdict": "PREMISE FAILS",
+  "flags": {
+    "stands": false,
+    "narrow": false,
+    "fails_share": true,
+    "fails_detour": true
+  },
+  "sourced": {
+    "cells": 192,
+    "clear_either": 72,
+    "clear_share": 36,
+    "clear_worst": 53,
+    "near_share": 148,
+    "p0_all": 192,
+    "p0_majority": 192
+  },
+  "largest_sourced": {
+    "cells": 24,
+    "clear_either": 0,
+    "clear_share": 0,
+    "clear_worst": 0,
+    "near_share": 24,
+    "p0_all": 24,
+    "p0_majority": 24
+  },
+  "all": {
+    "cells": 216,
+    "clear_either": 72,
+    "clear_share": 36,
+    "clear_worst": 53,
+    "near_share": 172,
+    "p0_all": 216,
+    "p0_majority": 216
+  },
+  "by_k": {
+    "1": {
+      "cells": 48,
+      "clear_either": 18,
+      "clear_share": 18,
+      "clear_worst": 0,
+      "near_share": 30,
+      "p0_all": 48,
+      "p0_majority": 48
+    },
+    "2": {
+      "cells": 48,
+      "clear_either": 7,
+      "clear_share": 1,
+      "clear_worst": 6,
+      "near_share": 46,
+      "p0_all": 48,
+      "p0_majority": 48
+    },
+    "4": {
+      "cells": 48,
+      "clear_either": 26,
+      "clear_share": 8,
+      "clear_worst": 26,
+      "near_share": 40,
+      "p0_all": 48,
+      "p0_majority": 48
+    },
+    "8": {
+      "cells": 48,
+      "clear_either": 21,
+      "clear_share": 9,
+      "clear_worst": 21,
+      "near_share": 32,
+      "p0_all": 48,
+      "p0_majority": 48
+    }
+  },
+  "by_gbps": {
+    "0.1": {
+      "cells": 24,
+      "clear_either": 16,
+      "clear_share": 9,
+      "clear_worst": 12,
+      "near_share": 13,
+      "p0_all": 24,
+      "p0_majority": 24
+    },
+    "0.3": {
+      "cells": 24,
+      "clear_either": 9,
+      "clear_share": 4,
+      "clear_worst": 6,
+      "near_share": 20,
+      "p0_all": 24,
+      "p0_majority": 24
+    },
+    "0.5": {
+      "cells": 24,
+      "clear_either": 10,
+      "clear_share": 4,
+      "clear_worst": 7,
+      "near_share": 17,
+      "p0_all": 24,
+      "p0_majority": 24
+    },
+    "0.94": {
+      "cells": 24,
+      "clear_either": 11,
+      "clear_share": 6,
+      "clear_worst": 8,
+      "near_share": 17,
+      "p0_all": 24,
+      "p0_majority": 24
+    },
+    "1.0": {
+      "cells": 24,
+      "clear_either": 11,
+      "clear_share": 6,
+      "clear_worst": 8,
+      "near_share": 17,
+      "p0_all": 24,
+      "p0_majority": 24
+    },
+    "2.0": {
+      "cells": 24,
+      "clear_either": 12,
+      "clear_share": 7,
+      "clear_worst": 9,
+      "near_share": 17,
+      "p0_all": 24,
+      "p0_majority": 24
+    },
+    "5.0": {
+      "cells": 24,
+      "clear_either": 3,
+      "clear_share": 0,
+      "clear_worst": 3,
+      "near_share": 23,
+      "p0_all": 24,
+      "p0_majority": 24
+    },
+    "10.0": {
+      "cells": 24,
+      "clear_either": 0,
+      "clear_share": 0,
+      "clear_worst": 0,
+      "near_share": 24,
+      "p0_all": 24,
+      "p0_majority": 24
+    },
+    "25.0": {
+      "cells": 24,
+      "clear_either": 0,
+      "clear_share": 0,
+      "clear_worst": 0,
+      "near_share": 24,
+      "p0_all": 24,
+      "p0_majority": 24
+    }
+  },
+  "by_model": {
+    "Llama-3-8B": {
+      "cells": 96,
+      "clear_either": 38,
+      "clear_share": 36,
+      "clear_worst": 19,
+      "near_share": 52,
+      "p0_all": 96,
+      "p0_majority": 96
+    },
+    "Qwen3-14B": {
+      "cells": 96,
+      "clear_either": 34,
+      "clear_share": 0,
+      "clear_worst": 34,
+      "near_share": 96,
+      "p0_all": 96,
+      "p0_majority": 96
+    }
+  },
+  "baseline_choices": {
+    "P3b": 110,
+    "P3": 82
+  },
+  "true_choices": {
+    "P3_true": 60,
+    "P3b_true": 132
+  }
+}

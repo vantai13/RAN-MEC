@@ -1,0 +1,14 @@
+{
+  "truth_epa": {
+    "audited": 648,
+    "matched_cases": 108,
+    "observations": 648,
+    "radio_activation": 180
+  },
+  "truth_eva": {
+    "audited": 648,
+    "matched_cases": 108,
+    "observations": 648,
+    "radio_activation": 180
+  }
+}

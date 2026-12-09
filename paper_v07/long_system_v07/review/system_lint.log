@@ -1,0 +1,4 @@
+sections/system.tex:3: WARN [acronym] acronym RAN is never defined in this file
+sections/system.tex:28: WARN [acronym] acronym HARQ is never defined in this file
+sections/system.tex:31: WARN [acronym] acronym LTE is never defined in this file
+-- 0 ERROR, 3 WARN

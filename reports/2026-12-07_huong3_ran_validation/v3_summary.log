@@ -1,0 +1,50 @@
+{
+  "gain_pp": -0.07194737563382403,
+  "signal": false,
+  "8_ms": {
+    "add_mean": {
+      "marginal": {
+        "probe_count": 240,
+        "retained_packets": 12762,
+        "received_packets": 29188,
+        "retained_share": 0.43723447992325615,
+        "episodes_violating_floor": 21,
+        "observed_violation_rate": 0.0875,
+        "zero_floor_episodes": 0,
+        "q": 8.333333333333332
+      },
+      "tolerance": {
+        "probe_count": 240,
+        "retained_packets": 9595,
+        "received_packets": 29188,
+        "retained_share": 0.32873098533643963,
+        "episodes_violating_floor": 11,
+        "observed_violation_rate": 0.04583333333333333,
+        "zero_floor_episodes": 0,
+        "q": 10.166666666666668
+      }
+    },
+    "scaled_mask2": {
+      "marginal": {
+        "probe_count": 240,
+        "retained_packets": 14588,
+        "received_packets": 29188,
+        "retained_share": 0.49979443606961765,
+        "episodes_violating_floor": 19,
+        "observed_violation_rate": 0.07916666666666666,
+        "zero_floor_episodes": 0,
+        "q": 5.0
+      },
+      "tolerance": {
+        "probe_count": 240,
+        "retained_packets": 9574,
+        "received_packets": 29188,
+        "retained_share": 0.3280115115801014,
+        "episodes_violating_floor": 14,
+        "observed_violation_rate": 0.058333333333333334,
+        "zero_floor_episodes": 0,
+        "q": 8.0
+      }
+    }
+  }
+}

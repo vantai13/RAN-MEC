@@ -1,0 +1,12 @@
+# Brief B · A second real dataset for RAN + edge timing (Codex, network on)
+
+Read `briefs/COMMON.md` first. Output folder: `B_datasets/`. Data folder: `/home/vantai/papers/r2/ranmec/datasets/`.
+
+## Why
+A lever claim needs the effect measured on at least two independent real datasets. SMEC's repository (job A handles it) is one. Find others that let us measure where deadline misses of edge-offloaded mobile applications come from (radio access vs transport vs edge compute), and whether a RAN or edge decision could change them.
+
+## Tasks
+1. Search (GitHub, Zenodo, IEEE DataPort open-access items, Kaggle public datasets, paper artifact pages, 2020–2026) for public datasets with per-request or per-packet timing that includes at least two of: radio access (uplink/downlink delay, BSR, PRB, MCS, grants, HARQ), transport, edge processing or queueing, end-to-end application latency. Candidates to check include (verify each, do not assume): artifacts of edge-video-analytics or AR offloading papers (Tutti, ARMA, SMEC baselines), 5G latency measurement studies with released data (e.g. "A Variegated Look at 5G in the Wild" SIGCOMM 2021, Lumos5G, 5Gophers), MobileInsight-based datasets, O-RAN datasets (Colosseum, OpenRAN Gym, srsRAN/OAI testbed traces), WolfLatency, 5G_E2E-dataset, ULR-MC5G, BUPT Edge-Computing-Dataset, EdgeWorkloadsTraces, and any 2024–2026 dataset you find. Log every query and result count in `B_datasets/SEARCH_LOG.md`.
+2. For each relevant dataset, record in `B_datasets/DATASETS.md`: URL, license, size, collection setting (commercial network or testbed, technology, app), fields, time resolution, clock synchronization, per-request IDs, what decision could be evaluated with it (server selection, uplink scheduling, frame adaptation, migration timing, ...), download access (open / registration / request). Rank them by usefulness for measuring a RAN–edge lever.
+3. Download the top 2–4 open datasets (each under 2 GB) into the data folder. For the best one, compute a first decomposition: latency components with n, p50/p95/p99, and the share of requests above a deadline taken from the dataset's own paper or app (cite it). Scripts in `B_datasets/code/`, results in `B_datasets/first_look/`.
+4. Write `B_datasets/REPORT.md` (Vietnamese): ranked table, what each dataset can and cannot answer, first-look numbers, recommended pairing with SMEC for a two-dataset lever test.

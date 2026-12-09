@@ -1,0 +1,13 @@
+{
+  "experiment": "E1",
+  "scenarios": 120,
+  "policy_episodes": 3840,
+  "checks": 1597440,
+  "summary_rows": 192,
+  "oracle_violations": 0,
+  "oracle_milp_scenarios": 20,
+  "elapsed_seconds": 22.88486797599944,
+  "workers": 4,
+  "shard": 0,
+  "shards": 1
+}

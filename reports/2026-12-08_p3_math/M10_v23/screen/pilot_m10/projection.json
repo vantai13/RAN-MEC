@@ -1,0 +1,145 @@
+{
+  "worker_count": 32,
+  "assumed_parallel_efficiency": 0.9,
+  "pilot_wall_seconds": 336.76,
+  "pilot_total_cpu_seconds": 957.7287847910001,
+  "pilot_serial_scoring_seconds": 5.66,
+  "full_pytest_seconds": 59.63,
+  "peak_worker_rss_kib": 122520,
+  "pilot_oracle_points": {
+    "train": {
+      "MILP": 347,
+      "witness-optimal": 254
+    },
+    "test": {
+      "witness-optimal": 244,
+      "MILP": 266
+    }
+  },
+  "pilot_cells": [
+    {
+      "job": {
+        "regime": "urban_macro_vr_g3",
+        "generator": "G1",
+        "variant": "max-gap",
+        "parameters": {
+          "g1_delta_a_ms": 10,
+          "g1_delta_b_ms": 0.5
+        },
+        "load": 0.7,
+        "competitors": 4,
+        "clock": "arrival",
+        "harq": false
+      },
+      "cpu_seconds": 205.25911461,
+      "wall_seconds": 205.27716519299793,
+      "peak_rss_kib": 111920,
+      "raw_bytes": 7527965,
+      "train_seeds": 10,
+      "test_seeds": 10
+    },
+    {
+      "job": {
+        "regime": "urban_macro_vr_g3",
+        "generator": "G1",
+        "variant": "nominal",
+        "parameters": {
+          "g1_delta_a_ms": 6,
+          "g1_delta_b_ms": 3
+        },
+        "load": 0.7,
+        "competitors": 1,
+        "clock": "arrival",
+        "harq": false
+      },
+      "cpu_seconds": 117.306840341,
+      "wall_seconds": 117.31429715500053,
+      "peak_rss_kib": 99200,
+      "raw_bytes": 3230836,
+      "train_seeds": 10,
+      "test_seeds": 10
+    },
+    {
+      "job": {
+        "regime": "urban_macro_vr_g3",
+        "generator": "G4",
+        "variant": "long-hold",
+        "parameters": {
+          "common_path_ms": 3,
+          "g4_hold_ms": 66.5,
+          "g4_q_a_cap_frames": 4,
+          "g4_mu_a_fps": 120
+        },
+        "load": 1.1,
+        "competitors": 4,
+        "clock": "arrival",
+        "harq": false
+      },
+      "cpu_seconds": 301.02275776100004,
+      "wall_seconds": 301.0306163870009,
+      "peak_rss_kib": 117520,
+      "raw_bytes": 7933286,
+      "train_seeds": 10,
+      "test_seeds": 10
+    },
+    {
+      "job": {
+        "regime": "urban_macro_vr_g3",
+        "generator": "G6",
+        "variant": "g6_hold_ms=5",
+        "parameters": {
+          "g1_delta_a_ms": 6,
+          "g1_delta_b_ms": 3,
+          "g6_hold_ms": 5
+        },
+        "load": 1.1,
+        "competitors": 4,
+        "clock": "arrival",
+        "harq": false
+      },
+      "cpu_seconds": 334.140072079,
+      "wall_seconds": 334.1504233910018,
+      "peak_rss_kib": 122520,
+      "raw_bytes": 7907629,
+      "train_seeds": 10,
+      "test_seeds": 10
+    }
+  ],
+  "m9_release_stress": {
+    "job": {
+      "regime": "urban_macro_vr_g3",
+      "generator": "G4",
+      "variant": "long-hold",
+      "parameters": {
+        "common_path_ms": 3,
+        "g4_hold_ms": 66.5,
+        "g4_q_a_cap_frames": 4,
+        "g4_mu_a_fps": 120
+      },
+      "load": 1.1,
+      "competitors": 4,
+      "clock": "release",
+      "harq": false
+    },
+    "cpu_seconds": 411.531670135,
+    "wall_seconds": 411.9750459749994,
+    "peak_rss_kib": 123084,
+    "raw_bytes": 7951606,
+    "train_seeds": 10,
+    "test_seeds": 10
+  },
+  "projection": {
+    "cell_count": 592,
+    "cells_by_clock": {
+      "arrival": 296,
+      "release": 296
+    },
+    "cpu_seconds": 146176.049231952,
+    "run_minutes": 84.59262108330556,
+    "scoring_minutes": 13.961333333333334,
+    "total_minutes": 99.54778774997222,
+    "peak_raw_cell_bytes": 7951606,
+    "raw_gib": 4.384062021970749
+  },
+  "peak_32_workers_gib": 3.7562255859375
+}

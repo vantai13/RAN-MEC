@@ -1,0 +1,43 @@
+{
+  "benchmark_only": true,
+  "trace_condition": "reused/padded for compute only",
+  "scenarios": 40,
+  "projected_full_nominal_cpu_s": 417.82176104,
+  "planning_workers": 4,
+  "assumed_utilization": 0.9,
+  "projected_worker_wall_s": 116.06160028888888,
+  "runs": [
+    {
+      "dataset": "edaf",
+      "seed": 8201,
+      "tune_cpu_s": 0.6513876729999999,
+      "eval_cpu_s": 0.457138434,
+      "oracle": "milp",
+      "downshift_oracle": "greedy_certificate"
+    },
+    {
+      "dataset": "edaf",
+      "seed": 8202,
+      "tune_cpu_s": 0.582723026,
+      "eval_cpu_s": 0.26056687700000003,
+      "oracle": "milp",
+      "downshift_oracle": "greedy_certificate"
+    },
+    {
+      "dataset": "ranalyzer",
+      "seed": 8201,
+      "tune_cpu_s": 0.5859702030000005,
+      "eval_cpu_s": 0.4539849149999995,
+      "oracle": "milp",
+      "downshift_oracle": "milp"
+    },
+    {
+      "dataset": "ranalyzer",
+      "seed": 8202,
+      "tune_cpu_s": 0.6390076589999998,
+      "eval_cpu_s": 0.25863403399999996,
+      "oracle": "milp",
+      "downshift_oracle": "greedy_certificate"
+    }
+  ]
+}

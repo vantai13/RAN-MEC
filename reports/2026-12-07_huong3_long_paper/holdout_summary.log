@@ -1,0 +1,110 @@
+[
+  {
+    "group": "all",
+    "budget": 64,
+    "deadline": 8,
+    "method": "bucket",
+    "safe": 550,
+    "unsafe": 98,
+    "true_approve": 272,
+    "false_approve": 0,
+    "miss_gap_total": 81538,
+    "approval_percent": 49.45454545454545
+  },
+  {
+    "group": "all",
+    "budget": 64,
+    "deadline": 8,
+    "method": "full",
+    "safe": 550,
+    "unsafe": 98,
+    "true_approve": 488,
+    "false_approve": 0,
+    "miss_gap_total": 12607,
+    "approval_percent": 88.72727272727273
+  },
+  {
+    "group": "all",
+    "budget": 64,
+    "deadline": 8,
+    "method": "hybrid",
+    "safe": 550,
+    "unsafe": 98,
+    "true_approve": 281,
+    "false_approve": 0,
+    "miss_gap_total": 68657,
+    "approval_percent": 51.09090909090909
+  },
+  {
+    "group": "all",
+    "budget": 64,
+    "deadline": 8,
+    "method": "hybrid_no_pack",
+    "safe": 550,
+    "unsafe": 98,
+    "true_approve": 281,
+    "false_approve": 0,
+    "miss_gap_total": 107872,
+    "approval_percent": 51.09090909090909
+  },
+  {
+    "group": "all",
+    "budget": 64,
+    "deadline": 8,
+    "method": "hybrid_pointwise",
+    "safe": 550,
+    "unsafe": 98,
+    "true_approve": 11,
+    "false_approve": 0,
+    "miss_gap_total": 263011,
+    "approval_percent": 2.0
+  },
+  {
+    "group": "all",
+    "budget": 64,
+    "deadline": 8,
+    "method": "hybrid_segment",
+    "safe": 550,
+    "unsafe": 98,
+    "true_approve": 281,
+    "false_approve": 0,
+    "miss_gap_total": 68640,
+    "approval_percent": 51.09090909090909
+  },
+  {
+    "group": "all",
+    "budget": 64,
+    "deadline": 8,
+    "method": "hybrid_segment_no_pack",
+    "safe": 550,
+    "unsafe": 98,
+    "true_approve": 281,
+    "false_approve": 0,
+    "miss_gap_total": 107855,
+    "approval_percent": 51.09090909090909
+  },
+  {
+    "group": "all",
+    "budget": 64,
+    "deadline": 8,
+    "method": "segment",
+    "safe": 550,
+    "unsafe": 98,
+    "true_approve": 64,
+    "false_approve": 0,
+    "miss_gap_total": 136532,
+    "approval_percent": 11.636363636363637
+  },
+  {
+    "group": "all",
+    "budget": 64,
+    "deadline": 8,
+    "method": "slot",
+    "safe": 550,
+    "unsafe": 98,
+    "true_approve": 38,
+    "false_approve": 0,
+    "miss_gap_total": 213664,
+    "approval_percent": 6.909090909090909
+  }
+]

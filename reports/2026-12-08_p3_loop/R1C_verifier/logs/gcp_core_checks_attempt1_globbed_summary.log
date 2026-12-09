@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/vantai/brainstorm_idea/r2/reports/2026-12-08_p3_loop/R1C_verifier/code/runs/verifier_checks.py", line 88, in <module>
+    main()
+    ~~~~^^
+  File "/home/vantai/brainstorm_idea/r2/reports/2026-12-08_p3_loop/R1C_verifier/code/runs/verifier_checks.py", line 20, in main
+    config = json.loads((root / 'configuration.json').read_text())
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../results/gcp_core_summary/configuration.json'
+gcp_core_00 designs 1 / 1
+gcp_core_01 designs 1 / 1
+gcp_core_02 designs 1 / 1
+gcp_core_03 designs 1 / 1
+gcp_core_04 designs 1 / 1
+gcp_core_05 designs 1 / 1
+gcp_core_06 designs 1 / 1
+gcp_core_07 designs 1 / 1
+gcp_core_08 designs 1 / 1
+gcp_core_09 designs 1 / 1
+gcp_core_10 designs 1 / 1
+gcp_core_11 designs 1 / 1

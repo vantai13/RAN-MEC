@@ -1,0 +1,187 @@
+PIPELINE_START 2026-12-09T06:08:57+00:00 mode=pilot panel=pilot workers=30 shard=0/1
+GRID configurations_per_arm=24 copy_arms=7 extended_arms=8 sensitivity_arms=1 hint_branches=2 panel_cells=7
+Python 3.14.5
+code/env.sh: OK
+code/p3m/__init__.py: OK
+code/p3m/channel.py: OK
+code/p3m/config.py: OK
+code/p3m/coupling.py: OK
+code/p3m/frontier.py: OK
+code/p3m/ladder.py: OK
+code/p3m/ladder_calibration.py: OK
+code/p3m/ladder_link.py: OK
+code/p3m/ladder_oracle.py: OK
+code/p3m/lte_tbs.py: OK
+code/p3m/mechanisms.py: OK
+code/p3m/metrics.py: OK
+code/p3m/migration.py: OK
+code/p3m/mobility.py: OK
+code/p3m/nr.py: OK
+code/p3m/oracle.py: OK
+code/p3m/policies.py: OK
+code/p3m/radio.py: OK
+code/p3m/readiness.py: OK
+code/p3m/resync_slot.py: OK
+code/p3m/sim.py: OK
+code/p3m/traffic.py: OK
+code/requirements.txt: OK
+code/runs/__init__.py: OK
+code/runs/benchmark.py: OK
+code/runs/e3.py: OK
+code/runs/e3_config.py: OK
+code/runs/experiments.py: OK
+code/runs/ladder.py: OK
+code/runs/ladder_fix_audit.py: OK
+code/runs/ladder_link_audit.py: OK
+code/runs/ladder_pilot_ledger.py: OK
+code/runs/ladder_rescore.py: OK
+code/runs/panel.py: OK
+code/runs/r1a.py: OK
+code/runs/r1a_config.py: OK
+code/runs/r2a.py: OK
+code/runs/r2a_methods_score.py: OK
+code/runs/r2a_panels.py: OK
+code/runs/r2a_plot_frontier.py: OK
+code/runs/r2a_score.py: OK
+code/runs/report.py: OK
+code/runs/rescore.py: OK
+code/screen/aggregate.py: OK
+code/screen/check_pilot.py: OK
+code/screen/compare_m9.py: OK
+code/screen/m8_diagnostics.py: OK
+code/screen/own_summary.py: OK
+code/screen/ownpoint.py: OK
+code/screen/project.py: OK
+code/screen/screen.py: OK
+code/screen/test_ownpoint.py: OK
+code/screen/test_screen.py: OK
+gcp/pipeline_ladder.sh: OK
+tests/__init__.py: OK
+tests/test_ladder.py: OK
+tests/test_mechanisms.py: OK
+tests/test_r1a.py: OK
+tests/test_r2a.py: OK
+tests/test_r2a_scores.py: OK
+tests/test_r3a.py: OK
+tests/test_r3a_b.py: OK
+tests/test_resync_slot.py: OK
+tests/test_v1_tbs.py: OK
+tests/test_v21.py: OK
+tests/test_v2_features.py: OK
+tests/test_v2_fifo.py: OK
+tests/test_v3_bounds.py: OK
+tests/test_v4_edf.py: OK
+tests/test_v5_reproduction.py: OK
+tests/test_ladder_fix4.py: OK
+M2_params/params.yaml: OK
+M2_params/params.yaml: OK
+family,source,role,size_mb,dynamic_fraction,cold_source_ms,cold_model_ms,cold_error,edgewarp_source_ms,edgewarp_model_ms,edgewarp_error,model_ratio,source_ratio,ratio_error
+sim,Figure 13,held-out,3.0,0.2,91,100.1356532069051,0.10039179348247362,31,23.933412617614565,0.22795443168985274,4.183927081640127,2.9,0.44273347642763006
+sim,Figure 13,held-out,3.0,0.6,90,100.1356532069051,0.11261836896561217,39,70.88749882836652,0.817628175086321,1.4125996101139708,2.3076923076923075,0.3878735022839459
+sim,Figure 13,held-out,3.0,1.0,89,100.1356532069051,0.12511969895399,53,119.32415464153641,1.2513991441799321,0.8391901330264959,1.7,0.5063587452785319
+........................................................................ [ 57%]
+.....................................................                    [100%]
+125 passed in 18.39s
+completed=1/30 {'cell': 'main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc', 'panel': 'main', 'region': 'sourced_profiles', 'train': 10, 'evaluated': 2, 'cpu_s': 238.789985482, 'wall_s': 238.80208701000083, 'start_s': 7294.30272044, 'end_s': 7533.104807649}
+completed=2/30 {'cell': 'main_sim100_uma_v30_f60_d15_x5_b1_h100_driving', 'panel': 'main', 'region': 'sim_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 269.850996334, 'wall_s': 269.87807787900056, 'start_s': 7294.750318947, 'end_s': 7564.628397014}
+completed=3/30 {'cell': 'main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving', 'panel': 'main', 'region': 'sourced_profiles', 'train': 10, 'evaluated': 2, 'cpu_s': 333.03818809800003, 'wall_s': 333.0490730370002, 'start_s': 7294.279807964, 'end_s': 7627.328881262}
+completed=4/30 {'cell': 'main_sim60_umi_v3_f60_d10_x10_b1_h100_misc', 'panel': 'main', 'region': 'sim_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 341.92083879200004, 'wall_s': 341.9428676330008, 'start_s': 7294.73940532, 'end_s': 7636.68227314}
+completed=5/30 {'cell': 'main_sim20_umi_v3_f60_d10_x2_b1_h100_misc', 'panel': 'main', 'region': 'sim_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 358.59123404599995, 'wall_s': 358.6398331529999, 'start_s': 7294.712499454, 'end_s': 7653.35233293}
+completed=6/30 {'cell': 'main_sim60_uma_v30_f60_d10_x5_b1_h100_driving', 'panel': 'main', 'region': 'sim_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 379.86744485400004, 'wall_s': 379.90661985099996, 'start_s': 7294.738128625, 'end_s': 7674.644748685}
+completed=7/30 {'cell': 'main_carmap23_umi_v3_f90_d15_x10_b1_h100_misc', 'panel': 'main', 'region': 'sourced_profiles', 'train': 10, 'evaluated': 2, 'cpu_s': 401.727173326, 'wall_s': 401.8026798440005, 'start_s': 7294.671489199, 'end_s': 7696.474169251}
+completed=8/30 {'cell': 'main_emp046_uma_v3_f90_d15_x5_b1_h100_misc', 'panel': 'main', 'region': 'emp_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 415.45850495300004, 'wall_s': 415.47122509400015, 'start_s': 7294.692965822, 'end_s': 7710.164191071}
+completed=9/30 {'cell': 'main_carmap23_uma_v30_f60_d15_x5_b1_h100_driving', 'panel': 'main', 'region': 'sourced_profiles', 'train': 10, 'evaluated': 2, 'cpu_s': 416.822188994, 'wall_s': 416.86136087999967, 'start_s': 7294.668813825, 'end_s': 7711.530174863}
+completed=10/30 {'cell': 'main_sim60_umi_v60_f60_d15_x2_b1_h100_driving', 'panel': 'main', 'region': 'sim_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 419.04078395199997, 'wall_s': 419.05427684999995, 'start_s': 7294.743446131, 'end_s': 7713.797723195}
+completed=11/30 {'cell': 'main_carmap43_uma_v3_f60_d20_x5_b1_h100_misc', 'panel': 'main', 'region': 'sourced_profiles', 'train': 10, 'evaluated': 2, 'cpu_s': 423.051272681, 'wall_s': 423.06510587700086, 'start_s': 7294.674493555, 'end_s': 7717.739599553}
+completed=12/30 {'cell': 'main_carmap43_umi_v60_f90_d10_x5_b1_h100_driving', 'panel': 'main', 'region': 'sourced_profiles', 'train': 10, 'evaluated': 2, 'cpu_s': 428.933708143, 'wall_s': 428.9658435900001, 'start_s': 7294.680123936, 'end_s': 7723.645967811}
+completed=13/30 {'cell': 'main_carmap54_umi_v30_f90_d15_x5_b1_h100_driving', 'panel': 'main', 'region': 'sourced_profiles', 'train': 10, 'evaluated': 2, 'cpu_s': 429.685306375, 'wall_s': 429.7173206790003, 'start_s': 7294.685407031, 'end_s': 7724.402727915}
+completed=14/30 {'cell': 'main_sim100_umi_v3_f60_d15_x10_b1_h100_misc', 'panel': 'main', 'region': 'sim_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 433.00920388500003, 'wall_s': 433.028792176, 'start_s': 7294.752425046, 'end_s': 7727.781217385}
+completed=15/30 {'cell': 'main_sim100_umi_v60_f60_d15_x10_b1_h100_driving', 'panel': 'main', 'region': 'sim_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 434.593640285, 'wall_s': 434.6119803219999, 'start_s': 7294.757555377, 'end_s': 7729.369535836}
+completed=16/30 {'cell': 'main_emp046_umi_v60_f60_d20_x2_b1_h100_driving', 'panel': 'main', 'region': 'emp_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 436.31954463700004, 'wall_s': 436.33479739500035, 'start_s': 7294.705172647, 'end_s': 7731.039970183}
+completed=17/30 {'cell': 'main_sim20_umi_v60_f60_d10_x5_b1_h100_driving', 'panel': 'main', 'region': 'sim_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 436.64315150100003, 'wall_s': 436.6714701589999, 'start_s': 7294.72084097, 'end_s': 7731.392311278}
+completed=18/30 {'cell': 'main_emp046_umi_v3_f90_d20_x2_b1_h100_misc', 'panel': 'main', 'region': 'emp_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 438.30572987, 'wall_s': 438.3246861690004, 'start_s': 7294.70328999, 'end_s': 7733.027976357}
+completed=19/30 {'cell': 'main_sim100_uma_v3_f90_d15_x10_b1_h100_misc', 'panel': 'main', 'region': 'sim_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 450.613798001, 'wall_s': 450.64572347099966, 'start_s': 7294.66702411, 'end_s': 7745.312747724}
+completed=20/30 {'cell': 'main_emp046_uma_v30_f60_d10_x5_b1_h100_driving', 'panel': 'main', 'region': 'emp_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 451.462807383, 'wall_s': 451.47462685699975, 'start_s': 7294.662789388, 'end_s': 7746.137416382}
+completed=21/30 {'cell': 'main_sim20_uma_v30_f60_d10_x2_b1_h100_driving', 'panel': 'main', 'region': 'sim_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 454.27752108, 'wall_s': 454.29340096299984, 'start_s': 7294.711745599, 'end_s': 7749.005146685}
+completed=22/30 {'cell': 'hint_sweep_carmap54_uma_v60_f90_d20_x10_b1_h200_misc', 'panel': 'hint_sweep', 'region': 'extended_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 472.24320851899995, 'wall_s': 472.25737499799925, 'start_s': 7294.688362333, 'end_s': 7766.945737552}
+completed=23/30 {'cell': 'main_emp046_uma_v60_f60_d15_x10_b1_h100_driving', 'panel': 'main', 'region': 'emp_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 473.81939252899997, 'wall_s': 473.8306361819996, 'start_s': 7294.698831601, 'end_s': 7768.529467922}
+completed=24/30 {'cell': 'link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving', 'panel': 'link10', 'region': 'extended_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 474.19151297599996, 'wall_s': 474.20394574200054, 'start_s': 7294.66722428, 'end_s': 7768.871170175}
+completed=25/30 {'cell': 'main_carmap54_uma_v60_f60_d10_x10_b1_h100_driving', 'panel': 'main', 'region': 'sourced_profiles', 'train': 10, 'evaluated': 2, 'cpu_s': 479.72627478, 'wall_s': 479.74933509899984, 'start_s': 7294.680901193, 'end_s': 7774.430236525}
+completed=26/30 {'cell': 'old_path20_carmap43_uma_v60_f90_d20_x20_b1_h100_driving', 'panel': 'old_path20', 'region': 'extended_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 486.545489862, 'wall_s': 486.5576697959996, 'start_s': 7294.68605044, 'end_s': 7781.243720354}
+completed=27/30 {'cell': 'main_carmap43_uma_v60_f90_d20_x10_b1_h100_driving', 'panel': 'main', 'region': 'sourced_profiles', 'train': 10, 'evaluated': 2, 'cpu_s': 497.12842371000005, 'wall_s': 497.1407347249997, 'start_s': 7294.675563114, 'end_s': 7791.81629799}
+completed=28/30 {'cell': 'main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving', 'panel': 'main', 'region': 'sourced_profiles', 'train': 10, 'evaluated': 2, 'cpu_s': 519.517616382, 'wall_s': 519.5506713559998, 'start_s': 7294.65890141, 'end_s': 7814.209572941}
+completed=29/30 {'cell': 'hint_sweep_carmap54_uma_v60_f90_d20_x10_b1_h50_misc', 'panel': 'hint_sweep', 'region': 'extended_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 523.129381912, 'wall_s': 523.1509076920001, 'start_s': 7294.686261133, 'end_s': 7817.837169272}
+completed=30/30 {'cell': 'radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving', 'panel': 'radio_stress', 'region': 'extended_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 640.042986429, 'wall_s': 640.0975180059995, 'start_s': 7294.667296536, 'end_s': 7934.764814658}
+RUN_EXIT cells=30 workers=30 wall_s=641.371
+	Command being timed: "/home/ubuntu/p3math/M10_v23/.venv/bin/python3 -u -m runs.ladder --mode pilot --workers 30 --timing-output /home/ubuntu/p3restart/ladder/gcp/runs/pilot_v5_fix4_measured/timing_extra --shard-index 0 --shard-count 1 --output /home/ubuntu/p3restart/ladder/gcp/runs/pilot_v5_fix4_measured/data"
+	User time (seconds): 1.02
+	System time (seconds): 0.09
+	Percent of CPU this job got: 0%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:42.22
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 120892
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 22129
+	Voluntary context switches: 918
+	Involuntary context switches: 9
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 5192
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+gcp/runs/pilot_v5_fix4_measured/calibration.csv: OK
+gcp/runs/pilot_v5_fix4_measured/calibration.log: OK
+gcp/runs/pilot_v5_fix4_measured/code.sha256: OK
+gcp/runs/pilot_v5_fix4_measured/data/episode_blocking.csv: OK
+gcp/runs/pilot_v5_fix4_measured/data/grid.csv: OK
+gcp/runs/pilot_v5_fix4_measured/data/headroom_main.csv: OK
+gcp/runs/pilot_v5_fix4_measured/data/headroom_sensitivity.csv: OK
+gcp/runs/pilot_v5_fix4_measured/data/raw/link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/data/raw/main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/data/raw/main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/data/raw/main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/data/raw/main_emp046_uma_v30_f60_d10_x5_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/data/raw/main_sim100_uma_v3_f90_d15_x10_b1_h100_misc.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/data/raw/radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/data/summary_main.csv: OK
+gcp/runs/pilot_v5_fix4_measured/data/summary_sensitivity.csv: OK
+gcp/runs/pilot_v5_fix4_measured/data/timing.csv: OK
+gcp/runs/pilot_v5_fix4_measured/m10_params.sha256: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/episode_blocking.csv: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/grid.csv: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/headroom_main.csv: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/headroom_sensitivity.csv: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/hint_sweep_carmap54_uma_v60_f90_d20_x10_b1_h200_misc.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/hint_sweep_carmap54_uma_v60_f90_d20_x10_b1_h50_misc.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_carmap23_uma_v30_f60_d15_x5_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_carmap23_umi_v3_f90_d15_x10_b1_h100_misc.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_carmap43_uma_v3_f60_d20_x5_b1_h100_misc.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_carmap43_uma_v60_f90_d20_x10_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_carmap43_umi_v60_f90_d10_x5_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_carmap54_uma_v60_f60_d10_x10_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_carmap54_umi_v30_f90_d15_x5_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_emp046_uma_v3_f90_d15_x5_b1_h100_misc.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_emp046_uma_v60_f60_d15_x10_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_emp046_umi_v3_f90_d20_x2_b1_h100_misc.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_emp046_umi_v60_f60_d20_x2_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_sim100_uma_v30_f60_d15_x5_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_sim100_umi_v3_f60_d15_x10_b1_h100_misc.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_sim100_umi_v60_f60_d15_x10_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_sim20_uma_v30_f60_d10_x2_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_sim20_umi_v3_f60_d10_x2_b1_h100_misc.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_sim20_umi_v60_f60_d10_x5_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_sim60_uma_v30_f60_d10_x5_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_sim60_umi_v3_f60_d10_x10_b1_h100_misc.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/main_sim60_umi_v60_f60_d15_x2_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/raw/old_path20_carmap43_uma_v60_f90_d20_x20_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/summary_main.csv: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/summary_sensitivity.csv: OK
+gcp/runs/pilot_v5_fix4_measured/timing_extra/timing.csv: OK
+PIPELINE_EXIT rc=0 2026-12-09T06:19:59+00:00

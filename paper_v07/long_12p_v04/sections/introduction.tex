@@ -1,0 +1,23 @@
+\section{Introduction}
+\label{sec:intro}
+During planned edge maintenance, an operator can prepare a second replica, direct new sessions to it, and let existing sessions drain at the source. The change can concentrate arrivals while the downlink service falls. Packets already queued then consume capacity that new arrivals need before their deadlines. This can cause deadline violations even when total capacity over the transition exceeds total offered traffic.
+
+A network digital twin can evaluate the candidate change before dispatch. The edge domain supplies bounds on arrivals at the queue boundary. The radio access network (RAN) supplies the backlog and available service of the protected class. The domains share a byte budget for their messages. This gives a decision problem as well as an encoding problem. One more edge record can preserve local timing or cumulative arrival information, whereas one more RAN record can preserve service near a deadline. We ask when each record changes what the verifier can approve.
+
+\subsection{Related Work}
+In~\cite{DoDuy:WCL:22}, a digital twin assists multi-access edge computing (MEC) offloading and server selection. A twin framework in~\cite{Khaldi:OJCOMS:26} includes a MEC migration use case. Radio and edge scheduling in~\cite{Zhang:NSDI:26} support application objectives. Worker profiles in~\cite{Jimenez:arXiv:26} guide resource decisions during transitions. We use a given dispatch plan and ready replicas to isolate the information needed to certify one cutover.
+
+The 6G architecture in~\cite{Robitzsch:GCW:24} coordinates deterministic service provisioning across technology domains. The orchestration framework in~\cite{Buzcu:arXiv:26} composes domain-specific twins and simulators for what-if queries. A cutover certificate can serve such a query with local models retained in each domain. The question is which parts of their arrival and service descriptions affect the resulting deadline decision.
+
+Network calculus develops cumulative arrival and service bounds~\cite{LeBoudec:Book:01}. Time-varying service descriptions capture scheduled intermittence~\cite{Falk:RTNS:19}, and Deterministic Networking uses traffic specifications such as leaky buckets~\cite{Finn:RFC:22}. We apply these tools to a finite-window count of late packets. We then compare compact messages at equal byte cost and examine how starting fidelity and burst timing affect additional approvals. Separately, we use split conformal calibration~\cite{Angelopoulos:FTML:23} to assess which service information packet-level radio probes supply.
+
+\subsection{Motivation and Contributions}
+The two messages can describe the same transition in different amounts of detail. An arrival or service record is valuable for the decision if its reduction in the certified late-packet count is large enough to move an episode across the approval threshold. This distinction motivates our three contributions.
+\begin{itemize}
+\item We derive a conditional deadline certificate from the arrival envelope, service floor, initial backlog, and common clock offset. An exact robust reference separates uncertainty in the input contract, conservatism of the count bound, and information lost to encoding.
+\item We compare adding one edge or RAN record at equal byte cost. In controlled queues, changing burst timing can reverse which domain's additional record enables approval. A larger evaluation compares fixed splits and arrival encodings and bounds the room for adaptive selection on the tested grids.
+\item We derive how a service reserve for an entire block can constrain the service available before a deadline within the block. Packet-level radio simulation measures how payload reserves change with block duration at the socket boundary.
+\end{itemize}
+
+\subsection{Paper Organization}
+Section~\ref{sec:model} describes the cutover and its contracts. Section~\ref{sec:bound} derives the certificate, the information comparison, and the conditions for using block reserves. Section~\ref{sec:settings} describes the evaluation, and Section~\ref{sec:results} presents the results and deployment conditions.

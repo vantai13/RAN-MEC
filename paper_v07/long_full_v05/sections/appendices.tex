@@ -1,0 +1,56 @@
+\appendices
+\section{Workload recurrence and missed packet counts}
+\label{app:algebra}
+For a realized arrival sequence, let $A(u,v)=\sum_{i=u}^{v-1}a_i$ and let $S(u,v)=\sum_{i=u}^{v-1}s_i$. With $X_t=q_t+a_t$, unrolling~\eqref{eq:queue} gives
+\begin{align}
+X_t=\max\bigl\{q_0+A(0,t+1)-S(0,t),\nonumber\\
+\max_{0\le u\le t}\{A(u,t+1)-S(u,t)\}\bigr\}.
+\label{eq:workloadexact}
+\end{align}
+At $t=0$ this gives $q_0+a_0$, since the second term is $a_0$. To advance one slot, subtract $s_t$ from each candidate, take a maximum with zero, and add $a_{t+1}$. Each old interval then gains the new arrivals and the new preceding service. The zero candidate gives the newly possible busy start at $u=t+1$. This verifies~\eqref{eq:workloadexact} by induction.
+
+The service positions of the cohort from slot $t$ follow exactly the $q_t$ packets ahead of it. Let $m_t$ be the number of its late packets. Then
+\begin{align}
+m_t
+&=a_t-\min\{a_t,[S(t,t+D)-q_t]^+\}\nonumber\\
+&=\min\{a_t,[X_t-S(t,t+D)]^+\}.
+\label{eq:exactcohort}
+\end{align}
+If cumulative service before the deadline falls short of the older backlog, the entire cohort is late. At the other extreme, service may clear all older work and the cohort. The expression covers both cases. Arrivals behind the cohort may use service after it has finished without changing the miss count. Substituting the valid upper bounds on $a_t$ and $X_t$ and the lower bound on $S(t,t+D)$ proves~\eqref{eq:cohort}. The realized queue evaluator sums~\eqref{eq:exactcohort} over eligible slots, and the independent packet evaluator compares each service time with that packet's deadline.
+
+To obtain the aggregate certificate, define a directed edge from $u$ to $v$ on the time grid whenever $u<v$. Assign it the cost $G_j(u,v)$ from~\eqref{eq:aggregate}. Every path from zero to $T$ partitions arrivals by disjoint intervals, and the sum of its edge costs bounds the number of late packets. The minimum path cost is computed in topological order. If an interval crossing a cut makes a bound tighter, the path may use that interval directly. All adjacent-slot paths remain feasible, so the minimum cannot exceed the sum of the cohort caps. This additive graph uses no independence between arrivals or their misses.
+
+The closure step uses a graph with the same vertices and the raw interval bounds as edge costs. If $\widetilde C$ denotes its minimum path cost on every interval, then
+\begin{align}
+\widetilde C(u,v)
+=\min_{u<w\le v}\{C(u,w)+\widetilde C(w,v)\},
+\qquad \widetilde C(v,v)=0 .
+\label{eq:closure}
+\end{align}
+Taking the direct edge shows $\widetilde C\le C$. Joining two paths shows that $\widetilde C$ is subadditive across cuts. Validity follows because all its partitions upper-bound the same arrival sum. Any subadditive upper-bound matrix below $C$ is bounded from above by these minimum partition costs. This last property identifies the ordering used for comparison with the uncompressed reference. Closure is applied to all decoded arrival descriptions ahead of the cohort calculation.
+
+\section{Probability statements at the two boundaries}
+\label{app:prob}
+In the deterministic evaluation, let $\mathcal E$ be the event that the true workload satisfies the traffic, count and backlog bounds, and that at least one declared clock offset gives a valid service lower bound. Proposition~\ref{prop:cert} gives $\mathcal E\cap\{\mathrm{approve}\}\subseteq\{\mathrm{compliant}\}$. In a setting with statistical input descriptions, this implication yields
+\begin{align}
+\Pr(\mathrm{approve},\mathrm{noncompliant})
+\le \Pr(\mathcal E^{\mathrm c}).
+\label{eq:union}
+\end{align}
+If several assertions define $\mathcal E$, their individual failure bounds can be added by a union bound. This inequality relates to all episodes. To convert it to an upper bound conditional on noncompliance or conditional on approval, the corresponding event probability would appear as a denominator. The probe analysis does not establish $\mathcal E$ because the probes measure payload completions between sockets. This is why the queue certificate and the statistical socket decision are evaluated as distinct uses of the evidence.
+
+For a fixed score and a noncompliant candidate, suppose that its score and the scores of the $n_{\mathrm{bad}}$ noncompliant calibration episodes are exchangeable conditional on the scoring rule. In the absence of ties, the candidate rank is uniform on $1,\ldots,n_{\mathrm{bad}}+1$. Counting all tied calibration scores ahead of the candidate gives an inclusive rank that is stochastically no smaller. At the threshold in~\eqref{eq:rank}, this yields the stated bound conditional on noncompliance, marginal over the calibration sample. The observed share of incorrect approvals in Table~\ref{tab:socket} uses the actual noncompliant sample size as its denominator.
+
+For block reserves, the score uses the maximum forecast excess over observed delivery, with the specified normalization. A calibrated maximum therefore targets the probability that any block is below its reserve. For the tolerance variant, let $q$ be the population quantile at level $0.9$ of this score. The event that the $k$th sorted independent calibration score is below $q$ requires at least $k$ observations below $q$. The probability of an observation strictly below $q$ is at most $0.9$, which gives the binomial upper tail used in Section~\ref{subsec:radio_results}. On the complementary event the future probability of a strictly larger score is at most $0.10$. This reasoning includes ties and concerns the calibrated population. A change of channel and target distances can change that population.
+
+\section{Evaluation and reproduction details}
+\label{app:repro}
+The FIFO evaluation crosses the four workload families with nominal offered loads of 5, 8, and 11 packets per slot and service margins of $-1$, 0, and 2 packets per slot. The margins are added to a base service level before applying the time-dependent service changes. The two development phase marks occur at slots 12 and 28. Evaluation samples the first mark from slots 8 through 16 and the second from 25 through 34. The lagged-service family shifts a scheduled service change by three to six slots. Each traffic instance has planned slot caps, a refill rate, and a burst depth. Generation starts with burst tokens, replenishes at the slot boundary up to the bucket capacity for that step, and subtracts the admitted count. A minimum scheduled count is checked in every slot and summed for the count floor. Initial backlog is sampled between zero and eight packets. The service in an evaluation instance is generated above the planned service floor with the same offset throughout the horizon.
+
+The adaptive profiles are stored as half-open segments with exclusive end slots. A two-field record uses two unsigned 16-bit values for either an end slot and value or an affine slope and intercept. A segment-total record uses an end slot, an upper count per slot and a total, stored with widths of 8, 8 and 16 bits. The header, of 20 bytes per domain, carries the message identification, method and domain, an episode identifier, horizon fields, shift radius, and the count floor or initial backlog. Header fields are decoded consistently with the candidate. Tests verify that decoded segments cover the chosen horizon, each method's edge and RAN messages add to the stated budget, and each decoded service segment is a lower bound on its original slots.
+
+For the radio evaluation, reference distances are 120, 360, and 650~m. The transfer distances are 150, 490, and 730~m. Simulated offered rates for the target application range from one to four packets per slot before a temporary increase of three packets per slot. The score uses a FIFO forecast with service integrated across the simulated profile. The labels use the packet identifiers and the difference between actual socket timestamps. In the probe analysis, the calibration files store one maximum residual per episode or the order statistic derived from that population. The two later probe panels use separate calibration and evaluation draws. In particular, the 240-probe tolerance evaluation shares neither its calibration draws nor its test realizations with the original 96-probe evaluation.
+
+The verification checks can be reproduced from the saved artifacts without generating new trajectories. The original FIFO implementation exhaustively enumerates feasible arrivals in small queues and compares its bound to realized packet deadlines. It checks 11{,}673 feasible schedules across the tested parameter combinations. Its separate audit reconstructs 1{,}944 labels across three deadlines from packet traces and verifies 144 serialized bounds with an independent implementation. The manuscript figures read the fixed evaluation outputs, preserve counts by method and split, and store input file hashes. The radio audit reconstructs decisions from timestamps and compares reserve counts with the saved profiles and cutoffs. All plotted rates name their denominator. The manuscript's paired comparisons use only episodes with the same compliant label and byte target for both decisions.
+
+The segmentation comparison enumerates partitions on the original controlled panel, deduplicating by decoded profile and rescoring selected minima with a separate enumeration. The larger-panel budget sweep retains all original episodes and checks the shared-budget points against the existing results. The block service evaluation replays the same scenarios across its three sent representations and saves the encoded records and calibration scores. A separate event simulator replay checks packet labels with specified service opportunities. The native LTE trace stores packet events and per-slot grant information at the recorded boundary. Those data allow timing and byte-conservation checks without recapturing traces.

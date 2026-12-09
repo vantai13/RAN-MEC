@@ -1,0 +1,253 @@
+\section{Simulation Results and Discussion}
+\label{sec:results}
+We first evaluate the certificate in a FIFO model with valid input contracts. We then use packet-level radio simulation to examine what the RAN can infer from probes and what that information adds to an empirical admission rule. Each evaluation has its own ground-truth boundary. The FIFO study tests the use of supplied bounds, and the radio study tests the measurement premise behind a service description.
+
+\subsection{Simulation settings}
+\label{subsec:settings}
+\subsubsection{Queue simulation}
+Table~\ref{tab:settings} gives the FIFO parameters. The episode patterns include aligned traffic and service changes, short bursts, lagged service changes, and repeated oscillations. The arrival generator enforces a token bucket and slot-specific caps. The required workload yields $N_{\min}$. The realized service is at least the planned floor at one offset drawn from the declared range. The simulation extends either end of the floor profile with its endpoint value and uses the measured initial backlog as $q_{\max}$.
+
+\begin{table}[t]
+\caption{Parameters of the FIFO evaluation.}
+\label{tab:settings}
+\centering\footnotesize
+\begin{tabular}{ll}
+\hline
+Parameter & Value \\
+\hline
+Slot duration & 1 ms \\
+Arrival / service slots & $48$ / $60$ \\
+Clock offset radius & $0$, $1$, or $3$ slots \\
+Queue deadlines & $4$, $8$, and $12$ ms \\
+Allowed late fraction & $5\%$ \\
+Total message budget & $64$, $80$, and $96$ bytes \\
+Development / evaluation episodes & $324$ / $648$ \\
+\hline
+\end{tabular}
+\end{table}
+
+For the primary 64-byte, 8-ms comparison we choose each code's allocation from $(2,4)$, $(3,3)$, and $(4,2)$ edge and RAN records on the development episodes. Evaluation uses different random seeds, with varying cutover marks, bucket depths, and service floors. The symmetric allocations remain fixed across the budget and deadline sweep. A packet-level FIFO replay of realized arrivals and service labels each episode. A second reference uses uncompressed \emph{planning} bounds and the same certificate, so it measures the effect of encoding under the tested verifier. We report approvals among compliant episodes and false approvals among noncompliant episodes separately.
+
+The four families are crossed with three nominal loads, three service margins, and three clock uncertainty radii. There are three replicates per combination during development and six during evaluation. Relative to development, the evaluation changes nominal phase marks from fixed locations to ranges, includes a different set of bucket depths, and perturbs the planned service per slot. In the lagged family the service transition is shifted relative to the traffic marks. In the oscillatory family repeated changes in both profiles create more breakpoints than are available in a short message. Appendix~\ref{app:repro} records the design and the class labels used in the comparisons.
+
+The same workload and service realization determine the compliance label for every encoding. Thus the differences in paired decisions can be read without an assumption about independence between methods. We use the measurements on this factorial panel to describe the effects of the factors that were crossed. In particular, the observed frequency of compliance in the panel does not estimate its prevalence in an operational network.
+
+\subsubsection{Packet-level radio simulation}
+We use ns-3 to simulate one 25-resource-block Long-Term Evolution (LTE) cell with a target terminal and a competing terminal. The scheduler is round-robin or proportional-fair. Competing demand either remains steady or rises near the source switch. Two User Datagram Protocol (UDP) sources connect to the packet gateway through paths with 0.4 and 0.9~ms propagation delays. The target terminal stays on the same bearer when the source changes at 336~ms. The launch window begins at 320~ms and spans 48~ms. Here the deadline runs from the sending socket to the receiving terminal, and a missing packet counts as late.
+
+We use separately generated overload probes to forecast payload completions. They offer 30 packets of 500~bytes per millisecond. In 12 matched discovery placements, doubling that load leaves the number of deliveries unchanged in every placement. Medium access control (MAC) grant bytes exceed received payload bytes in all 96 reference overload probes. We therefore reserve received payload counts. This proxy includes effects between the two sockets and expresses the delivery of the probed load. The reference setting uses Extended Pedestrian A (EPA) fading. The transfer setting changes both the fading trace to Extended Vehicular A (EVA) and the target distances.
+
+Matched profiles use 72 development probes. A separate set of 96 development traffic episodes provides the socket deadline and the primary scores. Calibration uses 96 overload probes to obtain block reserves and 192 traffic episodes to obtain a distribution of scores on noncompliant episodes. Evaluation uses 96 overload probes and 240 traffic episodes. The transfer panel contains 60 overload probes and 96 traffic episodes. Profiles are matched by scheduler, competing traffic and distance in the reference setting. When the exact distance is absent, the transfer calculation uses the profiles matched by scheduler and competing traffic. We report that panel as a change of calibration domain.
+
+\subsection{Numerical results}
+\label{subsec:result}
+\subsubsection{Queue certification at equal message size}
+\label{subsec:queue_results}
+Fig.~\ref{fig:admission} compares the hybrid and multiple buckets across record splits at 64 bytes and an 8-ms queue deadline. With the selected two-edge/four-RAN split, the hybrid certifies 322 of 550 compliant episodes and multiple buckets certify 309. All 309 are also certified by the hybrid. With an even split, the respective counts are 281 and 272. Reallocating one record from edge to RAN gives a net increase of 41 for the hybrid and 37 for multiple buckets. Changing the arrival code at the selected split adds 13. These are separate changes applied in the same panel. The gain from allocating more service records appears under both arrival codes.
+
+Table~\ref{tab:paired} separates the decisions gained and lost. There are no losses when the hybrid moves to the selected split in this panel. Multiple buckets gain 40 and lose three approvals, so the net count of 37 obscures some changes in either direction. A different split can tighten the service description while removing information from the arrival description. Proposition~\ref{prop:mono} applies when there is a consistent ordering of both contracts.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/admission.pdf}
+\caption{Certified compliant episodes at 64 bytes and an 8-ms queue deadline for each edge-to-RAN record split.}
+\label{fig:admission}
+\end{figure}
+
+\begin{table}[t]
+\caption{Paired decisions on 550 compliant episodes at 64 bytes and 8 ms, with separate counts for exclusive approvals.}
+\label{tab:paired}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+First vs.\ second & Both & First & Second & Neither \\
+\hline
+Hybrid vs.\ buckets, 2/4 & 309 & 13 & 0 & 228 \\
+Hybrid 2/4 vs.\ hybrid 3/3 & 281 & 41 & 0 & 228 \\
+Buckets 2/4 vs.\ buckets 3/3 & 269 & 40 & 3 & 238 \\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:primary} reports the fixed allocations across the full set of representations. Adaptive peak envelopes approve a much smaller share than either of the descriptions with a global cumulative restriction. Segment totals without a shared bucket approve additional episodes, but leave most of the gap. Adding segment totals to the hybrid at its selected split leaves its count at 322. No verifier approves any of the 98 noncompliant episodes under the supplied contracts. This is a check in the model where the generator satisfies those contracts, including the exact initial backlog in the message.
+
+\begin{table}[t]
+\caption{Results with the selected allocations and uncompressed reference at the primary FIFO setting.}
+\label{tab:primary}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Encoding & Split & Approved & False & Abstain \\
+\hline
+Adaptive peaks & 3/3 & 38 & 0 & 610 \\
+Segment totals & 3/3 & 64 & 0 & 584 \\
+Multiple buckets & 2/4 & 309 & 0 & 339 \\
+Hybrid & 2/4 & 322 & 0 & 326 \\
+Hybrid with totals & 2/4 & 322 & 0 & 326 \\
+Uncompressed & Full & 488 & 0 & 160 \\
+\hline
+\end{tabular}
+\end{table}
+
+Fig.~\ref{fig:slack} shows the distribution of certificate excess above the approval threshold for the 550 compliant episodes. Excess is $\max_j U_j(T)-\lfloor\epsilon N_{\min}\rfloor$ in packets, so a value at or below zero is an approval for the integer-count verifier. Of the 228 episodes on which both compact codes abstain, 166 are certified by the uncompressed planning inputs. The remaining 62 show conservatism of the conditional certificate relative to the compliant realized labels, even with the original descriptions. A larger message can address the first gap for these cases. Closing the second gap requires a tighter valid contract, a tighter verifier, or both.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/slack.pdf}
+\caption{Certificate excess over the integer approval threshold among compliant episodes at 64 bytes and 8 ms.}
+\label{fig:slack}
+\end{figure}
+
+The 13 additional approvals of the hybrid at the selected split include seven in the service-lag family, three with oscillations, two with aligned variation, and one with a short burst. The raw shares by family are given in Table~\ref{tab:families}. Because the family shapes affect both sides of the queue, these counts describe where the extra approvals occur. They do not isolate the contribution of arbitrary phase locations outside the generator.
+
+\begin{table}[t]
+\caption{Approved compliant episodes by workload family for the two-edge/four-RAN split.}
+\label{tab:families}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\hline
+Family & Compliant & Multiple buckets & Hybrid \\
+\hline
+Aligned changes & 140 & 98 & 100 \\
+Short burst & 113 & 58 & 59 \\
+Lagged service & 138 & 76 & 83 \\
+Oscillation & 159 & 77 & 80 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{A cutover whose decision changes with the split}
+Fig.~\ref{fig:example} shows the lowest-index compliant episode in which the hybrid changes from abstention at the symmetric split to approval at the selected split. There are 175 realized eligible arrivals, a count floor of 150, and no realized deadline misses. The integer approval threshold is seven late packets. The symmetric split bounds misses by 24 and abstains. The service-heavy split bounds them by three and approves. The RAN floor under the latter split recovers service available later in the episode. In this example the edge message is coarser, while its bucket still constrains the arrivals jointly. The maximum over offsets here uses the single known clock alignment. This example illustrates how a net change in the certificate occurs for a single schedule; Table~\ref{tab:paired} accounts for all changes under the two encodings.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/example.pdf}
+\caption{Saved FIFO episode in which reallocating one hybrid record to the service message changes the decision.}
+\label{fig:example}
+\end{figure}
+
+\subsubsection{Effect of cumulative limits and partitioning}
+Using only the slot peaks implied by the same hybrid message reduces approvals from 281 to 11 under the even split. The per-slot interpretation allows one burst allowance to be repeated across slots. Both the hybrid and multiple buckets restrict that repetition. With the cumulative limits in place, the partition step reduces the sum of excess miss bounds over realized misses from 107{,}872 to 68{,}657 packets, while the number of compliant approvals stays at 281. This separates the value of a tighter miss bound from its effect on a fixed admission threshold.
+
+The two decoder interventions have different meanings. The first drops the constraints spanning multiple slots after recovering the implied upper peak in each slot. It therefore checks the consequence of using the same message as a pointwise arrival profile. The second retains the closed cumulative envelope for bounding workload and each cohort. It removes only the partition step for aggregating the cohort caps. This keeps the pre-deadline service calculation identical. The gap between the two interventions is the difference between information used in each cohort's bound and information reused to tighten their aggregate.
+
+\subsubsection{Deadline and budget sensitivity}
+Table~\ref{tab:sensitivity} and Fig.~\ref{fig:budget_sweep} give the symmetric-budget comparisons. The hybrid approves more compliant episodes at the tested 8- and 12-ms deadlines. At a 4-ms deadline, multiple buckets approve more at 80 and 96 bytes. Rates in the figure are normalized within each deadline because the compliant populations differ. The full-input line refers to the same decoder at each deadline. In this sweep, a larger budget improves both compact codes, but the number of records does not guarantee a nested description under local repartitioning.
+
+For the 64-byte, 8-ms comparison, we also count the compliant episodes that at least one of the three splits can certify. This offline upper bound is 322 for the hybrid and 313 for multiple buckets. A per-episode split can therefore add no approvals for the hybrid and at most four for multiple buckets on this panel. The calculation can use all three outcomes for an episode after decoding. A deployable policy would choose earlier, using only information already available to it. This result limits the benefit available to any such policy within the same three configurations and points toward improving the service input itself.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/budget_sweep.pdf}
+\caption{Certification coverage under symmetric budget allocations, with a separate compliant denominator and uncompressed reference for each deadline.}
+\label{fig:budget_sweep}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Certified episodes under symmetric allocations as multiple buckets / hybrid, with compliant counts by deadline.}
+\label{tab:sensitivity}
+\centering\footnotesize
+\begin{tabular}{rrrrr}
+\hline
+Deadline & Compliant & 64 bytes & 80 bytes & 96 bytes \\
+\hline
+4 ms & 391 & 117 / 118 & 152 / 146 & 164 / 163 \\
+8 ms & 550 & 272 / 281 & 352 / 358 & 372 / 377 \\
+12 ms & 624 & 436 / 443 & 485 / 497 & 507 / 512 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Replica replay}
+We use local Transmission Control Protocol (TCP) connections to replay 12 FIFO schedules through two application replicas and a receiver. The receiver obtains 4{,}528 frames in sequence, including 4{,}485 eligible responses and 43 initial backlog frames. Their logical service schedule reproduces the 421 deadline misses of the simulated queue. The replay exercises dispatch and packet tracking. Its deadline is scored on the imposed queue clock, while TCP and host delays are recorded separately.
+
+\subsubsection{Block service reserves}
+\label{subsec:radio_results}
+We divide each probe timeline into blocks of width $w$. Let $\hat y_k$ be the predicted number of deliveries in block $k$, taken as the mean across discovery probes matched by scheduler, competing demand, and distance. The final block uses its actual duration. We compare forecasts against observed counts $y_k$ on a separate calibration set, recording one score $\max_k(\hat y_k-y_k)$ per probe. We subtract the score at rank $\lceil(n+1)(1-\alpha)\rceil$ from each block forecast, truncate at zero, and round down. Here $n=96$ and $\alpha=0.10$. Under exchangeability, split conformal calibration~\cite{Angelopoulos:FTML:23} bounds the marginal probability that at least one block falls below its reserve. The joint event over blocks is covered by the maximum, even when blocks within a probe are dependent.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/service.pdf}
+\caption{Retained saturated payload and probes with at least one block below its reserve, by block width and fading setting.}
+\label{fig:service}
+\end{figure}
+
+Fig.~\ref{fig:service} reports the sum of block reserves divided by total received payload and the share of probes that fall below at least one reserve. We compare four nominal block durations with a separate calibration margin at each width. In EPA, the 1-ms reserve is zero in all 96 probes. At 8~ms, it retains 33.0\% of delivered payload and is violated in seven of 96 probes. At the same width, 11 of 60 EVA probes fall below the reserve. The changed fading and distances place this panel outside the calibration population. Its counts assess transfer empirically.
+
+The 12-ms reserve in EPA retains 76.9\% of delivered payload, with 13 of 96 probes below the reserve. It has a wider block than the primary 8-ms FIFO deadline. Even at a 12-ms deadline, an arrival inside a block can face a deadline inside a later block. Blocks aggregate completions across gaps. A total for a partly elapsed block may give zero guaranteed service before the deadline. As a result, increased retained payload does not by itself improve deadline certification. This illustrates the need for a within-block capacity bound or a finer service guarantee as in Section~\ref{subsec:intervalservice}.
+
+The reserve uses one worst-block calibration residual per episode. A large residual in one block reduces the reserve everywhere in that episode's profile. At a fine resolution, an isolated shortage can force otherwise useful per-slot forecasts to zero after subtraction and clipping. At a coarser resolution, both the available capacity and the largest residual change. Figure~\ref{fig:service} therefore reports payload retention and empirical violation together. The conditional deterministic guarantee from Section~\ref{sec:bound} and the marginal guarantee for the overload probes can use the same mathematical model only after the service input is mapped and validated at the protected queue.
+
+\subsubsection{Sensitivity to calibration}
+We compare the additive mean reserve with a scaled minimum reserve. In each block, the latter uses the minimum discovery count as its center if it is at least two packets, and a center of zero otherwise. The scale is the range of those counts with a minimum of one. Each calibration score is the maximum over blocks of the center minus the observed count, divided by the block's scale. The reserve subtracts the calibrated score times that scale before clipping and rounding. On 180 separate test probes, the scaled minimum retains 69.2\% of payload at 8~ms and the additive mean retains 65.2\%. Each has 30 probe violations.
+
+A marginal bound over calibration and test draws can coexist with an elevated violation rate on a particular test set. The $30/180$ observed violations for both rules exceed the $10\%$ calibration target, so the difference in retained payload should be read together with that risk. We also use a one-sided binomial tolerance limit to control the probability of drawing an insufficient calibration cutoff. We take the smallest rank $k$ with $\Pr\{\mathrm{Bin}(n,0.9)\ge k\}\le0.025$, where $\mathrm{Bin}(n,0.9)$ is a binomial count on $n$ trials. For each fixed reserve rule, the resulting cutoff bounds the probability of a probe violation by $0.10$ with confidence at least $97.5\%$ over independent calibration draws from the reference population. By a union bound, the joint confidence for the two rules is at least $95\%$ at 8~ms.
+
+Table~\ref{tab:tolerance} compares this limit with marginal calibration on the same fresh set of 240 probes, after fitting the cutoffs on a separate set of 240. The tolerance order statistic is at rank 226. Both rules reserve less payload with the tolerance margin than with the marginal margin. Under that tighter risk statement the retained shares are nearly equal, while the additive mean has fewer observed violations. This final panel provides a direct comparison of the two calibration criteria on the same per-probe realizations. The confidence statement is limited to the two fixed rules at the chosen width.
+
+\begin{table}[t]
+\caption{Retained payload and probe violations at 8 ms under marginal and tolerance calibration.}
+\label{tab:tolerance}
+\centering\footnotesize
+\begin{tabular}{llrr}
+\hline
+Reserve & Calibration & Retained & Violations \\
+\hline
+Additive mean & Marginal & $43.7\%$ & $21/240$ \\
+Additive mean & Tolerance & $32.9\%$ & $11/240$ \\
+Scaled minimum & Marginal & $50.0\%$ & $19/240$ \\
+Scaled minimum & Tolerance & $32.8\%$ & $14/240$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Approvals by compliance status at the 20-ms socket-to-terminal deadline in the EPA evaluation.}
+\label{tab:socket}
+\centering\footnotesize
+\begin{tabular}{lrr}
+\hline
+Service forecast & Compliant & Noncompliant \\
+\hline
+Recent payload goodput & $101/103$ & $7/137$ \\
+Recent MAC grants & $103/103$ & $16/137$ \\
+Scenario nearest neighbor & $103/103$ & $10/137$ \\
+Telemetry nearest neighbor & $103/103$ & $11/137$ \\
+Flat probe profile & $103/103$ & $11/137$ \\
+Four-slot probe profile & $103/103$ & $10/137$ \\
+Twelve-slot probe profile & $103/103$ & $11/137$ \\
+Four-slot with grant adjustment & $103/103$ & $12/137$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Socket-to-terminal decisions}
+We use a 20-ms deadline for the admission task. In discovery, the 8-ms socket-to-terminal deadline yielded no compliant episodes at the $5\%$ late-fraction target. The 20-ms setting provides compliant and noncompliant episodes for comparison. We compute a risk score from a queue forecast that uses the planned arrivals, pre-cutover outstanding packets, a lag estimated from recent delays, and predicted payload service. The score sums the predicted late fraction and $0.01$ times the mean predicted delay normalized by the forecast horizon. The four-slot and flat profiles share the same discovery probe data. The four-slot profile retains block averages, while the flat profile uses the average over the whole window. A separate baseline uses recent payload goodput as the service rate.
+
+For a given score, let $n_{\mathrm{bad}}$ be the number of noncompliant calibration episodes and $b_i$ their scores. With lower scores representing lower predicted risk, a candidate with score $x$ is approved if
+\begin{align}
+\frac{1+\#\{i:b_i\le x\}}{n_{\mathrm{bad}}+1}\le0.10 .
+\label{eq:rank}
+\end{align}
+Here $n_{\mathrm{bad}}=95$. Under exchangeability conditional on noncompliance for the fixed score, the inclusive rank controls the probability of approval of a noncompliant episode, marginally over calibration. This is a probability over episodes. The target $M/N\le\epsilon$ is a packet fraction within one episode.
+
+Table~\ref{tab:socket} shows that both primary probe profiles approve all 103 compliant episodes at 20~ms. The four-slot rule approves ten noncompliant episodes and the flat rule approves eleven. Recent payload goodput yields fewer false approvals and leaves two compliant episodes unapproved. The scenario nearest neighbor matches the four-slot score on both counts. The remaining rules change false approvals while approving all compliant examples. The flat comparator already reaches all compliant examples in this panel.
+
+There are 0, 31, and 109 compliant episodes at socket deadlines of 8, 12, and 25~ms, respectively, out of the same 240 evaluation episodes. The shorter socket deadline therefore poses a different practical challenge from an 8-ms queue deadline. On the transfer data, the unfiltered four-slot rule approves seven of 60 noncompliant episodes, while a gate restricted to the calibrated domain abstains on the transfer panel. The latter behavior follows from domain membership, not from successful estimation of deadline risk after the radio conditions change. Applying the score in a different radio setting requires new calibration or a separate validity argument.
+
+\subsection{Deployment conditions}
+\label{subsec:discussion}
+The deterministic certificate requires a bound on available service while the named queue is backlogged. The radio probes measure completed payload under the offered load. Using a reserve from those probes as a service floor requires evidence that the reserve applies to the protected class at the queue boundary and at its deadline resolution. The floor must cover the initial backlog and continue through the last eligible deadline. The offset model assumes one clock shift during the episode. In operation, the service description needs explicit coverage over the entire shift range, including the head and tail. These conditions determine when the verifier can certify a cutover from the two messages.
+
+\subsubsection{Instrumentation for the service input}
+An instrumented trial would record a cutover identifier, a shared class identifier, packet ingress and completion times, backlog at the start, and the time of the dispatch change. A scheduler allocation trace should preserve the difference between offered transport-block resources and capacity that completes work for the protected class. Episodes should identify which intervals are continuously backlogged. These measurements allow the same plan to be evaluated using three service inputs: realized queue service as a diagnostic reference, a previously calibrated service floor from matching backlogged observations, and a coarser block contract with explicit capacity caps. The diagnostic reference is used after the cutover. The other two descriptions must be formed before it.
+
+This comparison would measure whether the block guarantee yields usable service before early cutover deadlines. An informative result would establish both the frequency of invalid service assumptions and the coverage achieved by the verifier when supplied with those inputs. If the reserved block payload remains substantial but the inferred service before deadlines is near zero, increasing resolution or instrumenting queue service is more relevant than enlarging the message. With multiple contention classes, the same design requires a service statement for the admitted class under the observed scheduling policy.
+
+\subsubsection{Limits of adaptive message allocation}
+The current split selection works on development episodes and is fixed at evaluation. The offline union shows little opportunity for a more complicated per-episode selector on the same grid. A substantive extension would instead choose which deadline-relevant intervals receive detail. For example, the first message could describe the coarse arrival/load window and the worst offset radius. The second could prioritize service around cohort deadlines where uncertainty in the floor decides whether the excess in Fig.~\ref{fig:slack} crosses zero. Such a mechanism consumes additional query and profile bytes. A fair comparison would debit all exchanges and compare a fixed service-heavy split, an adaptive strategy and an offline upper bound under the same information assumptions.
+
+\subsubsection{Validity checks and risk accounting}
+An operational verifier can reject stale or incompatible messages before using a certificate. The gate can check the class, contract version, plan, backlog timestamp, and the validity interval of the service description. If the clock relation changes within the window, a safe fallback is to lower-bound service over every allowed slot displacement, with the potential coverage loss illustrated in Section~\ref{subsec:comparison_props}. A richer clock description would have to delimit possible paths of offsets throughout the episode.
+
+The service measurement and the work-conserving queue model remain separate sources of error. If stochastic input contracts are used, the end decision can be false when at least one contract fails. A probability bound for that event can constrain the unconditional probability of approving a noncompliant episode. The conditional false-approval probability among noncompliant episodes and the fraction of noncompliant episodes among approvals use different denominators. Appendix~\ref{app:prob} describes these distinctions for the two evaluations.

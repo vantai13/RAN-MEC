@@ -1,0 +1,28 @@
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving comparisons=448 min_margin=0 oracle_extra_scored=0/142
+  W100 offered=142 best=L4:3/40 met_best_REF_static_per_seed_oracle=135,126,136,137,137
+  W200 offered=161 best=L4:3/40 met_best_REF_static_per_seed_oracle=154,145,154,156,156
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving comparisons=448 min_margin=0 oracle_extra_scored=0/142
+  W100 offered=95 best=L2:3/0/1 met_best_REF_static_per_seed_oracle=59,58,64,64,64
+  W200 offered=107 best=L2:3/0/1 met_best_REF_static_per_seed_oracle=63,62,68,68,68
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc comparisons=448 min_margin=0 oracle_extra_scored=0/142
+  W100 offered=142 best=L0:3/0 met_best_REF_static_per_seed_oracle=66,60,66,67,67
+  W200 offered=161 best=L0:3/0 met_best_REF_static_per_seed_oracle=75,69,75,76,76
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving comparisons=448 min_margin=0 oracle_extra_scored=0/142
+  W100 offered=155 best=L0:4/40 met_best_REF_static_per_seed_oracle=147,132,149,149,149
+  W200 offered=173 best=L4:3/0 met_best_REF_static_per_seed_oracle=162,150,164,166,166
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving comparisons=448 min_margin=0 oracle_extra_scored=0/142
+  W100 offered=95 best=L4:3/0 met_best_REF_static_per_seed_oracle=72,70,72,72,72
+  W200 offered=107 best=L4:3/0 met_best_REF_static_per_seed_oracle=80,78,80,80,80
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc comparisons=448 min_margin=0 oracle_extra_scored=0/142
+  W100 offered=143 best=L4:3/0 met_best_REF_static_per_seed_oracle=118,104,118,126,126
+  W200 offered=161 best=L4:3/0 met_best_REF_static_per_seed_oracle=130,116,130,138,138
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving comparisons=448 min_margin=0 oracle_extra_scored=58/142
+  W100 offered=155 best=L4:3/0 met_best_REF_static_per_seed_oracle=128,109,128,128,128
+  W200 offered=173 best=L4:3/0 met_best_REF_static_per_seed_oracle=141,122,141,141,141
+PASS cells=7/7 raw_candidates=18816 W200_train_configurations=42 summary_rows=126 headroom_rows=70 candidate_comparisons=3136 extra_scored=58/994 absolute_vs_normalized_rank_disagreements=0
+main hints_correct=10/10 load_attainable=5/10
+  W100 offered=630 met_best_REF_static_per_seed_oracle=462,424,469,478,478
+  W200 offered=709 met_best_REF_static_per_seed_oracle=510,475,517,528,528
+sensitivity hints_correct=4/4 load_attainable=2/4
+  W100 offered=297 met_best_REF_static_per_seed_oracle=263,235,264,265,265
+  W200 offered=334 met_best_REF_static_per_seed_oracle=295,267,295,297,297

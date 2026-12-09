@@ -1,0 +1,55 @@
+\section{System Model and Problem Formulation}
+\label{sec:model}
+Fig.~\ref{fig:system} shows the information available to the cutover verifier. Two ready MEC replicas serve the same application. The candidate plan redirects new sessions to the destination and leaves existing sessions at the source. The verifier evaluates one protected downlink scheduling class. Its deadline clock starts when a packet joins that queue. The arrival contract covers all packets entering the queue during the scored window, including those from existing sessions that continue to use the class. In-flight traffic is counted when it crosses that boundary.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/system.pdf}
+\caption{Pre-cutover verification from an arrival contract and a service contract for the same protected queue.}
+\label{fig:system}
+\end{figure}
+
+\subsection{Decision boundary and timing}
+\label{subsec:boundary}
+The edge radio connection may carry traffic from both replicas during the transition, so the queue boundary is shared even when the dispatch decision is made upstream. A decision starts with a versioned schedule, a class identifier, an arrival window, and a deadline. The edge description is associated with that schedule and the ingress of the protected queue. The service description is associated with the same class and includes the service tail beyond the end of eligible arrivals. The verifier accepts descriptions for the same candidate and issues one pre-activation decision. It places no requirements on the algorithm that generated the candidate.
+
+Fig.~\ref{fig:timeline} distinguishes the two time boundaries used in the study. In the queue model, all service before the first eligible arrivals is summarized in the initial backlog. Service after the last eligible arrival still contributes to the certification of late cohorts. In the radio study, the measured delay starts at the source socket and ends at the receiving terminal. Delay on the edge-to-gateway path, protocol processing, transmission and retransmission all contribute to that observable when present in the simulation. The queue in the first calculation is a model of a known scheduling class. The second measurement makes fewer observability assumptions about a queue within the simulator.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/timeline.pdf}
+\caption{Arrival and service windows for certification, and the separate socket-to-terminal measurement path.}
+\label{fig:timeline}
+\end{figure}
+
+\subsection{Queue and deadline objective}
+Let $T$ be the number of eligible arrival slots. For $0\le t<T$, let $a_t$ count equal-size eligible packets arriving at the beginning of slot $t$, and let $q_t$ denote backlog immediately before those arrivals. A lossless, work-conserving first-in, first-out (FIFO) queue evolves as
+\begin{align}
+q_{t+1}=[q_t+a_t-s_t]^+,
+\label{eq:queue}
+\end{align}
+where $s_t$ is the number of packets that can finish service in slot $t$ and $[x]^+=\max(x,0)$. A packet arriving at $t$ is late if it remains unserved at the end of slot $t+D-1$, where $D$ is the positive integer deadline in slots. The service horizon therefore includes slot $T+D-2$. The initial backlog $q_0$ consumes service. The score counts only eligible arrivals, with $M$ late packets out of $N=\sum_{t=0}^{T-1}a_t$. A cutover is compliant when $N>0$ and $M/N\le\epsilon$, where $\epsilon$ is the allowed late fraction.
+
+Packets that miss their deadline remain in FIFO order until they finish service. In particular, the recursion carries old traffic through the change points in the schedule. Resetting the queue at a change point would release service in the model that still belongs to already queued packets. All packets competing within the protected class must either be included among the arrivals of the modeled queue or be accounted for in a conservative service description of the class of interest. The use of equal-size packets permits both contracts to be expressed in packets. A byte-based deployment would also have to account for serialization and the packet rule used to determine lateness.
+
+The sign of the admission decision depends on both the numerator and the denominator. An arrival upper bound helps to limit the numerator. A bound on how many packets actually enter the window is needed to certify the fraction. For example, an upper bound of one late packet can meet a $5\%$ target with at least 20 eligible packets, while the same count would exceed the target with ten. A positive certified lower count can come from an admitted workload with mandatory launch volume. If it is unavailable, the verifier can still return a late-packet count bound.
+
+\subsection{Boundary contracts and message budget}
+The edge domain supplies an arrival upper bound $C(u,v)$ for every interval $[u,v)$ with $0\le u<v\le T$, and a lower bound $N_{\min}$ on the eligible count:
+\begin{align}
+\sum_{t=u}^{v-1}a_t &\le C(u,v), & 0<N_{\min}&\le N .
+\label{eq:arr-contract}
+\end{align}
+A shaper at the queue boundary can enforce the upper limits. If shaping takes place upstream, any change in burst size on the intervening path must be covered by the limits used at the queue. For example, bursts that depart at distinct times can arrive in the same slot if their path delays differ. Arrivals committed before the cutover that have not yet joined the queue are subject to the same requirement. Lower-count information remains a separate contract and cannot be inferred from upper limits alone.
+
+The RAN supplies $q_{\max}\ge q_0$ and a service floor for the protected class. Let $\ell_i^{(j)}$ denote the advertised floor mapped onto arrival slot $i$ under clock offset $j$. The contract requires a single offset $j^\star$ from a known finite set $\mathcal J$ such that $s_i\ge\ell_i^{(j^\star)}$ in every service slot. The verifier receives the two messages within $B$ application-layer bytes. The cutover plan, protected class, and deadline policy are shared in advance.
+
+The floor must refer to capacity available to the class when it has work pending. Grant resources, actual transmissions, and successful completions can count different quantities. A serveable-packet floor therefore needs a scheduler commitment or a verified mapping to successful service under the stated conditions. The floor also needs to be meaningful across the allowed shift range. Our clock model represents uncertainty in the mapping between two short timelines. Variation of the offset within an episode would expand the set of possible service traces.
+
+\subsection{Comparison objective}
+\label{subsec:objective}
+For a message pair, the verifier must establish compliance for every trace covered by the contracts or abstain. An abstention can follow from bounds that are too loose, or from lack of a usable guarantee about the inputs. It does not classify the candidate as noncompliant. A policy that proves a violation would require a lower bound on the fraction of late packets.
+
+We measure certification coverage as the share of compliant episodes that are approved. False approval is reported as the share of noncompliant episodes that are approved. For the queue evaluation, compliance is obtained from the realized packet schedule. The verifier sees only planning bounds. The two shares thus distinguish whether a description loses approvals because of conservatism, and whether a supposed certificate admits violations. A budget $B$ applies to the total serialized messages for one candidate. Transport framing and any preliminary synchronization are outside the byte count.
+
+Section~\ref{sec:bound} derives the decision rule for these contracts, and Section~\ref{sec:results} compares the coverage of different descriptions at a common byte cost.

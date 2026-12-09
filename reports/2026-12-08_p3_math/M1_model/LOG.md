@@ -1,0 +1,740 @@
+# Nhật ký biến thể E1/E2
+
+Doan Van Tai · Tính từ các JSONL và bảng tổng hợp do runs/report.py sinh.
+
+- E1 rate=3 rival=stable tail=0_fit=0 test RR n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=0_fit=0 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=0_fit=0 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=0_fit=0 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=0_fit=0 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=0_fit=0 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=0_fit=0 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=0_fit=0 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=0_fit=1 test RR n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=0_fit=1 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=0_fit=1 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=0_fit=1 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=0_fit=1 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=0_fit=1 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=0_fit=1 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=0_fit=1 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=1_fit=0 test RR n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=1_fit=0 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=1_fit=0 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=1_fit=0 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=1_fit=0 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=1_fit=0 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=1_fit=0 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=1_fit=0 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=1_fit=1 test RR n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=1_fit=1 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=1_fit=1 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=1_fit=1 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=1_fit=1 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=1_fit=1 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=1_fit=1 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=stable tail=1_fit=1 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1960/1960 (100.00%) · cell 5980/5980 (100.00%) · cận oracle 5980/5980 (100.00%).
+- E1 rate=3 rival=burst tail=0_fit=0 test RR n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1662/5380 (30.89%) · cell 5682/9400 (60.45%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=0_fit=0 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1662/5380 (30.89%) · cell 5682/9400 (60.45%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=0_fit=0 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1662/5380 (30.89%) · cell 5682/9400 (60.45%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=0_fit=0 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1662/5380 (30.89%) · cell 5682/9400 (60.45%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=0_fit=0 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1662/5380 (30.89%) · cell 5682/9400 (60.45%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=0_fit=0 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1662/5380 (30.89%) · cell 5682/9400 (60.45%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=0_fit=0 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1662/5380 (30.89%) · cell 5682/9400 (60.45%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=0_fit=0 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1662/5380 (30.89%) · cell 5682/9400 (60.45%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=0_fit=1 test RR n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1869/5380 (34.74%) · cell 5889/9400 (62.65%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=0_fit=1 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1869/5380 (34.74%) · cell 5889/9400 (62.65%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=0_fit=1 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1869/5380 (34.74%) · cell 5889/9400 (62.65%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=0_fit=1 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1869/5380 (34.74%) · cell 5889/9400 (62.65%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=0_fit=1 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1869/5380 (34.74%) · cell 5889/9400 (62.65%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=0_fit=1 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1869/5380 (34.74%) · cell 5889/9400 (62.65%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=0_fit=1 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1869/5380 (34.74%) · cell 5889/9400 (62.65%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=0_fit=1 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1869/5380 (34.74%) · cell 5889/9400 (62.65%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=1_fit=0 test RR n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1663/5380 (30.91%) · cell 5683/9400 (60.46%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=1_fit=0 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1663/5380 (30.91%) · cell 5683/9400 (60.46%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=1_fit=0 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1663/5380 (30.91%) · cell 5683/9400 (60.46%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=1_fit=0 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1663/5380 (30.91%) · cell 5683/9400 (60.46%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=1_fit=0 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1663/5380 (30.91%) · cell 5683/9400 (60.46%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=1_fit=0 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1663/5380 (30.91%) · cell 5683/9400 (60.46%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=1_fit=0 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1663/5380 (30.91%) · cell 5683/9400 (60.46%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=1_fit=0 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 1663/5380 (30.91%) · cell 5683/9400 (60.46%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=1_fit=1 test RR n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 2047/5380 (38.05%) · cell 6067/9400 (64.54%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=1_fit=1 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 2047/5380 (38.05%) · cell 6067/9400 (64.54%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=1_fit=1 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 2047/5380 (38.05%) · cell 6067/9400 (64.54%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=1_fit=1 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 2047/5380 (38.05%) · cell 6067/9400 (64.54%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=1_fit=1 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 2047/5380 (38.05%) · cell 6067/9400 (64.54%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=1_fit=1 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 2047/5380 (38.05%) · cell 6067/9400 (64.54%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=1_fit=1 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 2047/5380 (38.05%) · cell 6067/9400 (64.54%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=3 rival=burst tail=1_fit=1 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 4020/4020 (100.00%) · rival 2047/5380 (38.05%) · cell 6067/9400 (64.54%) · cận oracle 8400/9400 (89.36%).
+- E1 rate=4 rival=stable tail=0_fit=0 test RR n=20 · tách RBG cuối và xét buffer · protected 3620/4980 (72.69%) · rival 1960/1960 (100.00%) · cell 5580/6940 (80.40%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=0_fit=0 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=0_fit=0 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=0_fit=0 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=0_fit=0 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=0_fit=0 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=0_fit=0 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=0_fit=0 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=0_fit=1 test RR n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=0_fit=1 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=0_fit=1 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=0_fit=1 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=0_fit=1 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=0_fit=1 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=0_fit=1 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=0_fit=1 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=1_fit=0 test RR n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=1_fit=0 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=1_fit=0 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=1_fit=0 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=1_fit=0 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=1_fit=0 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=1_fit=0 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=1_fit=0 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=1_fit=1 test RR n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=1_fit=1 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=1_fit=1 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=1_fit=1 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=1_fit=1 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=1_fit=1 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=1_fit=1 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=stable tail=1_fit=1 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1960/1960 (100.00%) · cell 6940/6940 (100.00%) · cận oracle 6940/6940 (100.00%).
+- E1 rate=4 rival=burst tail=0_fit=0 test RR n=20 · tách RBG cuối và xét buffer · protected 3620/4980 (72.69%) · rival 1662/5380 (30.89%) · cell 5282/10360 (50.98%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=0_fit=0 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 3702/4980 (74.34%) · rival 1662/5380 (30.89%) · cell 5364/10360 (51.78%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=0_fit=0 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 3620/4980 (72.69%) · rival 1662/5380 (30.89%) · cell 5282/10360 (50.98%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=0_fit=0 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 3620/4980 (72.69%) · rival 1662/5380 (30.89%) · cell 5282/10360 (50.98%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=0_fit=0 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 3620/4980 (72.69%) · rival 1662/5380 (30.89%) · cell 5282/10360 (50.98%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=0_fit=0 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 3620/4980 (72.69%) · rival 1662/5380 (30.89%) · cell 5282/10360 (50.98%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=0_fit=0 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 3620/4980 (72.69%) · rival 1662/5380 (30.89%) · cell 5282/10360 (50.98%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=0_fit=0 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 3620/4980 (72.69%) · rival 1662/5380 (30.89%) · cell 5282/10360 (50.98%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=0_fit=1 test RR n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1662/5380 (30.89%) · cell 6642/10360 (64.11%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=0_fit=1 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1662/5380 (30.89%) · cell 6642/10360 (64.11%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=0_fit=1 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1662/5380 (30.89%) · cell 6642/10360 (64.11%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=0_fit=1 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1662/5380 (30.89%) · cell 6642/10360 (64.11%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=0_fit=1 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1662/5380 (30.89%) · cell 6642/10360 (64.11%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=0_fit=1 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1662/5380 (30.89%) · cell 6642/10360 (64.11%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=0_fit=1 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1662/5380 (30.89%) · cell 6642/10360 (64.11%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=0_fit=1 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1662/5380 (30.89%) · cell 6642/10360 (64.11%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=1_fit=0 test RR n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1662/5380 (30.89%) · cell 6642/10360 (64.11%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=1_fit=0 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1662/5380 (30.89%) · cell 6642/10360 (64.11%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=1_fit=0 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1662/5380 (30.89%) · cell 6642/10360 (64.11%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=1_fit=0 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1662/5380 (30.89%) · cell 6642/10360 (64.11%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=1_fit=0 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1662/5380 (30.89%) · cell 6642/10360 (64.11%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=1_fit=0 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1662/5380 (30.89%) · cell 6642/10360 (64.11%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=1_fit=0 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1662/5380 (30.89%) · cell 6642/10360 (64.11%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=1_fit=0 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1662/5380 (30.89%) · cell 6642/10360 (64.11%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=1_fit=1 test RR n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1786/5380 (33.20%) · cell 6766/10360 (65.31%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=1_fit=1 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1786/5380 (33.20%) · cell 6766/10360 (65.31%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=1_fit=1 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1786/5380 (33.20%) · cell 6766/10360 (65.31%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=1_fit=1 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1786/5380 (33.20%) · cell 6766/10360 (65.31%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=1_fit=1 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1786/5380 (33.20%) · cell 6766/10360 (65.31%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=1_fit=1 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1786/5380 (33.20%) · cell 6766/10360 (65.31%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=1_fit=1 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1786/5380 (33.20%) · cell 6766/10360 (65.31%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=4 rival=burst tail=1_fit=1 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 4980/4980 (100.00%) · rival 1786/5380 (33.20%) · cell 6766/10360 (65.31%) · cận oracle 8960/10360 (86.49%).
+- E1 rate=5 rival=stable tail=0_fit=0 test RR n=20 · tách RBG cuối và xét buffer · protected 2427/5940 (40.86%) · rival 1960/1960 (100.00%) · cell 4387/7900 (55.53%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=0_fit=0 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=0_fit=0 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=0_fit=0 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 5662/5940 (95.32%) · rival 1960/1960 (100.00%) · cell 7622/7900 (96.48%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=0_fit=0 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 3767/5940 (63.42%) · rival 1960/1960 (100.00%) · cell 5727/7900 (72.49%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=0_fit=0 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 2571/5940 (43.28%) · rival 1960/1960 (100.00%) · cell 4531/7900 (57.35%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=0_fit=0 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 2571/5940 (43.28%) · rival 1960/1960 (100.00%) · cell 4531/7900 (57.35%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=0_fit=0 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 2571/5940 (43.28%) · rival 1960/1960 (100.00%) · cell 4531/7900 (57.35%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=0_fit=1 test RR n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=0_fit=1 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=0_fit=1 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=0_fit=1 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=0_fit=1 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=0_fit=1 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=0_fit=1 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=0_fit=1 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=1_fit=0 test RR n=20 · tách RBG cuối và xét buffer · protected 2900/5940 (48.82%) · rival 1960/1960 (100.00%) · cell 4860/7900 (61.52%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=1_fit=0 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=1_fit=0 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=1_fit=0 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=1_fit=0 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=1_fit=0 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 5732/5940 (96.50%) · rival 1960/1960 (100.00%) · cell 7692/7900 (97.37%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=1_fit=0 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 5794/5940 (97.54%) · rival 1960/1960 (100.00%) · cell 7754/7900 (98.15%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=1_fit=0 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 5732/5940 (96.50%) · rival 1960/1960 (100.00%) · cell 7692/7900 (97.37%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=1_fit=1 test RR n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=1_fit=1 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=1_fit=1 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=1_fit=1 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=1_fit=1 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=1_fit=1 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=1_fit=1 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=stable tail=1_fit=1 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 5940/5940 (100.00%) · rival 1960/1960 (100.00%) · cell 7900/7900 (100.00%) · cận oracle 7900/7900 (100.00%).
+- E1 rate=5 rival=burst tail=0_fit=0 test RR n=20 · tách RBG cuối và xét buffer · protected 2427/5940 (40.86%) · rival 1662/5380 (30.89%) · cell 4089/11320 (36.12%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=0_fit=0 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 2431/5940 (40.93%) · rival 1662/5380 (30.89%) · cell 4093/11320 (36.16%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=0_fit=0 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 2427/5940 (40.86%) · rival 1662/5380 (30.89%) · cell 4089/11320 (36.12%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=0_fit=0 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 2427/5940 (40.86%) · rival 1662/5380 (30.89%) · cell 4089/11320 (36.12%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=0_fit=0 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 2427/5940 (40.86%) · rival 1662/5380 (30.89%) · cell 4089/11320 (36.12%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=0_fit=0 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 2427/5940 (40.86%) · rival 1662/5380 (30.89%) · cell 4089/11320 (36.12%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=0_fit=0 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 2427/5940 (40.86%) · rival 1662/5380 (30.89%) · cell 4089/11320 (36.12%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=0_fit=0 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 2427/5940 (40.86%) · rival 1662/5380 (30.89%) · cell 4089/11320 (36.12%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=0_fit=1 test RR n=20 · tách RBG cuối và xét buffer · protected 4435/5940 (74.66%) · rival 1662/5380 (30.89%) · cell 6097/11320 (53.86%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=0_fit=1 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 4435/5940 (74.66%) · rival 1662/5380 (30.89%) · cell 6097/11320 (53.86%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=0_fit=1 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 4435/5940 (74.66%) · rival 1662/5380 (30.89%) · cell 6097/11320 (53.86%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=0_fit=1 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 4435/5940 (74.66%) · rival 1662/5380 (30.89%) · cell 6097/11320 (53.86%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=0_fit=1 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 4435/5940 (74.66%) · rival 1662/5380 (30.89%) · cell 6097/11320 (53.86%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=0_fit=1 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 4435/5940 (74.66%) · rival 1662/5380 (30.89%) · cell 6097/11320 (53.86%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=0_fit=1 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 4435/5940 (74.66%) · rival 1662/5380 (30.89%) · cell 6097/11320 (53.86%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=0_fit=1 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 4435/5940 (74.66%) · rival 1662/5380 (30.89%) · cell 6097/11320 (53.86%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=1_fit=0 test RR n=20 · tách RBG cuối và xét buffer · protected 2900/5940 (48.82%) · rival 1662/5380 (30.89%) · cell 4562/11320 (40.30%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=1_fit=0 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 2907/5940 (48.94%) · rival 1662/5380 (30.89%) · cell 4569/11320 (40.36%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=1_fit=0 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 2900/5940 (48.82%) · rival 1662/5380 (30.89%) · cell 4562/11320 (40.30%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=1_fit=0 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 2900/5940 (48.82%) · rival 1662/5380 (30.89%) · cell 4562/11320 (40.30%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=1_fit=0 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 2900/5940 (48.82%) · rival 1662/5380 (30.89%) · cell 4562/11320 (40.30%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=1_fit=0 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 2900/5940 (48.82%) · rival 1662/5380 (30.89%) · cell 4562/11320 (40.30%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=1_fit=0 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 2900/5940 (48.82%) · rival 1662/5380 (30.89%) · cell 4562/11320 (40.30%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=1_fit=0 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 2900/5940 (48.82%) · rival 1662/5380 (30.89%) · cell 4562/11320 (40.30%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=1_fit=1 test RR n=20 · tách RBG cuối và xét buffer · protected 5750/5940 (96.80%) · rival 1762/5380 (32.75%) · cell 7512/11320 (66.36%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=1_fit=1 test LEND-fixed-332 n=20 · tách RBG cuối và xét buffer · protected 5750/5940 (96.80%) · rival 1762/5380 (32.75%) · cell 7512/11320 (66.36%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=1_fit=1 test LEND-fixed-336 n=20 · tách RBG cuối và xét buffer · protected 5750/5940 (96.80%) · rival 1762/5380 (32.75%) · cell 7512/11320 (66.36%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=1_fit=1 test LEND-fixed-340 n=20 · tách RBG cuối và xét buffer · protected 5750/5940 (96.80%) · rival 1762/5380 (32.75%) · cell 7512/11320 (66.36%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=1_fit=1 test LEND-fixed-344 n=20 · tách RBG cuối và xét buffer · protected 5750/5940 (96.80%) · rival 1762/5380 (32.75%) · cell 7512/11320 (66.36%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=1_fit=1 test LEND-fixed-348 n=20 · tách RBG cuối và xét buffer · protected 5750/5940 (96.80%) · rival 1762/5380 (32.75%) · cell 7512/11320 (66.36%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=1_fit=1 test LEND-receiver n=20 · tách RBG cuối và xét buffer · protected 5750/5940 (96.80%) · rival 1762/5380 (32.75%) · cell 7512/11320 (66.36%) · cận oracle 9518/11320 (84.08%).
+- E1 rate=5 rival=burst tail=1_fit=1 test LEND-expiry n=20 · tách RBG cuối và xét buffer · protected 5750/5940 (96.80%) · rival 1762/5380 (32.75%) · cell 7512/11320 (66.36%) · cận oracle 9518/11320 (84.08%).
+- E2 load=0.5 train RR n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train MW n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train EDF n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train SMEC n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train PF-default n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train PF-500 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train PF-1000 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train EDF-drop-0 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train EDF-drop-530 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train EDF-drop-1060 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train PLAN-MPC-8-4 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train PLAN-MPC-no-plan-8-4 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train PLAN-MPC-12-4 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train PLAN-MPC-no-plan-12-4 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train PLAN-MPC-16-8 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train PLAN-MPC-no-plan-16-8 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-RR-fixed--4 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-RR-fixed-+0 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-RR-fixed-+4 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-RR-receiver-1 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-RR-receiver-2 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-RR-receiver-3 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-RR-expiry-1 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-RR-expiry-2 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-RR-expiry-3 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-PF-fixed--4 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-PF-fixed-+0 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-PF-fixed-+4 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-PF-receiver-1 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-PF-receiver-2 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-PF-receiver-3 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-PF-expiry-1 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-PF-expiry-2 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 train LEND-PF-expiry-3 n=20 · so mức thông tin và tuning · protected 4109/4109 (100.00%) · rival 1212/1212 (100.00%) · cell 5321/5321 (100.00%) · cận oracle 5321/5321 (100.00%).
+- E2 load=0.5 test RR n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test MW n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test EDF n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test SMEC n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test PF-default n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test PF-500 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test PF-1000 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test EDF-drop-0 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test EDF-drop-530 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test EDF-drop-1060 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test PLAN-MPC-8-4 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test PLAN-MPC-no-plan-8-4 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test PLAN-MPC-12-4 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test PLAN-MPC-no-plan-12-4 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test PLAN-MPC-16-8 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test PLAN-MPC-no-plan-16-8 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-RR-fixed--4 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-RR-fixed-+0 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-RR-fixed-+4 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-RR-receiver-1 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-RR-receiver-2 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-RR-receiver-3 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-RR-expiry-1 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-RR-expiry-2 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-RR-expiry-3 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-PF-fixed--4 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-PF-fixed-+0 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-PF-fixed-+4 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-PF-receiver-1 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-PF-receiver-2 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-PF-receiver-3 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-PF-expiry-1 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-PF-expiry-2 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.5 test LEND-PF-expiry-3 n=20 · so mức thông tin và tuning · protected 4106/4106 (100.00%) · rival 1212/1212 (100.00%) · cell 5318/5318 (100.00%) · cận oracle 5318/5318 (100.00%).
+- E2 load=0.6 train RR n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train MW n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train EDF n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train SMEC n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train PF-default n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train PF-500 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train PF-1000 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train EDF-drop-0 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train EDF-drop-530 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train EDF-drop-1060 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train PLAN-MPC-8-4 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train PLAN-MPC-no-plan-8-4 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train PLAN-MPC-12-4 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train PLAN-MPC-no-plan-12-4 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train PLAN-MPC-16-8 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train PLAN-MPC-no-plan-16-8 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-RR-fixed--4 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-RR-fixed-+0 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-RR-fixed-+4 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-RR-receiver-1 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-RR-receiver-2 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-RR-receiver-3 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-RR-expiry-1 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-RR-expiry-2 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-RR-expiry-3 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-PF-fixed--4 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-PF-fixed-+0 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-PF-fixed-+4 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-PF-receiver-1 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-PF-receiver-2 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-PF-receiver-3 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-PF-expiry-1 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-PF-expiry-2 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 train LEND-PF-expiry-3 n=20 · so mức thông tin và tuning · protected 4701/4701 (100.00%) · rival 1455/1455 (100.00%) · cell 6156/6156 (100.00%) · cận oracle 6156/6156 (100.00%).
+- E2 load=0.6 test RR n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test MW n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test EDF n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test SMEC n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test PF-default n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test PF-500 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test PF-1000 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test EDF-drop-0 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test EDF-drop-530 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test EDF-drop-1060 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test PLAN-MPC-8-4 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test PLAN-MPC-no-plan-8-4 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test PLAN-MPC-12-4 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test PLAN-MPC-no-plan-12-4 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test PLAN-MPC-16-8 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test PLAN-MPC-no-plan-16-8 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-RR-fixed--4 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-RR-fixed-+0 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-RR-fixed-+4 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-RR-receiver-1 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-RR-receiver-2 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-RR-receiver-3 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-RR-expiry-1 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-RR-expiry-2 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-RR-expiry-3 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-PF-fixed--4 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-PF-fixed-+0 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-PF-fixed-+4 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-PF-receiver-1 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-PF-receiver-2 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-PF-receiver-3 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-PF-expiry-1 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-PF-expiry-2 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.6 test LEND-PF-expiry-3 n=20 · so mức thông tin và tuning · protected 4700/4700 (100.00%) · rival 1451/1451 (100.00%) · cell 6151/6151 (100.00%) · cận oracle 6151/6151 (100.00%).
+- E2 load=0.7 train RR n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train MW n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train EDF n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train SMEC n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train PF-default n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train PF-500 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train PF-1000 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train EDF-drop-0 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train EDF-drop-530 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train EDF-drop-1060 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train PLAN-MPC-8-4 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train PLAN-MPC-no-plan-8-4 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train PLAN-MPC-12-4 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train PLAN-MPC-no-plan-12-4 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train PLAN-MPC-16-8 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train PLAN-MPC-no-plan-16-8 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-RR-fixed--4 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-RR-fixed-+0 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-RR-fixed-+4 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-RR-receiver-1 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-RR-receiver-2 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-RR-receiver-3 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-RR-expiry-1 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-RR-expiry-2 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-RR-expiry-3 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-PF-fixed--4 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-PF-fixed-+0 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-PF-fixed-+4 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-PF-receiver-1 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-PF-receiver-2 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-PF-receiver-3 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-PF-expiry-1 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-PF-expiry-2 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 train LEND-PF-expiry-3 n=20 · so mức thông tin và tuning · protected 5296/5296 (100.00%) · rival 1696/1696 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test RR n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test MW n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test EDF n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test SMEC n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test PF-default n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test PF-500 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test PF-1000 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test EDF-drop-0 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test EDF-drop-530 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test EDF-drop-1060 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test PLAN-MPC-8-4 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test PLAN-MPC-no-plan-8-4 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test PLAN-MPC-12-4 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test PLAN-MPC-no-plan-12-4 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test PLAN-MPC-16-8 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test PLAN-MPC-no-plan-16-8 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-RR-fixed--4 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-RR-fixed-+0 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-RR-fixed-+4 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-RR-receiver-1 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-RR-receiver-2 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-RR-receiver-3 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-RR-expiry-1 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-RR-expiry-2 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-RR-expiry-3 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-PF-fixed--4 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-PF-fixed-+0 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-PF-fixed-+4 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-PF-receiver-1 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-PF-receiver-2 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-PF-receiver-3 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-PF-expiry-1 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-PF-expiry-2 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.7 test LEND-PF-expiry-3 n=20 · so mức thông tin và tuning · protected 5294/5294 (100.00%) · rival 1698/1698 (100.00%) · cell 6992/6992 (100.00%) · cận oracle 6992/6992 (100.00%).
+- E2 load=0.8 train RR n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train MW n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train EDF n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train SMEC n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train PF-default n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train PF-500 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train PF-1000 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train EDF-drop-0 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train EDF-drop-530 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train EDF-drop-1060 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train PLAN-MPC-8-4 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train PLAN-MPC-no-plan-8-4 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train PLAN-MPC-12-4 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train PLAN-MPC-no-plan-12-4 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train PLAN-MPC-16-8 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train PLAN-MPC-no-plan-16-8 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-RR-fixed--4 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-RR-fixed-+0 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-RR-fixed-+4 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-RR-receiver-1 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-RR-receiver-2 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-RR-receiver-3 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-RR-expiry-1 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-RR-expiry-2 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-RR-expiry-3 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-PF-fixed--4 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-PF-fixed-+0 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-PF-fixed-+4 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-PF-receiver-1 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-PF-receiver-2 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-PF-receiver-3 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-PF-expiry-1 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-PF-expiry-2 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 train LEND-PF-expiry-3 n=20 · so mức thông tin và tuning · protected 5890/5890 (100.00%) · rival 1938/1938 (100.00%) · cell 7828/7828 (100.00%) · cận oracle 7828/7828 (100.00%).
+- E2 load=0.8 test RR n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test MW n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test EDF n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test SMEC n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test PF-default n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test PF-500 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test PF-1000 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test EDF-drop-0 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test EDF-drop-530 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test EDF-drop-1060 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test PLAN-MPC-8-4 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test PLAN-MPC-no-plan-8-4 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test PLAN-MPC-12-4 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test PLAN-MPC-no-plan-12-4 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test PLAN-MPC-16-8 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test PLAN-MPC-no-plan-16-8 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-RR-fixed--4 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-RR-fixed-+0 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-RR-fixed-+4 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-RR-receiver-1 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-RR-receiver-2 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-RR-receiver-3 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-RR-expiry-1 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-RR-expiry-2 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-RR-expiry-3 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-PF-fixed--4 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-PF-fixed-+0 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-PF-fixed-+4 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-PF-receiver-1 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-PF-receiver-2 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-PF-receiver-3 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-PF-expiry-1 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-PF-expiry-2 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.8 test LEND-PF-expiry-3 n=20 · so mức thông tin và tuning · protected 5886/5886 (100.00%) · rival 1937/1937 (100.00%) · cell 7823/7823 (100.00%) · cận oracle 7823/7823 (100.00%).
+- E2 load=0.9 train RR n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train MW n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train EDF n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train SMEC n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train PF-default n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train PF-500 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train PF-1000 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train EDF-drop-0 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train EDF-drop-530 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train EDF-drop-1060 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train PLAN-MPC-8-4 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train PLAN-MPC-no-plan-8-4 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train PLAN-MPC-12-4 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train PLAN-MPC-no-plan-12-4 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train PLAN-MPC-16-8 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train PLAN-MPC-no-plan-16-8 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-RR-fixed--4 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-RR-fixed-+0 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-RR-fixed-+4 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-RR-receiver-1 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-RR-receiver-2 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-RR-receiver-3 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-RR-expiry-1 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-RR-expiry-2 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-RR-expiry-3 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-PF-fixed--4 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-PF-fixed-+0 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-PF-fixed-+4 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-PF-receiver-1 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-PF-receiver-2 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-PF-receiver-3 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-PF-expiry-1 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-PF-expiry-2 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 train LEND-PF-expiry-3 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test RR n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test MW n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test EDF n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test SMEC n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test PF-default n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test PF-500 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test PF-1000 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test EDF-drop-0 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test EDF-drop-530 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test EDF-drop-1060 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test PLAN-MPC-8-4 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test PLAN-MPC-no-plan-8-4 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test PLAN-MPC-12-4 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test PLAN-MPC-no-plan-12-4 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test PLAN-MPC-16-8 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test PLAN-MPC-no-plan-16-8 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-RR-fixed--4 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-RR-fixed-+0 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-RR-fixed-+4 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-RR-receiver-1 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-RR-receiver-2 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-RR-receiver-3 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-RR-expiry-1 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-RR-expiry-2 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-RR-expiry-3 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-PF-fixed--4 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-PF-fixed-+0 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-PF-fixed-+4 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-PF-receiver-1 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-PF-receiver-2 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-PF-receiver-3 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-PF-expiry-1 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-PF-expiry-2 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=0.9 test LEND-PF-expiry-3 n=20 · so mức thông tin và tuning · protected 6481/6481 (100.00%) · rival 2180/2180 (100.00%) · cell 8661/8661 (100.00%) · cận oracle 8661/8661 (100.00%).
+- E2 load=1.0 train RR n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train MW n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2211/2426 (91.14%) · cell 9287/9502 (97.74%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train EDF n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train SMEC n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train PF-default n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train PF-500 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train PF-1000 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train EDF-drop-0 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train EDF-drop-530 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train EDF-drop-1060 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train PLAN-MPC-8-4 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train PLAN-MPC-no-plan-8-4 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train PLAN-MPC-12-4 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train PLAN-MPC-no-plan-12-4 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train PLAN-MPC-16-8 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train PLAN-MPC-no-plan-16-8 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-RR-fixed--4 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-RR-fixed-+0 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-RR-fixed-+4 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-RR-receiver-1 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-RR-receiver-2 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-RR-receiver-3 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-RR-expiry-1 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-RR-expiry-2 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-RR-expiry-3 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-PF-fixed--4 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-PF-fixed-+0 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-PF-fixed-+4 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-PF-receiver-1 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-PF-receiver-2 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-PF-receiver-3 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-PF-expiry-1 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-PF-expiry-2 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 train LEND-PF-expiry-3 n=20 · so mức thông tin và tuning · protected 7076/7076 (100.00%) · rival 2426/2426 (100.00%) · cell 9502/9502 (100.00%) · cận oracle 9502/9502 (100.00%).
+- E2 load=1.0 test RR n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test MW n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2205/2424 (90.97%) · cell 9279/9498 (97.69%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test EDF n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test SMEC n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test PF-default n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test PF-500 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test PF-1000 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test EDF-drop-0 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test EDF-drop-530 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test EDF-drop-1060 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test PLAN-MPC-8-4 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test PLAN-MPC-no-plan-8-4 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test PLAN-MPC-12-4 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test PLAN-MPC-no-plan-12-4 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test PLAN-MPC-16-8 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test PLAN-MPC-no-plan-16-8 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-RR-fixed--4 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-RR-fixed-+0 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-RR-fixed-+4 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-RR-receiver-1 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-RR-receiver-2 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-RR-receiver-3 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-RR-expiry-1 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-RR-expiry-2 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-RR-expiry-3 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-PF-fixed--4 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-PF-fixed-+0 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-PF-fixed-+4 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-PF-receiver-1 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-PF-receiver-2 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-PF-receiver-3 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-PF-expiry-1 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-PF-expiry-2 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.0 test LEND-PF-expiry-3 n=20 · so mức thông tin và tuning · protected 7074/7074 (100.00%) · rival 2424/2424 (100.00%) · cell 9498/9498 (100.00%) · cận oracle 9498/9498 (100.00%).
+- E2 load=1.1 train RR n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train MW n=20 · so mức thông tin và tuning · protected 7216/7670 (94.08%) · rival 886/2663 (33.27%) · cell 8102/10333 (78.41%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train EDF n=20 · so mức thông tin và tuning · protected 7603/7670 (99.13%) · rival 2663/2663 (100.00%) · cell 10266/10333 (99.35%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train SMEC n=20 · so mức thông tin và tuning · protected 7603/7670 (99.13%) · rival 2663/2663 (100.00%) · cell 10266/10333 (99.35%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train PF-default n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train PF-500 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train PF-1000 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train EDF-drop-0 n=20 · so mức thông tin và tuning · protected 7615/7670 (99.28%) · rival 2663/2663 (100.00%) · cell 10278/10333 (99.47%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train EDF-drop-530 n=20 · so mức thông tin và tuning · protected 7615/7670 (99.28%) · rival 2663/2663 (100.00%) · cell 10278/10333 (99.47%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train EDF-drop-1060 n=20 · so mức thông tin và tuning · protected 7615/7670 (99.28%) · rival 2663/2663 (100.00%) · cell 10278/10333 (99.47%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train PLAN-MPC-8-4 n=20 · so mức thông tin và tuning · protected 7659/7670 (99.86%) · rival 2632/2663 (98.84%) · cell 10291/10333 (99.59%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train PLAN-MPC-no-plan-8-4 n=20 · so mức thông tin và tuning · protected 7660/7670 (99.87%) · rival 2662/2663 (99.96%) · cell 10322/10333 (99.89%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train PLAN-MPC-12-4 n=20 · so mức thông tin và tuning · protected 7670/7670 (100.00%) · rival 2662/2663 (99.96%) · cell 10332/10333 (99.99%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train PLAN-MPC-no-plan-12-4 n=20 · so mức thông tin và tuning · protected 7670/7670 (100.00%) · rival 2663/2663 (100.00%) · cell 10333/10333 (100.00%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train PLAN-MPC-16-8 n=20 · so mức thông tin và tuning · protected 7670/7670 (100.00%) · rival 2615/2663 (98.20%) · cell 10285/10333 (99.54%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train PLAN-MPC-no-plan-16-8 n=20 · so mức thông tin và tuning · protected 7670/7670 (100.00%) · rival 2663/2663 (100.00%) · cell 10333/10333 (100.00%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-RR-fixed--4 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-RR-fixed-+0 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-RR-fixed-+4 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-RR-receiver-1 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-RR-receiver-2 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-RR-receiver-3 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-RR-expiry-1 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-RR-expiry-2 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-RR-expiry-3 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-PF-fixed--4 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-PF-fixed-+0 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-PF-fixed-+4 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-PF-receiver-1 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-PF-receiver-2 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-PF-receiver-3 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-PF-expiry-1 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-PF-expiry-2 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 train LEND-PF-expiry-3 n=20 · so mức thông tin và tuning · protected 4061/7670 (52.95%) · rival 2663/2663 (100.00%) · cell 6724/10333 (65.07%) · cận oracle 10333/10333 (100.00%).
+- E2 load=1.1 test RR n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test MW n=20 · so mức thông tin và tuning · protected 7216/7666 (94.13%) · rival 894/2663 (33.57%) · cell 8110/10329 (78.52%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test EDF n=20 · so mức thông tin và tuning · protected 7605/7666 (99.20%) · rival 2663/2663 (100.00%) · cell 10268/10329 (99.41%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test SMEC n=20 · so mức thông tin và tuning · protected 7605/7666 (99.20%) · rival 2663/2663 (100.00%) · cell 10268/10329 (99.41%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test PF-default n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test PF-500 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test PF-1000 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test EDF-drop-0 n=20 · so mức thông tin và tuning · protected 7614/7666 (99.32%) · rival 2663/2663 (100.00%) · cell 10277/10329 (99.50%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test EDF-drop-530 n=20 · so mức thông tin và tuning · protected 7614/7666 (99.32%) · rival 2663/2663 (100.00%) · cell 10277/10329 (99.50%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test EDF-drop-1060 n=20 · so mức thông tin và tuning · protected 7614/7666 (99.32%) · rival 2663/2663 (100.00%) · cell 10277/10329 (99.50%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test PLAN-MPC-8-4 n=20 · so mức thông tin và tuning · protected 7658/7666 (99.90%) · rival 2647/2663 (99.40%) · cell 10305/10329 (99.77%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test PLAN-MPC-no-plan-8-4 n=20 · so mức thông tin và tuning · protected 7660/7666 (99.92%) · rival 2663/2663 (100.00%) · cell 10323/10329 (99.94%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test PLAN-MPC-12-4 n=20 · so mức thông tin và tuning · protected 7666/7666 (100.00%) · rival 2658/2663 (99.81%) · cell 10324/10329 (99.95%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test PLAN-MPC-no-plan-12-4 n=20 · so mức thông tin và tuning · protected 7666/7666 (100.00%) · rival 2662/2663 (99.96%) · cell 10328/10329 (99.99%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test PLAN-MPC-16-8 n=20 · so mức thông tin và tuning · protected 7666/7666 (100.00%) · rival 2640/2663 (99.14%) · cell 10306/10329 (99.78%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test PLAN-MPC-no-plan-16-8 n=20 · so mức thông tin và tuning · protected 7666/7666 (100.00%) · rival 2663/2663 (100.00%) · cell 10329/10329 (100.00%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-RR-fixed--4 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-RR-fixed-+0 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-RR-fixed-+4 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-RR-receiver-1 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-RR-receiver-2 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-RR-receiver-3 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-RR-expiry-1 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-RR-expiry-2 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-RR-expiry-3 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-PF-fixed--4 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-PF-fixed-+0 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-PF-fixed-+4 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-PF-receiver-1 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-PF-receiver-2 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-PF-receiver-3 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-PF-expiry-1 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-PF-expiry-2 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.1 test LEND-PF-expiry-3 n=20 · so mức thông tin và tuning · protected 4080/7666 (53.22%) · rival 2663/2663 (100.00%) · cell 6743/10329 (65.28%) · cận oracle 10329/10329 (100.00%).
+- E2 load=1.2 train RR n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train MW n=20 · so mức thông tin và tuning · protected 7118/8261 (86.16%) · rival 448/2910 (15.40%) · cell 7566/11171 (67.73%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train EDF n=20 · so mức thông tin và tuning · protected 5129/8261 (62.09%) · rival 1862/2910 (63.99%) · cell 6991/11171 (62.58%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train SMEC n=20 · so mức thông tin và tuning · protected 5129/8261 (62.09%) · rival 1862/2910 (63.99%) · cell 6991/11171 (62.58%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train PF-default n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train PF-500 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train PF-1000 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train EDF-drop-0 n=20 · so mức thông tin và tuning · protected 7373/8261 (89.25%) · rival 2784/2910 (95.67%) · cell 10157/11171 (90.92%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train EDF-drop-530 n=20 · so mức thông tin và tuning · protected 7373/8261 (89.25%) · rival 2784/2910 (95.67%) · cell 10157/11171 (90.92%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train EDF-drop-1060 n=20 · so mức thông tin và tuning · protected 7373/8261 (89.25%) · rival 2784/2910 (95.67%) · cell 10157/11171 (90.92%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train PLAN-MPC-8-4 n=20 · so mức thông tin và tuning · protected 5624/8261 (68.08%) · rival 1712/2910 (58.83%) · cell 7336/11171 (65.67%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train PLAN-MPC-no-plan-8-4 n=20 · so mức thông tin và tuning · protected 5382/8261 (65.15%) · rival 1861/2910 (63.95%) · cell 7243/11171 (64.84%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train PLAN-MPC-12-4 n=20 · so mức thông tin và tuning · protected 5780/8261 (69.97%) · rival 1552/2910 (53.33%) · cell 7332/11171 (65.63%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train PLAN-MPC-no-plan-12-4 n=20 · so mức thông tin và tuning · protected 5543/8261 (67.10%) · rival 1734/2910 (59.59%) · cell 7277/11171 (65.14%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train PLAN-MPC-16-8 n=20 · so mức thông tin và tuning · protected 5974/8261 (72.32%) · rival 1432/2910 (49.21%) · cell 7406/11171 (66.30%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train PLAN-MPC-no-plan-16-8 n=20 · so mức thông tin và tuning · protected 5446/8261 (65.92%) · rival 1759/2910 (60.45%) · cell 7205/11171 (64.50%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-RR-fixed--4 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-RR-fixed-+0 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-RR-fixed-+4 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-RR-receiver-1 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-RR-receiver-2 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-RR-receiver-3 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-RR-expiry-1 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-RR-expiry-2 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-RR-expiry-3 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-PF-fixed--4 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-PF-fixed-+0 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-PF-fixed-+4 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-PF-receiver-1 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-PF-receiver-2 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-PF-receiver-3 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-PF-expiry-1 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-PF-expiry-2 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 train LEND-PF-expiry-3 n=20 · so mức thông tin và tuning · protected 3332/8261 (40.33%) · rival 2910/2910 (100.00%) · cell 6242/11171 (55.88%) · cận oracle 10640/11171 (95.25%).
+- E2 load=1.2 test RR n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test MW n=20 · so mức thông tin và tuning · protected 7117/8261 (86.15%) · rival 468/2909 (16.09%) · cell 7585/11170 (67.91%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test EDF n=20 · so mức thông tin và tuning · protected 5112/8261 (61.88%) · rival 1865/2909 (64.11%) · cell 6977/11170 (62.46%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test SMEC n=20 · so mức thông tin và tuning · protected 5112/8261 (61.88%) · rival 1865/2909 (64.11%) · cell 6977/11170 (62.46%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test PF-default n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test PF-500 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test PF-1000 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test EDF-drop-0 n=20 · so mức thông tin và tuning · protected 7377/8261 (89.30%) · rival 2793/2909 (96.01%) · cell 10170/11170 (91.05%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test EDF-drop-530 n=20 · so mức thông tin và tuning · protected 7377/8261 (89.30%) · rival 2793/2909 (96.01%) · cell 10170/11170 (91.05%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test EDF-drop-1060 n=20 · so mức thông tin và tuning · protected 7377/8261 (89.30%) · rival 2793/2909 (96.01%) · cell 10170/11170 (91.05%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test PLAN-MPC-8-4 n=20 · so mức thông tin và tuning · protected 5724/8261 (69.29%) · rival 1726/2909 (59.33%) · cell 7450/11170 (66.70%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test PLAN-MPC-no-plan-8-4 n=20 · so mức thông tin và tuning · protected 5411/8261 (65.50%) · rival 1825/2909 (62.74%) · cell 7236/11170 (64.78%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test PLAN-MPC-12-4 n=20 · so mức thông tin và tuning · protected 5722/8261 (69.27%) · rival 1641/2909 (56.41%) · cell 7363/11170 (65.92%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test PLAN-MPC-no-plan-12-4 n=20 · so mức thông tin và tuning · protected 5454/8261 (66.02%) · rival 1794/2909 (61.67%) · cell 7248/11170 (64.89%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test PLAN-MPC-16-8 n=20 · so mức thông tin và tuning · protected 5895/8261 (71.36%) · rival 1506/2909 (51.77%) · cell 7401/11170 (66.26%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test PLAN-MPC-no-plan-16-8 n=20 · so mức thông tin và tuning · protected 5460/8261 (66.09%) · rival 1760/2909 (60.50%) · cell 7220/11170 (64.64%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-RR-fixed--4 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-RR-fixed-+0 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-RR-fixed-+4 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-RR-receiver-1 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-RR-receiver-2 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-RR-receiver-3 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-RR-expiry-1 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-RR-expiry-2 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-RR-expiry-3 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-PF-fixed--4 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-PF-fixed-+0 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-PF-fixed-+4 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-PF-receiver-1 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-PF-receiver-2 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-PF-receiver-3 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-PF-expiry-1 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-PF-expiry-2 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).
+- E2 load=1.2 test LEND-PF-expiry-3 n=20 · so mức thông tin và tuning · protected 3347/8261 (40.52%) · rival 2909/2909 (100.00%) · cell 6256/11170 (56.01%) · cận oracle 10640/11170 (95.26%).

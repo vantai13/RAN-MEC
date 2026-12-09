@@ -1,0 +1,5 @@
+cell,region,mb,dynamic,gb_s,overhead,fps,budget,load,rivals,trigger,penalty,limit,dirty,update_hz,clock,engine,train,test,oracle
+200_0.2_1_10_120_10_1.1_4_mobility_20_200_burst_50,sensitivity,200,0.2,1,10,120,10,1.1,4,mobility,20,200,burst,50,release,slot,1,1,1
+200_0.2_25_10_120_10_1.1_4_mobility_5_200_burst_50,sensitivity,200,0.2,25,10,120,10,1.1,4,mobility,5,200,burst,50,release,slot,1,1,1
+2.3_0.041_1_5_90_10_0.9_4_mobility_5_200_burst_50,source_anchored_scenario,2.3,0.041,1,5,90,10,0.9,4,mobility,5,200,burst,50,release,slot,1,1,1
+2.3_0.041_1_5_120_10_1.1_4_mobility_10_200_wide_50,source_anchored_scenario,2.3,0.041,1,5,120,10,1.1,4,mobility,10,200,wide,50,release,slot,1,1,1

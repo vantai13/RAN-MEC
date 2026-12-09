@@ -1,0 +1,60 @@
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving W100 offered=142 L0=134 L1=120 L2=127 L3=127 L4=135 REF=126 best_published=135 best_static=136 best_per_seed=137 oracle=137 best_arm=L4
+link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving W200 offered=161 L0=151 L1=139 L2=146 L3=146 L4=154 REF=145 best_published=154 best_static=154 best_per_seed=156 oracle=156 best_arm=L4
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving W100 offered=95 L0=44 L1=51 L2=59 L3=59 L4=59 REF=58 best_published=59 best_static=64 best_per_seed=64 oracle=64 best_arm=L2
+main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving W200 offered=107 L0=46 L1=55 L2=63 L3=63 L4=63 REF=62 best_published=63 best_static=68 best_per_seed=68 oracle=68 best_arm=L2
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc W100 offered=142 L0=66 L1=55 L2=60 L3=60 L4=64 REF=60 best_published=66 best_static=66 best_per_seed=67 oracle=67 best_arm=L0
+main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc W200 offered=161 L0=75 L1=64 L2=69 L3=69 L4=73 REF=69 best_published=75 best_static=75 best_per_seed=76 oracle=76 best_arm=L0
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving W100 offered=155 L0=147 L1=124 L2=134 L3=124 L4=144 REF=132 best_published=147 best_static=149 best_per_seed=149 oracle=149 best_arm=L0
+main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving W200 offered=173 L0=162 L1=142 L2=152 L3=142 L4=162 REF=150 best_published=162 best_static=164 best_per_seed=166 oracle=166 best_arm=L4
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving W100 offered=95 L0=9 L1=70 L2=68 L3=68 L4=72 REF=70 best_published=72 best_static=72 best_per_seed=72 oracle=72 best_arm=L4
+main_emp046_uma_v30_f60_d10_x5_b1_h100_driving W200 offered=107 L0=9 L1=78 L2=76 L3=76 L4=80 REF=78 best_published=80 best_static=80 best_per_seed=80 oracle=80 best_arm=L4
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc W100 offered=143 L0=50 L1=107 L2=100 L3=107 L4=118 REF=104 best_published=118 best_static=118 best_per_seed=126 oracle=126 best_arm=L4
+main_sim100_uma_v3_f90_d15_x10_b1_h100_misc W200 offered=161 L0=54 L1=119 L2=112 L3=119 L4=130 REF=116 best_published=130 best_static=130 best_per_seed=138 oracle=138 best_arm=L4
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving W100 offered=155 L0=10 L1=109 L2=95 L3=109 L4=128 REF=109 best_published=128 best_static=128 best_per_seed=128 oracle=128 best_arm=L4
+radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving W200 offered=173 L0=10 L1=122 L2=108 L3=122 L4=141 REF=122 best_published=141 best_static=141 best_per_seed=141 oracle=141 best_arm=L4
+
+region window arm met offered episodes met_per_ho miss_pct rival_met rival_offered rival_loss_pp
+main 100 L0 316 630 10 31.600 49.84127 1254 1264 -0.431452
+main 100 L1 407 630 10 40.700 35.39683 1248 1264 0.000000
+main 100 L2 421 630 10 42.100 33.17460 1248 1264 0.000000
+main 100 L3 418 630 10 41.800 33.65079 1248 1264 0.000000
+main 100 L4 457 630 10 45.700 27.46032 1248 1264 0.000000
+main 100 REF 424 630 10 42.400 32.69841 1245 1264 0.193548
+main 100 best_published 462 630 10 46.200 26.66667 1245 1264 0.193548
+main 100 best_static 469 630 10 46.900 25.55556 1246 1264 0.129032
+main 100 best_per_seed 478 630 10 47.800 24.12698 1248 1264 -0.009857
+main 100 oracle 478 630 10 47.800 24.12698 1248 1264 -0.009857
+main 200 L0 346 709 10 34.600 51.19887 1406 1416 -0.690787
+main 200 L1 458 709 10 45.800 35.40197 1395 1416 0.000000
+main 200 L2 472 709 10 47.200 33.42736 1395 1416 0.000000
+main 200 L3 469 709 10 46.900 33.85049 1395 1416 0.000000
+main 200 L4 508 709 10 50.800 28.34979 1395 1416 0.000000
+main 200 REF 475 709 10 47.500 33.00423 1392 1416 0.173410
+main 200 best_published 510 709 10 51.000 28.06770 1395 1416 0.000000
+main 200 best_static 517 709 10 51.700 27.08039 1393 1416 0.115607
+main 200 best_per_seed 528 709 10 52.800 25.52891 1395 1416 -0.007850
+main 200 oracle 528 709 10 52.800 25.52891 1395 1416 -0.007850
+sensitivity 100 L0 144 297 4 36.000 51.51515 1512 1530 0.528298
+sensitivity 100 L1 229 297 4 57.250 22.89562 1515 1530 0.000000
+sensitivity 100 L2 222 297 4 55.500 25.25253 1515 1530 0.000000
+sensitivity 100 L3 236 297 4 59.000 20.53872 1515 1530 0.000000
+sensitivity 100 L4 263 297 4 65.750 11.44781 1513 1530 0.352113
+sensitivity 100 REF 235 297 4 58.750 20.87542 1514 1530 0.040193
+sensitivity 100 best_published 263 297 4 65.750 11.44781 1513 1530 0.352113
+sensitivity 100 best_static 264 297 4 66.000 11.11111 1513 1530 0.352113
+sensitivity 100 best_per_seed 265 297 4 66.250 10.77441 1513 1530 0.352113
+sensitivity 100 oracle 265 297 4 66.250 10.77441 1513 1530 0.352113
+sensitivity 200 L0 161 334 4 40.250 51.79641 1688 1706 0.471854
+sensitivity 200 L1 261 334 4 65.250 21.85629 1691 1706 0.000000
+sensitivity 200 L2 254 334 4 63.500 23.95210 1691 1706 0.000000
+sensitivity 200 L3 268 334 4 67.000 19.76048 1691 1706 0.000000
+sensitivity 200 L4 295 334 4 73.750 11.67665 1689 1706 0.314465
+sensitivity 200 REF 267 334 4 66.750 20.05988 1690 1706 0.036127
+sensitivity 200 best_published 295 334 4 73.750 11.67665 1689 1706 0.314465
+sensitivity 200 best_static 295 334 4 73.750 11.67665 1691 1706 0.000000
+sensitivity 200 best_per_seed 297 334 4 74.250 11.07784 1689 1706 0.314465
+sensitivity 200 oracle 297 334 4 74.250 11.07784 1689 1706 0.314465
+
+candidate_rows=18816 main_cells=5 main_oracle_comparisons=2240 oracle_comparisons=3136 oracle_menu=994 oracle_pruned=936 oracle_scored=58 oracle_windows_above_arm_menu=0 pilot_episodes=14 pilot_wrong_episodes=0 sensitivity_cells=2 train_choices=42 train_episodes=70 train_wrong_episodes=0
+wrong_train_seeds=[] wrong_pilot_seeds=[]
+PASS W200 8/8 expected totals

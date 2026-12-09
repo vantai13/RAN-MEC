@@ -1,0 +1,23 @@
+{
+  "candidate_rows": 72576,
+  "cells": 7,
+  "copy_dominance": 9408,
+  "exact_windows": 32,
+  "extended_dominance": 10752,
+  "extended_exact_windows": 32,
+  "extended_l5_wins": 0,
+  "input_sensitivity_rows": 112,
+  "l5_dominance": 1344,
+  "main_cells": 3,
+  "oracle_windows": 56,
+  "pilot_branches": 28,
+  "pilot_episodes": 14,
+  "pilot_rlf_forced_any": 1,
+  "pilot_rlf_forced_reference": 0,
+  "summary_rows": 882,
+  "train_branches": 140,
+  "train_choices": 91,
+  "train_episodes": 70,
+  "train_rlf_forced_any": 2,
+  "train_rlf_forced_reference": 0
+}

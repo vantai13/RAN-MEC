@@ -1,0 +1,133 @@
+PIPELINE_START 2026-12-09T04:55:25+00:00 mode=pilot panel=pilot workers=7 shard=0/1 no_poweroff=1
+GRID configurations_per_arm=24 copy_arms=7 extended_arms=8 sensitivity_arms=1 hint_branches=2 panel_cells=7
+Python 3.14.5
+code/env.sh: OK
+code/p3m/__init__.py: OK
+code/p3m/channel.py: OK
+code/p3m/config.py: OK
+code/p3m/coupling.py: OK
+code/p3m/frontier.py: OK
+code/p3m/ladder.py: OK
+code/p3m/ladder_calibration.py: OK
+code/p3m/ladder_link.py: OK
+code/p3m/ladder_oracle.py: OK
+code/p3m/lte_tbs.py: OK
+code/p3m/mechanisms.py: OK
+code/p3m/metrics.py: OK
+code/p3m/migration.py: OK
+code/p3m/mobility.py: OK
+code/p3m/nr.py: OK
+code/p3m/oracle.py: OK
+code/p3m/policies.py: OK
+code/p3m/radio.py: OK
+code/p3m/readiness.py: OK
+code/p3m/resync_slot.py: OK
+code/p3m/sim.py: OK
+code/p3m/traffic.py: OK
+code/requirements.txt: OK
+code/runs/__init__.py: OK
+code/runs/benchmark.py: OK
+code/runs/e3.py: OK
+code/runs/e3_config.py: OK
+code/runs/experiments.py: OK
+code/runs/ladder.py: OK
+code/runs/ladder_fix_audit.py: OK
+code/runs/ladder_link_audit.py: OK
+code/runs/ladder_pilot_ledger.py: OK
+code/runs/ladder_rescore.py: OK
+code/runs/panel.py: OK
+code/runs/r1a.py: OK
+code/runs/r1a_config.py: OK
+code/runs/r2a.py: OK
+code/runs/r2a_methods_score.py: OK
+code/runs/r2a_panels.py: OK
+code/runs/r2a_plot_frontier.py: OK
+code/runs/r2a_score.py: OK
+code/runs/report.py: OK
+code/runs/rescore.py: OK
+code/screen/aggregate.py: OK
+code/screen/check_pilot.py: OK
+code/screen/compare_m9.py: OK
+code/screen/m8_diagnostics.py: OK
+code/screen/own_summary.py: OK
+code/screen/ownpoint.py: OK
+code/screen/project.py: OK
+code/screen/screen.py: OK
+code/screen/test_ownpoint.py: OK
+code/screen/test_screen.py: OK
+gcp/pipeline_ladder.sh: OK
+tests/__init__.py: OK
+tests/test_ladder.py: OK
+tests/test_mechanisms.py: OK
+tests/test_r1a.py: OK
+tests/test_r2a.py: OK
+tests/test_r2a_scores.py: OK
+tests/test_r3a.py: OK
+tests/test_r3a_b.py: OK
+tests/test_resync_slot.py: OK
+tests/test_v1_tbs.py: OK
+tests/test_v21.py: OK
+tests/test_v2_features.py: OK
+tests/test_v2_fifo.py: OK
+tests/test_v3_bounds.py: OK
+tests/test_v4_edf.py: OK
+tests/test_v5_reproduction.py: OK
+M2_params/params.yaml: OK
+M2_params/params.yaml: OK
+family,source,role,size_mb,dynamic_fraction,cold_source_ms,cold_model_ms,cold_error,edgewarp_source_ms,edgewarp_model_ms,edgewarp_error,model_ratio,source_ratio,ratio_error
+sim,Figure 13,held-out,3.0,0.2,91,100.1356532069051,0.10039179348247362,31,23.933412617614565,0.22795443168985274,4.183927081640127,2.9,0.44273347642763006
+sim,Figure 13,held-out,3.0,0.6,90,100.1356532069051,0.11261836896561217,39,70.88749882836652,0.817628175086321,1.4125996101139708,2.3076923076923075,0.3878735022839459
+sim,Figure 13,held-out,3.0,1.0,89,100.1356532069051,0.12511969895399,53,119.32415464153641,1.2513991441799321,0.8391901330264959,1.7,0.5063587452785319
+........................................................................ [ 61%]
+..............................................                           [100%]
+118 passed in 20.72s
+completed=1/7 {'cell': 'main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc', 'panel': 'main', 'region': 'sourced_profiles', 'train': 10, 'evaluated': 2, 'cpu_s': 195.378769284, 'wall_s': 195.38421820700023}
+completed=2/7 {'cell': 'main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving', 'panel': 'main', 'region': 'sourced_profiles', 'train': 10, 'evaluated': 2, 'cpu_s': 208.07943599200001, 'wall_s': 208.08645226299996}
+completed=3/7 {'cell': 'main_emp046_uma_v30_f60_d10_x5_b1_h100_driving', 'panel': 'main', 'region': 'emp_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 226.621721869, 'wall_s': 226.62702389900005}
+completed=4/7 {'cell': 'main_sim100_uma_v3_f90_d15_x10_b1_h100_misc', 'panel': 'main', 'region': 'sim_model_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 234.509980731, 'wall_s': 234.51559008699996}
+completed=5/7 {'cell': 'link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving', 'panel': 'link10', 'region': 'extended_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 301.399031117, 'wall_s': 301.41157819599994}
+completed=6/7 {'cell': 'main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving', 'panel': 'main', 'region': 'sourced_profiles', 'train': 10, 'evaluated': 2, 'cpu_s': 319.164052911, 'wall_s': 319.17291477900017}
+completed=7/7 {'cell': 'radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving', 'panel': 'radio_stress', 'region': 'extended_sensitivity', 'train': 10, 'evaluated': 2, 'cpu_s': 449.510598961, 'wall_s': 449.5334247599999}
+RUN_EXIT cells=7 workers=7 wall_s=450.292
+	Command being timed: "/home/ubuntu/p3math/M10_v23/.venv/bin/python3 -u -m runs.ladder --mode pilot --workers 7 --shard-index 0 --shard-count 1 --output /home/ubuntu/p3restart/ladder/gcp/runs/pilot_v4_merge/data"
+	User time (seconds): 0.82
+	System time (seconds): 0.05
+	Percent of CPU this job got: 0%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:31.11
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 111212
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 19479
+	Voluntary context switches: 164
+	Involuntary context switches: 4
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1128
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+gcp/runs/pilot_v4_merge/calibration.csv: OK
+gcp/runs/pilot_v4_merge/calibration.log: OK
+gcp/runs/pilot_v4_merge/code.sha256: OK
+gcp/runs/pilot_v4_merge/data/episode_blocking.csv: OK
+gcp/runs/pilot_v4_merge/data/grid.csv: OK
+gcp/runs/pilot_v4_merge/data/headroom_main.csv: OK
+gcp/runs/pilot_v4_merge/data/headroom_sensitivity.csv: OK
+gcp/runs/pilot_v4_merge/data/raw/link10_carmap54_uma_v60_f90_d20_x10_b10_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v4_merge/data/raw/main_carmap23_umi_v30_f60_d15_x5_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v4_merge/data/raw/main_carmap43_umi_v3_f90_d10_x2_b1_h100_misc.jsonl.gz: OK
+gcp/runs/pilot_v4_merge/data/raw/main_carmap54_uma_v60_f90_d20_x10_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v4_merge/data/raw/main_emp046_uma_v30_f60_d10_x5_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v4_merge/data/raw/main_sim100_uma_v3_f90_d15_x10_b1_h100_misc.jsonl.gz: OK
+gcp/runs/pilot_v4_merge/data/raw/radio_stress_carmap54_uma_v60_f90_d20_x20_b1_h100_driving.jsonl.gz: OK
+gcp/runs/pilot_v4_merge/data/summary_main.csv: OK
+gcp/runs/pilot_v4_merge/data/summary_sensitivity.csv: OK
+gcp/runs/pilot_v4_merge/data/timing.csv: OK
+gcp/runs/pilot_v4_merge/m10_params.sha256: OK
+PIPELINE_EXIT rc=0 2026-12-09T05:03:18+00:00

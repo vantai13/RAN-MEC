@@ -1,0 +1,44 @@
+[
+  {
+    "path": "/home/vantai/papers/r2/ranmec/datasets/cloud_gaming.csv",
+    "url": "https://raw.githubusercontent.com/MCGlatency/MCGlatency.github.io/8ac8cc0ad056389daf1aef089779e427de3ec551/data/data_sample.csv",
+    "bytes": 16075,
+    "sha256": "065b34b4ece853ca1a878f907c337317ac55c7124ab4212b518ec4e9beeb33ac",
+    "git_blob_sha1": "80fe2eda18596aa49eccdfe233195f094030e8c8",
+    "git_tree_ref": "8ac8cc0ad056389daf1aef089779e427de3ec551",
+    "csv_records": 200,
+    "verified": true
+  },
+  {
+    "path": "/home/vantai/papers/r2/ranmec/datasets/vera.csv",
+    "url": "https://raw.githubusercontent.com/corrado113/VERA/2d56053389c542cecd3f01938eaebd44360943f1/vera_dataset.csv",
+    "bytes": 56728670,
+    "sha256": "d654c3c0e457b181c2eb1d43c16dd2d7369ee2eae4a66b4661435f4b11121804",
+    "git_blob_sha1": "5d4470205fcca960f06676642c3cccee3a126f35",
+    "git_tree_ref": "2d56053389c542cecd3f01938eaebd44360943f1",
+    "csv_records": 550462,
+    "verified": true
+  },
+  {
+    "path": "/home/vantai/papers/r2/ranmec/datasets/wolf.zip",
+    "url": "https://codeload.github.com/GTA-UFRJ/WolfLatency/zip/927e337cc536533078ac5dc6383465bf6693e64e",
+    "bytes": 1021669,
+    "sha256": "b4ef238fa831642e2d568850a0a6ea86b9f000ab3c3449895ae0ad36abeb6bce",
+    "zip_files": 164,
+    "zip_uncompressed_bytes": 4670307,
+    "data_tree_files": 27,
+    "data_tree_bytes": 3911182,
+    "git_tree_ref": "927e337cc536533078ac5dc6383465bf6693e64e",
+    "verified": true
+  },
+  {
+    "path": "/home/vantai/papers/r2/ranmec/datasets/daus.zip",
+    "url": "https://zenodo.org/records/18465652/files/DAUS2026.zip",
+    "bytes": 106234,
+    "sha256": "442d0255b79d102c333a46989648cbdd5a96c0ec25b401473ab5c68eb691f03d",
+    "zip_files": 22,
+    "zip_uncompressed_bytes": 409608,
+    "zenodo_md5": "7d54a2a07cb2a81c776c5f465de2f11c",
+    "verified": true
+  }
+]

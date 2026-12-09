@@ -1,0 +1,23 @@
+{
+  "n": 240,
+  "rank": 217,
+  "calibration_sha256": "98c63e58c1e22d6416c4281c2fd654e46bf94b9a59896763eda8fe8e77ed8e88",
+  "margin": {
+    "64/slot": 3,
+    "64/block": 18,
+    "64/cap": 21,
+    "64/cap_free": 18,
+    "80/slot": 3,
+    "80/block": 12,
+    "80/cap": 13,
+    "80/cap_free": 12,
+    "96/slot": 3,
+    "96/block": 10,
+    "96/cap": 10,
+    "96/cap_free": 10,
+    "128/slot": 4,
+    "128/block": 7,
+    "128/cap": 7,
+    "128/cap_free": 7
+  }
+}

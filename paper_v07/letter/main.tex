@@ -1,0 +1,137 @@
+\documentclass[journal]{IEEEtran}
+\input{Definition.tex}
+\raggedbottom
+
+\begin{document}
+
+\title{\huge Budgeted Deadline Certification for RAN--Edge Cutovers}
+\author{Doan~Van~Tai%
+\thanks{Doan Van Tai is with the Faculty of Computer Networks and Communications, University of Information Technology, Vietnam National University Ho Chi Minh City, Vietnam.}}
+\maketitle
+
+\begin{abstract}
+Redirecting new edge sessions can align a traffic burst with reduced radio service. We certify cutover deadlines from compact descriptions exchanged between the edge and radio access network (RAN), retaining backlog and accounting for a common clock offset. In queue simulations, a code combining local peaks with a burst limit certifies more compliant cutovers than multiple token buckets at equal size. Assigning more bytes to the RAN yields a larger gain. In Long-Term Evolution simulations, a one-millisecond service reserve is zero, while an eight-millisecond reserve retains one third of saturated delivery.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Admission control, edge computing, network digital twin, service envelopes.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+During planned edge maintenance, an operator can redirect new sessions to a ready replica while existing sessions drain at the source. A burst from newly opened sessions may then coincide with a temporary drop in radio service. The edge domain knows the launch schedule and its traffic limits. The radio access network (RAN) knows the existing queue and its service budget. A network digital twin (NDT) can use compact descriptions from both domains to check whether a candidate cutover satisfies a deadline objective before activation.
+
+In~\cite{DoDuy:WCL:22}, a twin assists mobile edge server selection and offloading. In~\cite{Khaldi:OJCOMS:26}, a twin framework validates changes, with a multi-access edge computing (MEC) migration use case. Radio and edge scheduling are separated to manage application objectives in~\cite{Zhang:NSDI:26}, while edge profiles support guarded configuration transitions in~\cite{Jimenez:arXiv:26}. These studies motivate evaluating a given change while its traffic and service evolve.
+
+Time-varying network calculus characterizes service interruptions and their impact on backlog and delay~\cite{LeBoudec:Book:01,Falk:RTNS:19}. Token buckets constrain cumulative arrivals in deterministic networks~\cite{Finn:RFC:22}. We use these tools to study how a finite message budget changes which cutovers can be certified. The main contributions are as follows.
+\begin{itemize}
+\item We derive a finite-window bound on the number of late packets from separate arrival and service descriptions, accounting for backlog carryover and a common clock offset (Section~\ref{sec:bound}).
+\item We compare message encodings and byte allocations under the same deadline rule, and measure the effect of service time resolution using packet-level radio probes (Section~\ref{sec:results}).
+\end{itemize}
+
+\section{System Model and Problem Formulation}
+\label{sec:model}
+Fig.~\ref{fig:system} shows the verifier for two ready MEC replicas and a protected downlink queue. A candidate cutover changes the site receiving new sessions. The modeled deadline starts when an eligible packet enters the queue. The packet-level radio evaluation measures a separate deadline from the source socket to the terminal.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/system.pdf}
+\caption{Pre-cutover certification from separate edge and RAN messages.}
+\label{fig:system}
+\end{figure}
+
+Let $a_t$ be the number of equal-size eligible packets arriving at the start of slot $t\in\{0,\ldots,T-1\}$, where $T$ is the number of arrival slots. At the end of slot $t$, a work-conserving first-in, first-out (FIFO) server serves up to $s_t$ packets. Packets arriving at $t$ are late if they remain unserved at the end of slot $t+D-1$, where $D$ is an integer deadline in slots. Initial backlog $q_0$ consumes service and is excluded from the deadline metric. We model service through the last eligible deadline. A cutover is compliant if $N>0$ and $M/N\le\epsilon$, where $N$ and $M$ are the total numbers of eligible and late packets, and $\epsilon$ is the allowed late fraction.
+
+The edge message supplies an interval bound $C(u,v)$ on arrivals in $[u,v)$ and a positive eligible-count floor $N_{\min}$. A shaper at the queue boundary can enforce the arrival contract. A remote shaper also needs a bound on burst changes before the queue. The RAN supplies a backlog bound $q_{\max}\ge q_0$ and a service floor $\ell_i$ for the named class. For a known finite shift set $\mathcal J$, one common shift $j^\star\in\mathcal J$ satisfies $s_i\ge\ell_i^{(j^\star)}$ for every slot $i$, where $\ell_i^{(j)}$ is the floor interpreted on the arrival clock. The verifier uses the two messages within a total budget of $B$ bytes. Our objective is to maximize the fraction of compliant cutovers that the verifier can approve at the same $B$.
+
+\section{Deadline Certification}
+\label{sec:bound}
+\subsection{Cohort bounds and joint arrival limits}
+
+For shift $j$, let $L_j(t)=\sum_{i=0}^{t-1}\ell_i^{(j)}$. Expanding the FIFO queue recursion gives an upper bound $Q_j(t)$ on backlog just after inserting the arrivals in slot $t$:
+\begin{align}
+Q_j(t) = \max\{&q_{\max}+C(0,t+1)-L_j(t),\nonumber\\
+ &\max_{0\le u\le t}\{C(u,t+1)-L_j(t)+L_j(u)\}\}.
+\label{eq:backlog}
+\end{align}
+The first term represents a busy interval carrying the initial backlog. The second term considers every candidate busy start $u$. In FIFO order, packets arriving after $t$ cannot delay the cohort from that slot. Define the late-packet cap for that cohort by
+\begin{align}
+z_j(t)=\min\{C(t,t+1),[Q_j(t)-L_j(t+D)+L_j(t)]^+\},
+\label{eq:cohort}
+\end{align}
+where $[x]^+=\max(x,0)$. The first term limits misses by the cohort size, and the second accounts for service through its deadline. Backlog and the service clock persist across all cutover phases.
+
+\begin{proposition}[Finite-window deadline certificate]
+\label{prop:cert}
+Initialize $U_j(0)=0$. For $1\le v\le T$, let $U_j(v)$ denote the bound for $[0,v)$:
+\begin{align}
+U_j(v)=\min_{0\le u<v}\biggl\{U_j(u)+
+\min\biggl(C(u,v),\sum_{t=u}^{v-1}z_j(t)\biggr)\biggr\}.
+\label{eq:aggregate}
+\end{align}
+If the announced bounds hold at the actual shift $j^\star$, then the cutover meets the objective whenever $\max_{j\in\mathcal J}U_j(T)\le\epsilon N_{\min}$.
+\end{proposition}
+
+\begin{IEEEproof}
+For the actual shift, the queue recursion is bounded by~\eqref{eq:backlog}. If the queue empties before a cohort expires, that cohort has completed. Otherwise the server provides at least the cumulative floor through its deadline, giving~\eqref{eq:cohort}. The number of late packets in any interval is bounded by both its arrivals and the sum of its cohort caps. Every partition of $[0,T)$ therefore gives an upper bound on $M$. Equation~\eqref{eq:aggregate} returns the minimum such bound for a given shift. Since $N\ge N_{\min}$, the worst-shift condition certifies $M/N\le\epsilon$.
+\end{IEEEproof}
+
+\subsection{Compact descriptions}
+
+We combine an adaptive per-slot peak $p_i$ with a token-bucket rate $r$ and burst allowance $b$:
+\begin{align}
+C(u,v)=\min\left\{\sum_{i=u}^{v-1}p_i,\ r(v-u)+b\right\},
+\label{eq:codec}
+\end{align}
+where $p_i$ is constant within each encoded interval. The burst can be shared across slots. For example, two slots with peaks of six packets and cumulative arrivals limited to six have a joint miss cap of at most six, even if their separate caps sum to eight. The RAN uses an adaptive piecewise-constant lower service profile. Each local partition minimizes its summed peak or service-floor approximation error before transmission. A record consists of an end slot and the extremal value, or a token-bucket rate and burst. There are two 20-byte headers and each record uses four bytes. At 64 bytes, six records remain for the two domains.
+
+We apply forward interval closure to each decoded arrival bound using the minimum of the original bound and all partition sums. This strengthens the bound while preserving validity. Direct closure costs $O(T^3)$ time and $O(T^2)$ memory. Given closed bounds and cumulative service, the steps from~\eqref{eq:backlog} to~\eqref{eq:aggregate} cost $O(|\mathcal J|T^2)$ time for one deadline.
+
+\section{Numerical Results and Discussion}
+\label{sec:results}
+\subsection{Settings}
+
+The queue simulation uses $T=48$ arrival slots, 60 service slots, and slots of 1~ms. The shift radius is 0, 1, or 3 slots, and $\epsilon=0.05$. The evaluation uses 648 episodes with matched arrival/service variation, short bursts, lagged service changes, and oscillations. Each realization obeys the input contract. We compare adaptive peaks, multiple token buckets, and the hybrid in~\eqref{eq:codec} using the same verifier. The multi-bucket code encodes affine bounds with the enforced refill rate and additional slopes spanning zero to the largest planned peak. Its intercepts cover the largest allowed arrival count at each interval length. We select each method's record split from three allocations on 324 separate episodes. The packet-level FIFO realization labels each episode, and the full predictive reference uses the uncompressed contract and service floor.
+
+For the radio analysis, ns-3 runs one 25-resource-block Long-Term Evolution (LTE) cell with round-robin or proportional-fair scheduling and one competing terminal. A target flow switches between two User Datagram Protocol (UDP) sources connected to the packet gateway, on paths with 0.4 and 0.9~ms propagation delays. The terminal retains its bearer. We collect independent saturated probes using 30 packets of 500~bytes per slot. The Extended Pedestrian A (EPA) fading trace defines the reference setting. The transfer setting uses Extended Vehicular A (EVA) fading and different target distances.
+
+\subsection{Numerical results}
+
+\subsubsection{Admission at equal message size}
+Fig.~\ref{fig:admission} compares 64-byte messages at a queue deadline of 8~ms. The hybrid using two edge records and four RAN records certifies 322 of 550 compliant episodes, while multiple buckets certify 309 with the same split. Adaptive peaks certify 38 with their selected three-to-three split. The uncompressed reference certifies 488 episodes. No method approves any of the 98 noncompliant episodes in the contract-valid panel, as expected from Proposition~\ref{prop:cert}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/admission.pdf}
+\caption{Queue-deadline certification at 64 bytes, with an uncompressed reference.}
+\label{fig:admission}
+\end{figure}
+
+Moving one record from edge to RAN raises hybrid coverage from 281 to 322 compliant episodes. The change is larger than the gain from replacing the multi-bucket code at the selected split. With three records per domain, replacing cumulative restrictions by pointwise limits on the same hybrid message reduces approvals from 281 to 11. Thus the large difference against peak limits is shared in part by the multi-bucket code. Under symmetric allocations, the hybrid certifies more compliant episodes than multiple buckets at 8 and 12~ms for budgets of 64, 80, and 96~bytes. At 4~ms, multiple buckets certify more at 80 and 96~bytes.
+
+\subsubsection{Radio time resolution and service reserve}
+For a block width $w$, we forecast the count of received payload packets in each block from matched discovery probes. Following split conformal calibration~\cite{Angelopoulos:FTML:23}, we take one residual per episode, the maximum forecast-minus-observed count across its blocks. We subtract the order statistic at rank $\lceil(n+1)(1-\alpha)\rceil$ from each forecast before truncating at zero and rounding down. Here $n=96$ calibration probes and $\alpha=0.10$. A common per-episode margin accounts for block dependence. Under exchangeability the coverage statement is marginal over calibration and a new episode.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/service.pdf}
+\caption{Retained saturated payload and episodes violating the reserve as block width increases.}
+\label{fig:service}
+\end{figure}
+
+Fig.~\ref{fig:service} shows that the 1~ms reserve is zero in all 96 independent EPA probes. An 8~ms reserve retains 33.0\% of observed saturated payload and is violated in seven episodes. At the same width, 11 of 60 EVA episodes violate the reserve under transfer. The reserve characterizes completed probe payload. Applying that quantity as a strict service floor in~\eqref{eq:backlog} requires its validity for the target queue and measurement boundary. A longer block also provides less information about service available before a deadline inside that block.
+
+At 8~ms, a separate probe panel checks whether scaling the calibration residual by block variability retains more payload. Using 240 independent calibration episodes, a binomial tolerance margin targets an episode violation probability of 0.10 with simultaneous confidence of at least 95\% for the two fixed rules, under independent episodes from the calibrated distribution. On 240 new probes, scaling retains 32.8\%, with 14 violations. The additive rule retains 32.9\%, with eleven violations. The difference in retained payload is small at this calibration setting.
+
+\subsubsection{Socket-to-terminal decisions}
+The LTE admission comparison uses a 20~ms socket-to-terminal deadline. We estimate the late fraction using the planned traffic, pre-cutover outstanding packets, and a service forecast. We approve if the score's inclusive rank among unsafe calibration episodes, counting the candidate itself, is at most 0.10 after normalization by the number of these episodes plus one. There are 95 unsafe calibration episodes. This controls false approvals conditional on an unsafe episode under exchangeability, marginally over the calibration data.
+
+A four-slot service profile and a flat profile each approve 103 of 103 compliant episodes. They approve ten and eleven of 137 noncompliant episodes, respectively. Recent payload goodput alone approves 101 compliant and seven noncompliant episodes. The flat profile already covers the compliant set in this panel.
+
+\section{Conclusion}
+\label{sec:conclusion}
+We derived a deadline-miss certificate for RAN--edge cutovers with compact traffic and service descriptions. The simulations show that cumulative constraints improve coverage over peak limits and that assigning more records to service can produce a larger gain than changing the arrival code. The LTE probes quantify how strongly a service reserve depends on time resolution and calibration scope. Future work will measure service at a backlogged queue during an instrumented edge cutover.
+
+\bibliographystyle{IEEEtran}
+\bibliography{IEEEabrv,ref}
+\end{document}

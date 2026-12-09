@@ -1,0 +1,57 @@
+\subsection{Controlled timing and record-value comparisons}
+\label{subsec:p1_results}
+
+\subsubsection{Where approvals are lost}
+Table~\ref{tab:p1_oracle} separates the approvals lost at each stage. The exact robust criterion approves 520/540 compliant realizations. The full-input certificate approves the same set, and the symmetric 64-byte encoding retains 450/540. Among the compliant realizations, the mean gaps in~\eqref{eq:count_order} are 0.193, 0, and 0.407 late packets, respectively. The count bound equals the exact worst count for every compliant realization's contract in this panel. The first loss in coverage reflects the variability admitted by the full contract. The additional loss with the compressed certificate reflects the encoded descriptions.
+
+\begin{table}[t]
+\caption{Approvals among the 540 realized compliant episodes in the controlled panel.}
+\label{tab:p1_oracle}
+\centering\footnotesize
+\begin{tabular}{@{}lr@{}}
+\hline
+Reference or certificate & Approved \\
+\hline
+Realized trace & 540/540 \\
+Exact worst fraction & 520/540 \\
+Exact worst count divided by $N_{\min}$ & 520/540 \\
+Full-input certificate & 520/540 \\
+Encoded certificate, 64 bytes, split 3/3 & 450/540 \\
+\hline
+\end{tabular}
+\end{table}
+
+The count and fraction criteria have the same robust decisions here because every feasible trace contains 20 to 23 packets. At $\epsilon=0.05$ this gives the same integer threshold of one late packet throughout the feasible set. On horizons with larger volume variation, the two criteria can differ as described in Section~\ref{subsec:oracle}.
+
+\subsubsection{Effect of burst timing}
+Fig.~\ref{fig:p1_timing}(a) compares paired shifts of the burst. Across the 672 configurations, moving the burst changes the realized late count in 32 of 96 matched groups and the compliance label in eight. At a 2-ms deadline, the mean late fraction is $14.43\%$ when the burst starts with the service dip and $5.56\%$ when it starts 3~ms earlier. The totals of offered packets and realized service are identical within each group. At 4~ms, the realized schedules in this panel serve all eligible packets by their deadlines. The result illustrates why a service reduction should be described relative to arrivals and deadlines.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/p1_alignment.pdf}
+\caption{Timing effects on realized misses and on the preferred side for one additional record.}
+\label{fig:p1_timing}
+\end{figure*}
+
+\subsubsection{Value of an extra record}
+Table~\ref{tab:p1_marginal} reports the comparison of $V_E$ and $V_R$ in~\eqref{eq:marginal}. Starting from two records per side, the RAN record lowers the count bound more than the edge record in 658 configurations. Across the same panel, the mean losses in decoded service over the window are 14, four, and zero packets with two, three, and four RAN records, respectively. With two segments, the low floor during the dip also constrains slots outside it. Providing a third segment recovers much of this capacity. Among the 540 compliant realizations, the additional radio record raises approvals from zero to 336/540, and the additional edge record raises them to 31/540.
+
+\begin{table}[t]
+\caption{Comparisons of the reductions in the late-packet bound after one additional record on either side.}
+\label{tab:p1_marginal}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\hline
+Starting split and final budget & $V_E>V_R$ & $V_R>V_E$ & Equal \\
+\hline
+2/2, 60 bytes & 0 & 658 & 14 \\
+3/3, 68 bytes & 25 & 188 & 459 \\
+\hline
+\end{tabular}
+\end{table}
+
+Starting from 3/3 on the same panel, four matched groups contain burst positions favoring opposite sides in the bound reduction. One group also reverses the approval decision. In Fig.~\ref{fig:p1_timing}(b), at offsets $-3$ and $+2$~ms, both realized traces have one late packet out of 22. At $-3$~ms, the extra edge and RAN records give bounds of one and three, respectively, so only the edge refinement approves. At $+2$~ms, the two refinements give bounds of four and one, so only the RAN refinement approves. The offset changes which service intervals matter to the arrival cohorts despite the unchanged realized late fraction.
+
+At 60 bytes the fixed 2/3 split and the offline union of the two splits both approve 336/540 compliant episodes. At 64 bytes the best fixed split approves 476/540, compared with 488/540 for the union. From 3/3, the higher-budget comparison reaches 506/540 for the best fixed split and 516/540 for the union. These counts quantify the room for a split selector on these grids. The observed reversals motivate studying the timing of encoded intervals as well as the number of records assigned to each domain.
+
+We also group the compliant realizations by their true margin below the $5\%$ late-fraction target. At 60 bytes, neither refinement approves any of the 44 realizations within 2.5 percentage points of the target. The union approves 336 of the 496 with larger margins. The additional approvals in this panel are concentrated among realizations with more margin. A selector before the cutover would need information available at decision time, such as the initial certificate bound and local profile features.

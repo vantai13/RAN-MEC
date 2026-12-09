@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 320" width="1060" height="320" font-family="DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="arrow-packet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0.5 1.2 L 9 5 L 0.5 8.8 z" fill="#0F172A"/>
+    </marker>
+    <marker id="arrow-contract" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0.8 1.5 L 8.8 5 L 0.8 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrow-tick" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1 1.5 L 7 4 L 1 6.5 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect x="0" y="0" width="1060" height="320" fill="#FFFFFF"/>
+
+  <!-- ========================================================= -->
+  <!-- ROW (A): Protected downlink (Packet path)                 -->
+  <!-- ========================================================= -->
+  <rect x="16" y="10" width="1028" height="148" rx="10" fill="#F4F7FB" stroke="#334155" stroke-width="1.6"/>
+  <text x="28" y="32" font-size="19" font-weight="700" fill="#0F172A">(a) Protected downlink</text>
+
+  <!-- In-panel Legend (top-right of Panel A) -->
+  <rect x="692" y="15" width="340" height="24" rx="12" fill="#FFFFFF" stroke="#64748B" stroke-width="1.1"/>
+  <line x1="706" y1="27" x2="736" y2="27" stroke="#0F172A" stroke-width="2.4" marker-end="url(#arrow-packet)"/>
+  <text x="744" y="31.5" font-size="14" font-weight="600" fill="#0F172A">Packet path</text>
+  <line x1="844" y1="27" x2="876" y2="27" stroke="#1E3A8A" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrow-contract)"/>
+  <text x="884" y="31.5" font-size="14" font-weight="600" fill="#1E3A8A">Contract inputs</text>
+
+  <!-- Source MEC Replica -->
+  <rect x="28" y="44" width="354" height="51" rx="7" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.8"/>
+  <rect x="28" y="44" width="8" height="51" rx="3" fill="#CBD5E1"/>
+  <!-- Server rack icon (Source) -->
+  <g transform="translate(42, 54)" stroke="#1E3A5F" stroke-width="1.5" fill="none">
+    <rect x="0" y="0" width="20" height="30" rx="2.5" fill="#EAF0F8"/>
+    <line x1="3.5" y1="8" x2="13" y2="8" stroke-linecap="round"/>
+    <circle cx="16.2" cy="8" r="1.1" fill="#1E3A5F" stroke="none"/>
+    <line x1="3.5" y1="15" x2="13" y2="15" stroke-linecap="round"/>
+    <circle cx="16.2" cy="15" r="1.1" fill="#1E3A5F" stroke="none"/>
+    <line x1="3.5" y1="22" x2="13" y2="22" stroke-linecap="round"/>
+    <circle cx="16.2" cy="22" r="1.1" fill="#1E3A5F" stroke="none"/>
+  </g>
+  <text x="70" y="66" font-size="18" font-weight="700" fill="#0F172A">Existing sessions</text>
+  <text x="70" y="85" font-size="15.5" fill="#334155">Source MEC replica (ready)</text>
+
+  <!-- Destination MEC Replica -->
+  <rect x="28" y="102" width="354" height="51" rx="7" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.8"/>
+  <rect x="28" y="102" width="8" height="51" rx="3" fill="#CBD5E1"/>
+  <!-- Server rack icon (Destination) -->
+  <g transform="translate(42, 112)" stroke="#1E3A5F" stroke-width="1.5" fill="none">
+    <rect x="0" y="0" width="20" height="30" rx="2.5" fill="#EAF0F8"/>
+    <line x1="3.5" y1="8" x2="13" y2="8" stroke-linecap="round"/>
+    <circle cx="16.2" cy="8" r="1.1" fill="#1E3A5F" stroke="none"/>
+    <line x1="3.5" y1="15" x2="13" y2="15" stroke-linecap="round"/>
+    <circle cx="16.2" cy="15" r="1.1" fill="#1E3A5F" stroke="none"/>
+    <line x1="3.5" y1="22" x2="13" y2="22" stroke-linecap="round"/>
+    <circle cx="16.2" cy="22" r="1.1" fill="#1E3A5F" stroke="none"/>
+  </g>
+  <text x="70" y="124" font-size="18" font-weight="700" fill="#0F172A">New sessions after approval</text>
+  <text x="70" y="143" font-size="15.5" fill="#334155">Destination MEC replica (ready)</text>
+
+  <!-- Converging Solid Packet Arrows to Same Queue Ingress -->
+  <path d="M 382 69.5 C 414 69.5, 416 113, 441 114.5" fill="none" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arrow-packet)"/>
+  <path d="M 382 127.5 C 414 127.5, 416 117, 441 115.5" fill="none" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arrow-packet)"/>
+
+  <!-- Shared Queue Ingress Node & Clock Label -->
+  <circle cx="448" cy="115" r="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.4"/>
+  <circle cx="448" cy="115" r="2" fill="#0F172A"/>
+  <line x1="453" y1="115" x2="466" y2="115" stroke="#0F172A" stroke-width="2.5"/>
+
+  <!-- Clock glyph + "Deadline clock starts at ingress" -->
+  <g transform="translate(440, 49)" stroke="#0F172A" stroke-width="1.5" fill="none">
+    <circle cx="8" cy="8" r="7.2" fill="#FFFFFF"/>
+    <polyline points="8,4 8,8 11.2,9.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="462" y="62" font-size="15" font-weight="700" fill="#0F172A">Deadline clock starts at ingress</text>
+  <line x1="448" y1="68" x2="448" y2="106" stroke="#334155" stroke-width="1.5" stroke-dasharray="3,2.5" marker-end="url(#arrow-tick)"/>
+
+  <!-- Protected FIFO Class -->
+  <rect x="468" y="77" width="232" height="76" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.0"/>
+  <text x="584" y="98" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">Protected FIFO class</text>
+  <!-- 5 Queue Slots (right 2 = carryover backlog q_0) -->
+  <g transform="translate(504, 106)">
+    <rect x="0" y="0" width="30" height="20" rx="2" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+    <rect x="32" y="0" width="30" height="20" rx="2" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+    <rect x="64" y="0" width="30" height="20" rx="2" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+    <rect x="96" y="0" width="30" height="20" rx="2" fill="#CBD5E1" stroke="#334155" stroke-width="1.5"/>
+    <rect x="128" y="0" width="30" height="20" rx="2" fill="#94A3B8" stroke="#0F172A" stroke-width="1.5"/>
+  </g>
+  <text x="584" y="144" text-anchor="middle" font-size="14" fill="#1E293B">Carryover backlog q<tspan dy="3.5" font-size="10.5">0</tspan></text>
+
+  <!-- Solid Arrow: FIFO -> One Scheduler -->
+  <line x1="700" y1="115" x2="725" y2="115" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arrow-packet)"/>
+
+  <!-- One Scheduler -->
+  <rect x="728" y="77" width="168" height="76" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.0"/>
+  <!-- Scheduler Service-Gate Icon -->
+  <g transform="translate(812, 103)">
+    <circle cx="0" cy="0" r="15" fill="#E8F4F0" stroke="#0F172A" stroke-width="1.8"/>
+    <path d="M -8 4 A 9 9 0 1 1 8 4" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="7.5" y2="-5.5" stroke="#0F172A" stroke-width="2.0" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2.3" fill="#0F172A"/>
+  </g>
+  <text x="812" y="141" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">One scheduler</text>
+
+  <!-- Solid Arrow: One Scheduler -> Terminals -->
+  <line x1="896" y1="115" x2="921" y2="115" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arrow-packet)"/>
+
+  <!-- Terminals -->
+  <rect x="924" y="77" width="110" height="76" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+  <!-- Terminal Icons (handheld + UE device) -->
+  <g transform="translate(952, 87)" stroke="#0F172A" stroke-width="1.5" fill="none">
+    <!-- Phone -->
+    <rect x="0" y="2" width="16" height="26" rx="2.5" fill="#E8F4F0"/>
+    <rect x="2.5" y="5" width="11" height="16" rx="1" fill="#FFFFFF" stroke-width="1"/>
+    <circle cx="8" cy="24.5" r="1" fill="#0F172A" stroke="none"/>
+    <!-- Sensor / Tablet -->
+    <rect x="26" y="7" width="24" height="17" rx="2" fill="#E8F4F0"/>
+    <rect x="29" y="10" width="18" height="11" rx="0.8" fill="#FFFFFF" stroke-width="1"/>
+    <line x1="33" y1="27" x2="43" y2="27" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="38" y1="24" x2="38" y2="27" stroke-width="1.6"/>
+  </g>
+  <text x="979" y="141" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">Terminals</text>
+
+  <!-- ========================================================= -->
+  <!-- ROW (B): Pre-cutover certification (Planning contracts)   -->
+  <!-- ========================================================= -->
+  <rect x="16" y="164" width="1028" height="148" rx="10" fill="#FAF6EE" stroke="#475569" stroke-width="1.6"/>
+  <text x="28" y="185" font-size="19" font-weight="700" fill="#0F172A">(b) Pre-cutover certification</text>
+
+  <!-- Edge Contract Card -->
+  <rect x="28" y="196" width="440" height="50" rx="7" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.8"/>
+  <rect x="28" y="196" width="86" height="50" rx="6" fill="#EAF0F8" stroke="#1E3A5F" stroke-width="1.4"/>
+  <text x="71" y="227" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">Edge</text>
+  <text x="128" y="216" font-size="15" fill="#0F172A">Arrival envelope C(u,v)</text>
+  <text x="128" y="237" font-size="15" fill="#0F172A">Count floor N<tspan dy="3.5" font-size="11">min</tspan></text>
+
+  <!-- Radio Contract Card -->
+  <rect x="28" y="254" width="440" height="50" rx="7" fill="#FFFFFF" stroke="#0F4C5C" stroke-width="1.8"/>
+  <rect x="28" y="254" width="86" height="50" rx="6" fill="#E8F4F0" stroke="#0F4C5C" stroke-width="1.4"/>
+  <text x="71" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">RAN</text>
+  <text x="128" y="274" font-size="15" fill="#0F172A">Backlog cap q<tspan dy="3.5" font-size="11">max</tspan></text>
+  <text x="128" y="295" font-size="15" fill="#0F172A">Service floor through last deadline</text>
+
+  <!-- Dashed Contract Arrows into Verifier -->
+  <line x1="468" y1="221" x2="534" y2="221" stroke="#1E3A8A" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrow-contract)"/>
+  <line x1="468" y1="279" x2="534" y2="279" stroke="#1E3A8A" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrow-contract)"/>
+
+  <!-- Verifier Block -->
+  <rect x="538" y="196" width="260" height="108" rx="8" fill="#FEF9EC" stroke="#92400E" stroke-width="2.0"/>
+  <text x="668" y="219" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">Deadline verifier</text>
+  <line x1="554" y1="227" x2="782" y2="227" stroke="#D97706" stroke-width="1.0" stroke-opacity="0.5"/>
+  <text x="668" y="248" text-anchor="middle" font-size="15" fill="#0F172A">Common clock-offset set J</text>
+  <text x="668" y="266" text-anchor="middle" font-size="15" fill="#334155">One shift per episode</text>
+  <text x="668" y="290" text-anchor="middle" font-size="15" fill="#0F172A">Shared payload budget B</text>
+
+  <!-- Geometric Decision Output Connector (distinct from solid packet & dashed contract lines) -->
+  <polygon points="802,243 818,243 818,237 831,250 818,263 818,257 802,257" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Approve / Abstain Decision Output -->
+  <rect x="834" y="220" width="200" height="60" rx="8" fill="#E2E8F0" stroke="#0F172A" stroke-width="2.2"/>
+  <rect x="838" y="224" width="192" height="52" rx="5.5" fill="#FFFFFF" stroke="#475569" stroke-width="1.0"/>
+  <text x="934" y="256" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">Approve / Abstain</text>
+</svg>

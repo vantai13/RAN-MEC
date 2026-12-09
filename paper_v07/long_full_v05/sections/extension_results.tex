@@ -1,0 +1,48 @@
+\subsection{Information value on different recovery profiles}
+\label{subsec:shape_results}
+
+In the second matched panel, the two refinements exchange their ranking by bound reduction in 25 of 576 groups, including three groups with changes between compliant alignments. Among the 384 groups with at least two compliant alignments, none exhibits exclusive approvals in both directions. The edge refinement approves 1{,}342 of 2{,}452 compliant episodes and the RAN refinement approves 1{,}742. Of these, 1{,}329 are approved by both, 13 by Edge alone, and 413 by RAN alone. Thus a selector with access to both outcomes can add at most 13 approvals, or 0.53 percentage points, over the better fixed split in this panel. Neither refinement approves any of the 1{,}580 noncompliant episodes.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/generalization.pdf}
+\caption{Exclusive approvals by recovery shape and a change in bound ranking among compliant burst alignments.}
+\label{fig:profile_shapes}
+\end{figure*}
+
+The left panel of Fig.~\ref{fig:profile_shapes} shows that the two-pulse recovery accounts for 348 of the RAN-only approvals. For the slow ramp, adding a RAN segment produces the same decoded floor as the baseline. In that group of profiles, eleven compliant episodes are approved by the edge refinement alone. These results connect the change in the preferred refinement to the service information already retained by the baseline.
+
+One matched group illustrates the distinction. At offsets of the burst of $-2$ and $0$~ms, both realized schedules have one late packet out of 23. At the earlier burst, the edge and RAN refinements produce bounds of two and three packets. At the later burst they give three and one. This reverses the bound ranking, while only the latter case reaches the one-packet approval threshold. The controlled example in Fig.~\ref{fig:p1_timing}(b) establishes that the approval reversal can occur. The second panel shows that this outcome is sensitive to the tested profile shapes.
+
+\subsection{Coverage under block service contracts}
+\label{subsec:block_results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.89\textwidth]{figures/block_coverage.pdf}
+\caption{Coverage of calibrated service representations in the synthetic FIFO panel by deadline and message budget.}
+\label{fig:block_coverage}
+\end{figure*}
+
+At 64 bytes and 8~ms, the slot description retains 70.6\% of the available capacity over the native timeline and approves 212 of 490 compliant episodes. Block totals and blocks with a charged cap retain 94.5\% and 95.8\%, respectively, with zero approvals. At this budget, the longer blocks can retain substantial total capacity while giving little assurance about capacity within a deadline interval. The full-input reference approves 474 of the 490. The observed contract violations are 30, 37, and 52 out of 600, respectively. No method approves any of the 110 noncompliant episodes at this deadline.
+
+Fig.~\ref{fig:block_coverage} shows the effect of increasing the byte budget. At 96 bytes and 8~ms, the charged cap increases approvals from zero with block totals to 210 with the cap, compared with 260 for the slot floor. Holding the block boundaries and calibration margin fixed and supplying the cap as extra information gives 211 approvals and the same 36 violating episodes as the totals-only description. This isolates the contribution of capacity caps to the interval floor. At 128 bytes and 8~ms, blocks with a cap approve 278 episodes, compared with 214 for the slot description, with 49 and zero contract violations, respectively. The separate calibration margins explain part of this change. The slot margin rises from three to four packets per slot between these budgets. At a common nominal risk target, the measured coverage and violation rate both matter.
+
+\begin{table}[t]
+\caption{Approvals and contract violations at an 8-ms deadline in the block service comparison.}
+\label{tab:block_risk}
+\centering\footnotesize
+\begin{tabular}{@{}r|rrrr@{}}
+\hline
+Bytes & Slot floor & Block totals & Blocks + cap & Uncharged cap \\
+\hline
+64 & 212 / 30 & 0 / 37 & 0 / 52 & 4 / 37 \\
+80 & 246 / 46 & 0 / 43 & 64 / 46 & 95 / 43 \\
+96 & 260 / 58 & 0 / 36 & 210 / 48 & 211 / 36 \\
+128 & 214 / 0 & 138 / 48 & 278 / 49 & 276 / 48 \\
+\hline
+\end{tabular}
+
+\smallskip
+\parbox{0.92\columnwidth}{Approvals are counted among 490 compliant episodes. Violations are counted among all 600 episodes. The uncharged cap retains the same block message and uses additional cap information.}
+\end{table}

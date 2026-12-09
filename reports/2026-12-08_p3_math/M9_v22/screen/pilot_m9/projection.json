@@ -1,0 +1,178 @@
+{
+  "worker_count": 32,
+  "assumed_parallel_efficiency": 0.9,
+  "budget_minutes": 120,
+  "pilot_wall_seconds": 414.87,
+  "pilot_total_cpu_seconds": 2170.449101169,
+  "pilot_serial_scoring_seconds": 8.54,
+  "full_pytest_seconds": 68.87,
+  "peak_worker_rss_kib": 123084,
+  "peak_32_workers_gib": 3.7562255859375,
+  "pilot_oracle_points": {
+    "train": {
+      "witness-optimal": 393,
+      "MILP": 569
+    },
+    "test": {
+      "witness-optimal": 379,
+      "MILP": 511
+    }
+  },
+  "pilot_cells": [
+    {
+      "job": {
+        "regime": "n78_smec_tdd_cg_g2_g4",
+        "generator": "G2",
+        "variant": "g2_overlap_ms=20",
+        "parameters": {
+          "common_path_ms": 3,
+          "g2_overlap_ms": 20,
+          "g2_copies_per_logical_packet": 2
+        },
+        "load": 1.1,
+        "competitors": 4,
+        "clock": "arrival",
+        "harq": false
+      },
+      "cpu_seconds": 311.95160204200005,
+      "wall_seconds": 312.25386735300344,
+      "peak_rss_kib": 105640,
+      "raw_bytes": 8857155,
+      "train_seeds": 10,
+      "test_seeds": 10
+    },
+    {
+      "job": {
+        "regime": "urban_macro_vr_g3",
+        "generator": "G3",
+        "variant": "g3_break_ms=159",
+        "parameters": {
+          "common_path_ms": 3,
+          "g3_break_ms": 159,
+          "g3_catchup_fps": 120
+        },
+        "load": 1.1,
+        "competitors": 4,
+        "clock": "arrival",
+        "harq": false
+      },
+      "cpu_seconds": 373.335462356,
+      "wall_seconds": 373.70152935199803,
+      "peak_rss_kib": 115184,
+      "raw_bytes": 7882656,
+      "train_seeds": 10,
+      "test_seeds": 10
+    },
+    {
+      "job": {
+        "regime": "urban_macro_vr_g3",
+        "generator": "G4",
+        "variant": "long-hold",
+        "parameters": {
+          "common_path_ms": 3,
+          "g4_hold_ms": 66.5,
+          "g4_q_a_cap_frames": 4,
+          "g4_mu_a_fps": 120
+        },
+        "load": 1.1,
+        "competitors": 4,
+        "clock": "arrival",
+        "harq": false
+      },
+      "cpu_seconds": 401.45259582,
+      "wall_seconds": 401.70899212600125,
+      "peak_rss_kib": 116708,
+      "raw_bytes": 7926683,
+      "train_seeds": 10,
+      "test_seeds": 10
+    },
+    {
+      "job": {
+        "regime": "urban_macro_vr_g3",
+        "generator": "G4",
+        "variant": "long-hold",
+        "parameters": {
+          "common_path_ms": 3,
+          "g4_hold_ms": 66.5,
+          "g4_q_a_cap_frames": 4,
+          "g4_mu_a_fps": 120
+        },
+        "load": 1.1,
+        "competitors": 4,
+        "clock": "release",
+        "harq": false
+      },
+      "cpu_seconds": 411.531670135,
+      "wall_seconds": 411.9750459749994,
+      "peak_rss_kib": 123084,
+      "raw_bytes": 7951606,
+      "train_seeds": 10,
+      "test_seeds": 10
+    },
+    {
+      "job": {
+        "regime": "urban_macro_vr_g3",
+        "generator": "G4",
+        "variant": "long-hold",
+        "parameters": {
+          "common_path_ms": 3,
+          "g4_hold_ms": 66.5,
+          "g4_q_a_cap_frames": 4,
+          "g4_mu_a_fps": 120
+        },
+        "load": 0.9,
+        "competitors": 1,
+        "clock": "arrival",
+        "harq": false
+      },
+      "cpu_seconds": 271.75084720800004,
+      "wall_seconds": 272.1289667279998,
+      "peak_rss_kib": 102800,
+      "raw_bytes": 3383338,
+      "train_seeds": 10,
+      "test_seeds": 10
+    },
+    {
+      "job": {
+        "regime": "urban_macro_vr_g3",
+        "generator": "G5",
+        "variant": "g5_intra_ratio=3",
+        "parameters": {
+          "common_path_ms": 3,
+          "g5_intra_ratio": 3
+        },
+        "load": 1.1,
+        "competitors": 4,
+        "clock": "arrival",
+        "harq": false
+      },
+      "cpu_seconds": 400.426923608,
+      "wall_seconds": 400.79465948300276,
+      "peak_rss_kib": 114828,
+      "raw_bytes": 7888818,
+      "train_seeds": 10,
+      "test_seeds": 10
+    }
+  ],
+  "projections": {
+    "6": {
+      "cell_count": 448,
+      "cpu_seconds": 110619.71293228799,
+      "run_minutes": 64.01603757655555,
+      "scoring_minutes": 10.627555555555555,
+      "total_minutes": 75.79142646544445,
+      "peak_pilot_raw_cell_bytes": 8857155,
+      "raw_gib": 3.6954930424690247
+    },
+    "5": {
+      "cell_count": 448,
+      "cpu_seconds": 92183.09411024,
+      "run_minutes": 53.34669798046296,
+      "scoring_minutes": 10.627555555555555,
+      "total_minutes": 65.12208686935185,
+      "peak_pilot_raw_cell_bytes": 8857155,
+      "raw_gib": 3.6954930424690247
+    }
+  },
+  "chosen_seeds": 6
+}

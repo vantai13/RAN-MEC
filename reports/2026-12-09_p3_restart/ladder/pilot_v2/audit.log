@@ -1,0 +1,4 @@
+SUMMARY_CHECK v1 rows=112
+SUMMARY_CHECK v2 rows=112
+RADIO_CHECK metadata=84/84 raw_hash=0/84 no_migration_score=1344/1344
+AUDIT_EXIT pilot_comparisons_per_version=3136

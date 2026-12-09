@@ -1,0 +1,34 @@
+{
+  "cells": 264,
+  "cells_by_regime": {
+    "urban_micro_cg_g1": 88,
+    "urban_macro_vr_g3": 88,
+    "n78_smec_tdd_cg_g2_g4": 88
+  },
+  "seeds": 10,
+  "vcpus": 32,
+  "efficiency": 0.9,
+  "pilot_worker_cpu_seconds": 111.08780178699999,
+  "per_regime_max_cpu_seconds_per_cell": {
+    "urban_micro_cg_g1": 11.352848881,
+    "urban_macro_vr_g3": 32.932873773,
+    "n78_smec_tdd_cg_g2_g4": 35.985294792
+  },
+  "stratified_cpu_seconds": 7063.8495352479995,
+  "all_at_max_cpu_seconds": 9500.117825088,
+  "stratified_wall_seconds": 245.2725533072222,
+  "all_at_max_wall_seconds": 329.86520226
+}
+G2 35.985294792 26.37525332199948 {'MILP': 31, 'witness-optimal': 174}
+G3 30.816784340999998 26.125758292000683 {'witness-optimal': 26, 'MILP': 84}
+G5 32.932873773 27.307725718001166 {'witness-optimal': 31, 'MILP': 92}
+G1 11.352848881 10.056795006999891 {'witness-optimal': 41}
+all oracle modes {'MILP': 207, 'witness-optimal': 272}
+G2 200 1 12 0.0 E/dedup/shed-16@2 0.0 401 401
+G2 100 1 6 0.0 E/dedup/shed-16@2 0.0 217 217
+G3 200 7 89 -22.471910112359552 E/pace-2x/shed-16@2 3.2 381 389
+G3 100 9 61 -27.868852459016395 E/pace-2x/shed-16@2 2.9 199 200
+G5 200 10 128 0.0 E/pace-2x/shed-16@2 -2.2 381 368
+G5 100 10 68 0.0 E/pace-2x/shed-16@2 -0.1 199 192
+G1 200 10 129 0.0 E/delay-path-difference/shed-8@2 0.0 130 130
+G1 100 10 69 0.0 E/delay-path-difference/shed-8@2 0.0 69 69

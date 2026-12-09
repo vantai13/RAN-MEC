@@ -1,0 +1,19 @@
+\section{Introduction}
+\label{sec:intro}
+During planned edge maintenance, an operator can start a destination replica and route new requests to it while the source drains. Both replicas can send packets to the same downlink bearer. Older traffic can therefore occupy the radio queue or await reassembly after the dispatch change. Adding transmission resources can speed up service for the destination. It can also change the transport blocks that carry inherited packets and the resources available to another bearer.
+
+We ask when a radio access network (RAN) and a multi-access edge computing (MEC) controller can change the replica and temporarily lend downlink resources while protecting application deadlines. A useful system needs to act before future service and errors are known. It also needs to keep track of packets already sent across the boundary. We use a workload description before the cutover, a queue report when scheduling resources, and a receiver notification to determine when the inherited deadlines have been settled. Packet releases and deadlines are fixed across control policies.
+
+\subsection{Related Work}
+Digital twin-assisted MEC offloading uses a replica of network and compute conditions to select an edge node~\cite{DoDuy:WCL:22}. Other twin frameworks support migration, deterministic provisioning, orchestration across domains, and resource changes~\cite{Khaldi:OJCOMS:26,Robitzsch:GCW:24,Buzcu:arXiv:26,Jimenez:arXiv:26}. These studies motivate making a change after checking its inputs. Here, the change involves two ready replicas and a shared downlink. We measure the deadlines of packets released on both sides of that change.
+
+Joint radio and edge scheduling supports application service objectives in MEC~\cite{Zhang:NSDI:26}. RAN slicing has also provided application-level throughput and latency objectives and a primitive for admission~\cite{Balasingam:NSDI:24}. Wireless timely-throughput models relate deadlines, delivery ratios, and admission~\cite{Hou:INFOCOM:09}. Our comparison uses the same release plan and radio budget across policies. It measures which inherited and competing packets change their deadline outcomes after a temporary grant redistribution.
+
+Network calculus establishes backlog and delay bounds from arrival and service descriptions~\cite{LeBoudec:Book:01}. Time-variant service captures scheduled interruptions~\cite{Falk:RTNS:19}, and Deterministic Networking uses latency and backlog bounds for admission~\cite{Finn:RFC:22}. We use a finite-window certificate to connect information in the edge and radio messages to a missed-packet fraction. The receiver rule serves a separate purpose. It bounds when a new action can change the deadline classification of inherited packets, even if the service floor needed by a certificate is unavailable.
+
+\subsection{Contributions}
+\begin{itemize}
+\item We implement a RAN--MEC cutover controller that executes a replica change and lends resource groups after inherited deadlines have been settled. A receiver notification or the last inherited deadline determines when the radio action can begin.
+\item We combine a conditional first-in, first-out (FIFO) certificate with a compact description of arrivals and service. We give an exact reference for the information comparison and derive the service that a block reserve can supply to a deadline interval.
+\item We evaluate the controller in native Long-Term Evolution (LTE) with paired releases and channel conditions. The evaluation measures application deadlines, inherited and competing packet reversals, the timing and cost of the radio action, and sensitivity to receiver feedback.
+\end{itemize}

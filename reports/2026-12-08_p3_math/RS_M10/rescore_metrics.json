@@ -1,0 +1,22 @@
+{
+  "c_ctrl_certified": 6992,
+  "c_cut_certified": 7001,
+  "cells": 592,
+  "distribution.csv": 72,
+  "distribution_variants.csv": 148,
+  "i1_equal_competitor_pairs": 5099,
+  "i1_test_pairs": 7104,
+  "raw_selection_fields": 71040,
+  "summary_rows": 7104,
+  "test_seed_count": 6,
+  "test_stored_mode_LP": 2,
+  "test_stored_mode_MILP": 16857,
+  "test_stored_mode_witness-optimal": 24557,
+  "test_used_mode_LP": 2,
+  "test_used_mode_MILP": 11373,
+  "test_used_mode_witness-optimal": 19888,
+  "train_certified": 13993,
+  "train_choices": 14208,
+  "train_nonsingleton": 84,
+  "train_seed_count": 6
+}

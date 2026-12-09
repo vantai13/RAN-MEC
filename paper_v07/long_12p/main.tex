@@ -1,0 +1,29 @@
+\documentclass[journal]{IEEEtran}
+\input{Definition.tex}
+\raggedbottom
+
+\begin{document}
+
+\title{\huge Budgeted Deadline Certification for Edge Cutovers under Time-Varying Radio Service}
+\author{Doan~Van~Tai%
+\thanks{Doan Van Tai is with the Faculty of Computer Networks and Communications, University of Information Technology, Vietnam National University Ho Chi Minh City, Vietnam.}}
+\maketitle
+
+\begin{abstract}
+Redirecting new sessions to a ready edge replica can align a burst of traffic with a decrease in downlink service. We study how to certify a cutover deadline objective using a fixed-size pair of messages from the edge and the radio access network. A finite-window certificate combines interval arrival limits with a time-indexed service floor, initial backlog, and a common uncertain clock offset. In 648 queue simulations, the hybrid description approves 322 of 550 compliant episodes at 64 bytes and an 8-ms queue deadline, versus 309 for multiple token buckets at the same split. Reallocating one record to service increases the hybrid count from 281 to 322. Packet-level Long-Term Evolution simulations examine the measurement premise separately. A 1-ms reserve of received probe payload is zero in the reference panel, while longer blocks retain more payload and leave service before an interior deadline unresolved. These measurements identify the queue-boundary evidence needed to apply the certificate.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Admission control, edge computing, network digital twin, service envelopes.
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+\input{sections/model}
+\input{sections/method}
+\input{sections/evaluation}
+\input{sections/conclusion}
+\input{sections/appendices}
+
+\bibliographystyle{IEEEtran}
+\bibliography{IEEEabrv,ref}
+\end{document}

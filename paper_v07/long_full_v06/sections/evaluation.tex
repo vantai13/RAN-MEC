@@ -1,0 +1,69 @@
+\section{Results and Discussion}
+\label{sec:results}
+\input{sections/p1_results}
+
+\subsection{Certification coverage in the larger FIFO panel}
+\label{subsec:queue_results}
+\subsubsection{Queue certification at equal message size}
+
+At 64 bytes and an 8-ms queue deadline, the hybrid and multiple buckets respond differently to the record split. With the selected two-edge/four-RAN split, the hybrid certifies 322 of 550 compliant episodes and multiple buckets certify 309. All 309 are also certified by the hybrid. With an even split, the respective counts are 281 and 272. Reallocating one record from edge to RAN gives a net increase of 41 for the hybrid and 37 for multiple buckets. Changing the arrival code at the selected split adds 13. These are separate changes applied in the same panel. The gain from allocating more service records appears under both arrival codes.
+
+Table~\ref{tab:paired} separates the decisions gained and lost. There are no losses when the hybrid moves to the selected split in this panel. Multiple buckets gain 40 and lose three approvals, so the net count of 37 obscures some changes in either direction. A different split can tighten the service description while removing information from the arrival description. Proposition~\ref{prop:mono} applies when there is a consistent ordering of both contracts.
+
+
+
+\begin{table}[t]
+\caption{Paired decisions on 550 compliant episodes at 64 bytes and 8 ms, with separate counts for exclusive approvals.}
+\label{tab:paired}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+First vs.\ second & Both & First & Second & Neither \\
+\hline
+Hybrid vs.\ buckets, 2/4 & 309 & 13 & 0 & 228 \\
+Hybrid 2/4 vs.\ hybrid 3/3 & 281 & 41 & 0 & 228 \\
+Buckets 2/4 vs.\ buckets 3/3 & 269 & 40 & 3 & 238 \\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:primary} reports the fixed allocations across the full set of representations. Adaptive peak envelopes approve a much smaller share than either of the descriptions with a global cumulative restriction. Segment totals without a shared bucket approve additional episodes, but leave most of the gap. Adding segment totals to the hybrid at its selected split leaves its count at 322. No verifier approves any of the 98 noncompliant episodes under the supplied contracts. This is a check in the model where the generator satisfies those contracts, including the exact initial backlog in the message.
+
+\begin{table}[t]
+\caption{Results with the selected allocations and uncompressed reference at the primary FIFO setting.}
+\label{tab:primary}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Encoding & Split & Approved & False & Abstain \\
+\hline
+Adaptive peaks & 3/3 & 38 & 0 & 610 \\
+Segment totals & 3/3 & 64 & 0 & 584 \\
+Multiple buckets & 2/4 & 309 & 0 & 339 \\
+Hybrid & 2/4 & 322 & 0 & 326 \\
+Hybrid with totals & 2/4 & 322 & 0 & 326 \\
+Uncompressed & Full & 488 & 0 & 160 \\
+\hline
+\end{tabular}
+\end{table}
+
+Of the 228 episodes on which both compact codes abstain, 166 are certified by the uncompressed planning inputs. The remaining 62 show conservatism of the conditional certificate relative to the compliant realized labels, even with the original descriptions. A larger message can address the first gap for these cases. Closing the second gap requires a tighter valid contract, a tighter verifier, or both.
+
+
+
+The 13 additional hybrid approvals include seven in the service-lag family, three with oscillations, two with aligned variation, and one with a short burst. Each family varies both profiles, so the paired timing sweep in Section~\ref{subsec:p1_results} provides the controlled comparison of shifts.
+
+\subsubsection{Effect of cumulative limits and partitioning}
+Using only the slot peaks implied by the same hybrid message reduces approvals from 281 to 11 under the even split. The per-slot interpretation allows one burst allowance to be repeated across slots. Both the hybrid and multiple buckets restrict that repetition. With the cumulative limits in place, the partition step reduces the sum of excess miss bounds over realized misses from 107{,}872 to 68{,}657 packets, while the number of compliant approvals stays at 281. This separates the value of a tighter miss bound from its effect on a fixed admission threshold.
+
+The partition ablation retains the same arrival envelope and service calculation in each cohort bound. It removes only the final aggregation step.
+
+At the shorter 4-ms deadline, multiple buckets approve more episodes at 80 and 96 bytes. At 8 and 12 ms the hybrid approves more for each of the tested symmetric allocations. Among the three tested splits at 64 bytes and 8 ms, an offline selector could add at most zero hybrid approvals and four multiple-bucket approvals over the corresponding best fixed method on this panel. This places a limit on per-episode allocation under those encodings.
+
+\input{sections/extension_results}
+
+\subsection{Reserve calibration under a radio domain change}
+\label{subsec:radio_results}
+In EPA, an 8-ms reserve retains 33.0\% of total delivered payload and is violated in seven of 96 separate probes. At the same width, 11 of 60 EVA probes fall below the reserve. Each percentage addresses deliveries for a particular probe workload. Using an exchangeable calibration population and testing at a later point gives an estimate of sensitivity to the domain change.
+
+\input{sections/queue_radio}

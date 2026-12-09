@@ -1,0 +1,522 @@
+\section{Introduction}
+\label{sec:intro}
+During planned edge maintenance, an operator can start a destination replica and route new requests to it while the source drains. Both replicas can send packets to the same downlink bearer. Older traffic can therefore occupy the radio queue or await reassembly after the dispatch change. Adding transmission resources can speed up service for the destination. It can also change the transport blocks that carry inherited packets and the resources available to another bearer.
+
+We ask when a radio access network (RAN) and a multi-access edge computing (MEC) controller can change the replica and temporarily lend downlink resources while protecting application deadlines. A useful system needs to act before future service and errors are known. It also needs to keep track of packets already sent across the boundary. We use a workload description before the cutover, a queue report when scheduling resources, and a receiver notification to determine when the inherited deadlines have been settled. Packet releases and deadlines are fixed across control policies.
+
+\subsection{Related Work}
+Digital twin-assisted MEC offloading uses a replica of network and compute conditions to select an edge node~\cite{DoDuy:WCL:22}. Other twin frameworks support migration, deterministic provisioning, orchestration across domains, and resource changes~\cite{Khaldi:OJCOMS:26,Robitzsch:GCW:24,Buzcu:arXiv:26,Jimenez:arXiv:26}. These studies motivate making a change after checking its inputs. Here, the change involves two ready replicas and a shared downlink. We measure the deadlines of packets released on both sides of that change.
+
+Joint radio and edge scheduling supports application service objectives in MEC~\cite{Zhang:NSDI:26}. RAN slicing has also provided application-level throughput and latency objectives and a primitive for admission~\cite{Balasingam:NSDI:24}. Wireless timely-throughput models relate deadlines, delivery ratios, and admission~\cite{Hou:INFOCOM:09}. Our comparison uses the same release plan and radio budget across policies. It measures which inherited and competing packets change their deadline outcomes after a temporary grant redistribution.
+
+Network calculus establishes backlog and delay bounds from arrival and service descriptions~\cite{LeBoudec:Book:01}. Time-variant service captures scheduled interruptions~\cite{Falk:RTNS:19}, and Deterministic Networking uses latency and backlog bounds for admission~\cite{Finn:RFC:22}. We use a finite-window certificate to connect information in the edge and radio messages to a missed-packet fraction. The receiver rule serves a separate purpose. It bounds when a new action can change the deadline classification of inherited packets, even if the service floor needed by a certificate is unavailable.
+
+\subsection{Contributions}
+\begin{itemize}
+\item We implement a RAN--MEC cutover controller that executes a replica change and lends resource groups after inherited deadlines have been settled. A receiver notification or the last inherited deadline determines when the radio action can begin.
+\item We combine a conditional first-in, first-out (FIFO) certificate with a compact description of arrivals and service. We give an exact reference for the information comparison and derive the service that a block reserve can supply to a deadline interval.
+\item We evaluate the controller in native Long-Term Evolution (LTE) with paired releases and channel conditions. The evaluation measures application deadlines, inherited and competing packet reversals, the timing and cost of the radio action, and sensitivity to receiver feedback.
+\end{itemize}
+\section{Cutover Controller}
+\label{sec:system}
+Fig.~\ref{fig:systemloop} shows the two decision points. The edge announces the release plan and switches the destination socket for new packets at the dispatch epoch. The RAN reports unsent bytes and uses received channel quality to size transmission blocks. The receiver tracks reassembly by packet identifier. We measure latency from the application release at the edge to receiver reassembly and compare it with the packet deadline.
+
+\begin{figure*}[!t]
+\centering
+\input{figures/loop}
+\caption{The controller changes the replica for new releases, then uses receiver feedback and the competing queue report to determine when lending can begin.}
+\label{fig:systemloop}
+\end{figure*}
+
+\subsection{Replica change and candidate radio action}
+Both edge paths enter the same protected bearer. Before the change, the controller can reserve a partial resource block group (RBG) that would otherwise remain idle under the equal-group allocation. This configuration is the radio baseline. The edge can decline a bounded number of packets from the planned burst. Declined identifiers remain in the offered cohort. Their deadlines are missed.
+
+The additional radio action temporarily transfers complete RBGs from a competing bearer. It applies only when both bearers are eligible and leaves at least one complete allocation group for the competitor. The scheduler computes the transport block size (TBS) that the competing bearer can obtain with the groups that remain, using its reported channel quality. It reduces the number of groups transferred until the remaining block can hold the reported buffer volume with an overhead allowance. This rule bounds modeled byte capacity. A change in the interference, timing, or retransmissions can still change the competing packets' deadline outcomes. We therefore measure them by identifier.
+
+\subsection{Receiver notification and local expiry}
+Let \(\mathcal I\) contain admitted source packets released before the replica changes. Each \(i\in\mathcal I\) has an original deadline \(d_i\). At the change, the edge records the final set of inherited identifiers with unelapsed deadlines and sends a request to the receiver. At receiver time \(u\), a packet is settled if the receiver has observed its reassembly or if \(u-\delta>d_i\), where \(\delta\) bounds the difference between the receiver and deadline clocks. The receiver replies once all outcomes in the request are settled. The reply identifies the cutover. The simulator uses a common clock, with \(\delta=0\). The RAN can lend after receiving that reply or after the last inherited deadline has elapsed. During the wait, the incumbent radio policy and the original send times remain in force.
+
+\begin{property}[Inherited deadline preservation]
+\label{prop:retire}
+Suppose the data path and applied radio actions agree with the incumbent policy until the first loan. If lending starts after a correct receiver retirement notification or after \(\max_{i\in\mathcal I}d_i\), the inherited packets have the same on-time or late classifications under the two policies.
+\end{property}
+\begin{IEEEproof}
+Let the first differing action occur at time \(v\). Every inherited packet with \(d_i<v\) has a classification determined by the common events up to \(d_i\). For an inherited packet with \(d_i\ge v\), the notification requires that its reassembly occurred at or before the notification time. Its reassembly therefore precedes \(v\) and is common to both policies. These cases cover every admitted inherited packet. The common admission decisions are made before the loan.
+\end{IEEEproof}
+
+The property uses the original deadlines, including those of packets still between the sender and the RAN. It does not require estimating a hybrid automatic repeat request (HARQ) tail. Feedback delay or a lost reply can reduce the number of opportunities for lending. The expiry fallback leaves the inherited deadline classifications fixed even when feedback is absent. Later delivery times of already late packets may vary.
+
+\subsection{Checking feasibility before acting}
+The edge can also send interval arrival limits for a planned change. When the radio domain can promise service at the same queue boundary, the coordinator uses the conditional certificate in Section~\ref{sec:bound} to bound a missed-packet fraction. In the LTE implementation, queue reports and measured grants select actions and describe the available capacity. They do not, by themselves, supply the service contract assumed by the certificate.
+\section{System Model and Problem Formulation}
+\label{sec:model}
+Two ready MEC replicas serve the same application. The candidate plan redirects new sessions to the destination and leaves existing sessions at the source. In Fig.~\ref{fig:systemloop}, packets from both replicas enter the protected downlink queue. The FIFO certificate in this section evaluates deadlines beginning at that ingress. The arrival contract covers all packets entering the queue during the scored window, including packets from existing sessions and packets already in flight at the cutover.
+
+Before any redirect, the verifier receives two descriptions of the candidate transition. The descriptions refer to the same plan, class, arrival window, and deadline. The RAN description covers service through the last eligible deadline, including the tail after arrivals end. Our radio study uses the application release and receiver reassembly times, which include transport and processing outside the modeled FIFO queue.
+
+\subsection{Queue and deadline objective}
+Let $T$ be the number of eligible arrival slots. For $0\le t<T$, let $a_t$ count equal-size eligible packets arriving at the beginning of slot $t$, and let $q_t$ denote backlog immediately before those arrivals. A lossless, work-conserving FIFO queue evolves as
+\begin{align}
+q_{t+1}=[q_t+a_t-s_t]^+,
+\label{eq:queue}
+\end{align}
+where $s_t$ is the number of packets that can finish service in slot $t$ and $[x]^+=\max(x,0)$. A packet arriving at $t$ is late if it remains unserved at the end of slot $t+D-1$, where $D$ is the positive integer deadline in slots. The service horizon therefore includes slot $T+D-2$. The initial backlog $q_0$ consumes service. The score counts only eligible arrivals, with $M$ late packets out of $N=\sum_{t=0}^{T-1}a_t$. A cutover is compliant when $N>0$ and $M/N\le\epsilon$, where $\epsilon$ is the allowed late fraction.
+
+Packets that miss their deadline remain in FIFO order until they finish service. In particular, the recursion carries old traffic through the change points in the schedule. Resetting the queue at a change point would release service in the model that still belongs to already queued packets. All packets competing within the protected class must either be included among the arrivals of the modeled queue or be accounted for in a conservative service description of the class of interest. The use of equal-size packets permits both contracts to be expressed in packets. A byte-based deployment would also have to account for serialization and the packet rule used to determine lateness.
+
+A positive lower count is needed to certify a fraction. An admitted workload with mandatory launch volume can supply this lower count.
+
+\subsection{Boundary contracts and message budget}
+The edge domain supplies an arrival upper bound $C(u,v)$ for every interval $[u,v)$ with $0\le u<v\le T$, and a lower bound $N_{\min}$ on the eligible count:
+\begin{align}
+\sum_{t=u}^{v-1}a_t &\le C(u,v), & 0<N_{\min}&\le N .
+\label{eq:arr-contract}
+\end{align}
+A shaper at the queue boundary can enforce the upper limits. If shaping takes place upstream, any change in burst size on the intervening path must be covered by the limits used at the queue. For example, bursts that depart at distinct times can arrive in the same slot if their path delays differ. Arrivals committed before the cutover that have not yet joined the queue are subject to the same requirement. Lower-count information remains a separate contract and cannot be inferred from upper limits alone.
+
+The RAN supplies $q_{\max}\ge q_0$ and a service floor for the protected class. Let $\ell_i^{(j)}$ denote the advertised floor mapped onto arrival slot $i$ under clock offset $j$. The contract requires a single offset $j^\star$ from a known finite set $\mathcal J$ such that $s_i\ge\ell_i^{(j^\star)}$ in every service slot. The verifier receives the two messages within $B$ application-layer bytes. The cutover plan, protected class, and deadline policy are shared in advance.
+
+The floor must refer to capacity available to the class when it has work pending. Grant resources, actual transmissions, and successful completions can count different quantities. A serveable-packet floor therefore needs a scheduler commitment or a verified mapping to successful service under the stated conditions. The floor also needs to be meaningful across the allowed shift range. Our clock model represents uncertainty in the mapping between two short timelines. Variation of the offset within an episode would expand the set of possible service traces.
+
+\subsection{Comparison objective}
+\label{subsec:objective}
+For a message pair, the verifier must establish compliance for every trace covered by the contracts or abstain. An abstention can follow from bounds that are too loose, or from lack of a usable guarantee about the inputs. It does not classify the candidate as noncompliant. A policy that proves a violation would require a lower bound on the fraction of late packets.
+
+We measure certification coverage as the share of compliant episodes that are approved. False approval is reported as the share of noncompliant episodes that are approved. For the queue evaluation, compliance is obtained from the realized packet schedule. The verifier sees only planning bounds. The two shares thus distinguish whether a description loses approvals because of conservatism, and whether a supposed certificate admits violations. A budget $B$ applies to the total serialized messages for one candidate. Transport framing and any preliminary synchronization are outside the byte count.
+
+Section~\ref{sec:bound} derives the decision rule for these contracts, and Section~\ref{sec:results} compares the coverage of different descriptions at a common byte cost.
+\section{Deadline Certification and Information Value}
+\label{sec:bound}
+We first derive a certificate and establish its ordering under changes in the contracts. We then use an exact reference to identify the sources of conservatism and define how to compare an additional record on either side of the interface.
+
+\subsection{Cohort bounds and joint arrival limits}
+\label{subsec:cohort}
+For offset $j$, define cumulative service $L_j(t)=\sum_{i=0}^{t-1}\ell_i^{(j)}$. Let $X_t=q_t+a_t$ be the workload just after slot $t$ arrivals. To bound $X_t$, expand~\eqref{eq:queue} over every possible busy interval and substitute the advertised bounds. For $j=j^\star$, this gives $X_t\le Q_j(t)$, where
+\begin{align}
+Q_j(t)=\max\bigl\{&
+q_{\max}+C(0,t+1)-L_j(t),\nonumber\\
+&\max_{0\le u\le t}
+\{C(u,t+1)-L_j(t)+L_j(u)\}\bigr\}.
+\label{eq:backlog}
+\end{align}
+The first term includes initial backlog. The second considers each start $u$ after an empty queue, including the arrivals at $u=t$. Arrivals after slot $t$ join behind its cohort. Define the cohort cap
+\begin{align}
+z_j(t)=\min\!\left\{
+C(t,t+1),[Q_j(t)-L_j(t+D)+L_j(t)]^+
+\right\}.
+\label{eq:cohort}
+\end{align}
+The first term caps misses by the cohort's arrival count. The second bounds the work remaining at its deadline using the service floor.
+
+To see why the busy-interval maximum is sufficient, follow~\eqref{eq:queue} back from slot $t$. If initial work has carried through the window, the trajectory is bounded by initial backlog plus arrivals to $t$ minus service before $t$. If the work clears at an earlier slot, set the beginning of the next interval immediately before the arrivals there. From that start the bound adds arrivals and subtracts cumulative service with initial backlog zero. If the queue is empty immediately before the current arrivals, the relevant candidate is $u=t$. Appendix~\ref{app:algebra} gives the unrolled equation and the exact cohort count under realized inputs.
+
+\begin{proposition}[Admission bound]
+\label{prop:cert}
+Set $U_j(0)=0$ for every $j\in\mathcal J$. Let $G_j(u,v)$ bound late packets arriving in $[u,v)$:
+\begin{align}
+G_j(u,v)&=\min\!\left\{C(u,v),\sum_{t=u}^{v-1}z_j(t)\right\},\nonumber\\
+U_j(v)&=\min_{0\le u<v}\{U_j(u)+G_j(u,v)\}.
+\label{eq:aggregate}
+\end{align}
+Here $U_j(v)$ bounds late packets arriving in $[0,v)$. Under the contracts in Section~\ref{sec:model}, the cutover is compliant if
+\begin{align}
+\max_{j\in\mathcal J} U_j(T) \le \epsilon N_{\min}.
+\label{eq:decision}
+\end{align}
+\end{proposition}
+
+\begin{IEEEproof}
+Use the actual offset $j^\star$. If any packet of the cohort from slot $t$ remains at its deadline, the workload ahead of and including that cohort consumed all available service through the deadline. Subtracting the cumulative floor from~\eqref{eq:backlog} bounds the remaining workload. The cohort size gives the other cap in~\eqref{eq:cohort}. In every arrival interval, the count of late packets is bounded both by its arrival count and by the sum of its cohort caps. Thus any partition of $[0,T)$ gives an upper bound on $M$, and~\eqref{eq:aggregate} minimizes this bound over partitions. Consequently $M\le U_{j^\star}(T)\le \max_{j\in\mathcal J}U_j(T)$. Equation~\eqref{eq:decision} and $0<N_{\min}\le N$ give $M/N\le\epsilon$.
+\end{IEEEproof}
+
+The partition step can exploit a burst allowance shared across slots. Consider two slots that each permit a peak of six packets, with service of two packets per slot, no initial backlog, and a one-slot deadline. The separate cohort caps sum to eight. A cumulative limit of six arrivals across both slots caps their combined misses at six. Allowing longer intervals cannot increase the bound because the partition into single slots is still available.
+
+\subsection{Effects of information and clock uncertainty}
+\label{subsec:comparison_props}
+Smaller arrival upper bounds, larger service floors, smaller initial-backlog bounds, and larger eligible-count floors all preserve any approval already made, provided they remain valid for the realized episode. The same is true of a smaller offset set that still includes a valid offset. The result concerns the bounds supplied to the verifier. Record counts are a design choice and do not by themselves imply an ordering of all the decoded bounds.
+
+\begin{proposition}[Monotonicity of the certificate]
+\label{prop:mono}
+Fix $T$, $D$, and $\epsilon$. Suppose two valid contracts refer to the same cutover. If the second has $C'(u,v)\le C(u,v)$, $q'_{\max}\le q_{\max}$, $\mathcal J'\subseteq\mathcal J$, $\ell_i'^{(j)}\ge\ell_i^{(j)}$ for every retained offset, and $N'_{\min}\ge N_{\min}$, then every approval under the first contract is also an approval under the second.
+\end{proposition}
+
+\begin{IEEEproof}
+Every candidate in~\eqref{eq:backlog} increases with its arrival limit and decreases with service over the preceding interval. This gives $Q'_j(t)\le Q_j(t)$. Future cumulative service is also larger, so the cohort cap obeys $z'_j(t)\le z_j(t)$. Every interval cost decreases and every partition remains available, hence $U'_j(T)\le U_j(T)$. The smaller offset set retains only a subset in the maximum, and the count floor raises the admissible bound in~\eqref{eq:decision}. Interval closure preserves the ordering since it minimizes the same family of partition sums for both contracts.
+\end{IEEEproof}
+
+This monotonicity determines how to read the uncompressed reference. If closure of the original arrival contract supplies an interval bound no larger than the closed compressed bounds, and its service floor dominates the decoded service, its approvals contain those of the compressed certificates. It retains the same deadline rule and does not use the realized trace. Tightening can still leave an entire group of episodes on the same side of the decision threshold. The uncompressed result therefore separates the loss from replacing the original information by a compact message from the conservatism of certification itself.
+
+For timing uncertainty, we first compute the bound under each complete shifted profile, then take the largest result. Taking the minimum service in each slot independently can combine values from different shifts into a floor that never occurs. For example, a service pulse of two packets can fall in either of two slots, giving floors $(2,0)$ and $(0,2)$. Let one packet arrive in each slot with zero initial backlog and a one-slot deadline. Each complete profile gives one late packet. Scanning the offsets yields a bound of one. The componentwise minimum is $(0,0)$ and yields a bound of two. The order of minimization and evaluation can therefore change a certification decision under the same offset set.
+
+\subsection{Exact robust reference and conservatism}
+\label{subsec:oracle}
+Let $\mathcal A$ contain all integer arrival vectors satisfying the uncompressed $C(u,v)$ constraints and the count floor. For each vector $\mathbf a\in\mathcal A$, offset $j\in\mathcal J$, backlog $q_{\max}$, and service sequence $\boldsymbol\ell^{(j)}$, let $m(\mathbf a,j)$ be the number of late packets. This pair of backlog and service attains the worst outcome for fixed $\mathbf a$ and $j$. In FIFO order, extra initial work cannot advance any eligible completion. Increasing available capacity cannot delay a completion. The backlog bound and service floors are independent constraints conditional on $j$, so their worst values can be attained together.
+
+On a small horizon, enumeration over $\mathcal A\times\mathcal J$ yields the exact worst count $M^\star$ and worst fraction $R^\star$:
+\begin{align}
+M^\star &= \max_{\mathbf a\in\mathcal A,\,j\in\mathcal J} m(\mathbf a,j), \nonumber\\
+R^\star &= \max_{\mathbf a\in\mathcal A,\,j\in\mathcal J}
+             \frac{m(\mathbf a,j)}{\sum_t a_t}.
+\label{eq:robust_oracle}
+\end{align}
+The maximizing traces may differ. The exact reference approves if $R^\star\le\epsilon$. The verifier instead divides an upper bound on the count by the lower bound $N_{\min}$. This distinction separates the loss from using a fixed denominator from the conservatism of the count bound itself.
+
+For a realized trace inside the original contract,
+\begin{align}
+M \;\le\; M^\star \;\le\; U_{\mathrm{full}} \;\le\; U_{\mathrm{enc}},
+\label{eq:count_order}
+\end{align}
+where $U_{\mathrm{full}}$ and $U_{\mathrm{enc}}$ are the largest offset-specific certificate bounds with the full and encoded descriptions. The first inequality measures the room between one realization and the worst trace allowed by the contract. Soundness gives the second. Proposition~\ref{prop:mono} gives the third when the encoding relaxes the arrival envelope or lowers the service floor under the same clock and backlog constraints. The three differences isolate contract uncertainty, conservatism of the count bound, and information lost to encoding.
+
+\subsection{Compact descriptions and verification}
+\label{subsec:code}
+The hybrid edge message combines a piecewise constant peak $p_i$ with a token-bucket rate $r$ in packets per slot and burst allowance $b$ in packets:
+\begin{align}
+C(u,v)=\min\!\left\{\sum_{i=u}^{v-1}p_i,\ r(v-u)+b\right\}.
+\label{eq:codec}
+\end{align}
+The RAN encodes its service floor as a piecewise constant lower profile. For a given segment count, each domain chooses boundaries by dynamic programming to minimize total slotwise slack relative to its planned profile. Known cutover marks break ties between segmentations with the same slack. The edge transmits the largest planned peak in each segment, and the RAN transmits the smallest planned service floor. A record stores an end slot and its value, or a bucket rate and burst. Each record uses four bytes. The two 20-byte headers carry episode and horizon information, the offset radius, and either $N_{\min}$ or $q_{\max}$. Thus a 64-byte budget leaves six records for the domains.
+
+Table~\ref{tab:codecs} lists the edge descriptions. Multiple buckets take the minimum of affine upper bounds on arrival volume as a function of interval length. For $K\ge2$ bucket records, one slope is the contract refill rate. The others are the rounded values $iP/(K-1)$ for $i=0,\ldots,K-2$, where $P$ is the largest planned peak. If $A_0(u,v)$ denotes the uncompressed arrival cap and $\rho$ is one slope, its intercept is
+\begin{align}
+b_\rho=\max\bigl\{0,\max_{u<v}\{A_0(u,v)-\rho(v-u)\}\bigr\}.
+\label{eq:affine}
+\end{align}
+Thus each line is fitted to the full local planning envelope by the same coverage criterion. It uses information about cumulative arrivals at multiple durations, even though it does not retain their phase locations. The segment-total variants send both a peak and an upper total per encoded segment. For a query within part of a segment, the contribution is bounded by the smaller of the segment total and the peak times the overlap length. Summing these contributions and applying the global bucket, where included, bounds the full query.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Information encoded by the edge side, with four bytes per record.}
+\label{tab:codecs}
+\begin{tabular}{@{}lp{0.57\columnwidth}@{}}
+\hline
+Description & Record content \\
+\hline
+Adaptive peaks & End slot and upper packet count per slot \\
+Segment totals & End slot, upper count per slot, segment total \\
+Multiple buckets & Rate and burst intercept of one affine bound \\
+Hybrid & One bucket plus adaptive peaks \\
+Hybrid with totals & One bucket plus segment totals \\
+\hline
+\end{tabular}
+\end{table}
+
+Bucket parameters alone cannot always identify when service is needed. For example, take two slots with service capacities of six and zero packets and a one-slot deadline. In one trace, six packets arrive in the first slot. In the other, they arrive in the second. For both traces, the maximum arrival count at each interval length and the total count are identical. A verifier with only those inputs and the common service profile must abstain on both if it is to avoid approving the second trace under a zero-miss target. Adding the occupied slot to the message resolves this pair. The example concerns summaries that depend on duration alone. The evaluation compares adaptive peak locations against an informed multiple-bucket baseline at the same byte cost.
+
+Algorithm~\ref{alg:verify} applies the same calculation to each message pair. Before calculating misses, the verifier replaces each $C(u,v)$ by the minimum sum of the decoded bounds over partitions of $[u,v)$, including the undivided interval. Every such sum bounds arrivals over the same interval. This interval closure costs $O(T^3)$ time and $O(T^2)$ memory. After closure, prefix sums give each interval service or cohort-cap sum in constant time. The workload and miss calculations then cost $O(|\mathcal J|T^2)$ time for one deadline.
+
+The encoders select cuts locally. If $H$ is the number of slots on a domain timeline and $E(u,v)$ is the slack of encoding $[u,v)$ in one record, the cost for $k$ segments through slot $v-1$ is
+\begin{align}
+F_k(v)=\min_{k-1\le u<v}\bigl\{F_{k-1}(u)+E(u,v)\bigr\}.
+\label{eq:codec_dp}
+\end{align}
+The base case is $F_0(0)=0$ and $F_0(v)=+\infty$ for $v>0$. The edge cost sums the difference between the segment maximum and the original slot values. The RAN cost sums the difference between the original floor and the segment minimum. The costs for all intervals can be accumulated in $O(H^2)$ operations by fixing the start and updating the running extremum and sum. Given these costs, selecting $K$ segments takes $O(KH^2)$ operations. This objective only uses the domain's own profile. The decoder, which sees both descriptions and the deadline, can favor different segment locations. This distinction is important when deciding how to extend the interface.
+
+\begin{algorithm}[t]
+\caption{Verify a planned cutover}
+\label{alg:verify}
+\begin{algorithmic}[1]
+\REQUIRE Edge and RAN messages within $B$ bytes, deadline $D$, target $\epsilon$
+\ENSURE Approve or abstain
+\STATE Decode $C$, $N_{\min}$, $q_{\max}$, $\mathcal J$, and the service profile
+\STATE Compute the interval closure of $C$
+\FOR{each offset $j\in\mathcal J$}
+\STATE Build $L_j$ on the arrival clock
+\STATE Compute $Q_j(t)$ and $z_j(t)$ for $0\le t<T$
+\STATE Compute $U_j(T)$ using~\eqref{eq:aggregate}
+\ENDFOR
+\STATE Approve if~\eqref{eq:decision} holds, and abstain otherwise
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Marginal value under a common budget}
+\label{subsec:recordvalue}
+Let $U(b_E,b_R)$ be the encoded certificate bound when $b_E$ edge records and $b_R$ RAN records are transmitted. For a given starting split, the effects of using one more four-byte record on either side are
+\begin{align}
+V_E&=U(b_E,b_R)-U(b_E+1,b_R),\nonumber\\
+V_R&=U(b_E,b_R)-U(b_E,b_R+1).
+\label{eq:marginal}
+\end{align}
+These are reductions in the late-packet bound, with both choices using the same total bytes. A positive reduction changes the decision if it takes the bound from above $\epsilon N_{\min}$ to at or below it. Adding a record can repartition a profile, so we measure the differences for the specified encoders. The ordering in Proposition~\ref{prop:mono} applies to refinements that dominate the original contract.
+
+We also compare the best fixed split on a panel with the union of approvals across available splits at the same total budget. That union grants an offline chooser access to every candidate outcome. Its advantage bounds how many approvals an adaptive split could add on the same panel and grid. It supplies a diagnostic of the available improvement before building a selector.
+
+\subsection{Matching a block service contract to deadlines}
+\label{subsec:intervalservice}
+Some RAN interfaces report block totals. A block total alone can all occur after a deadline within the block. To use it in certification, consider a set of disjoint service blocks after applying offset $j$. For each block $W$ suppose the capacity sum is at least $g_W$, and suppose $s_i\le h_i$ for a known capacity limit at each slot. Both assertions concern available service at the protected queue. Then, for a query interval $I$, define
+\begin{align}
+S_j(I)&=\sum_W \left[g_W-\sum_{i\in W\setminus I}h_i\right]^+ .
+\label{eq:block_lift}
+\end{align}
+To prove validity, subtract the upper capacity in $W\setminus I$ from the guaranteed total in $W$ and use nonnegativity for the part in $I$. Summing over disjoint blocks cannot count service twice. The construction can enforce zero contribution from times for which there are no block claims.
+
+The workload proof only requires lower bounds on the service of individual intervals. Replacing $L_j(t)-L_j(u)$ in~\eqref{eq:backlog} by $S_j([u,t))$ and $L_j(t+D)-L_j(t)$ in~\eqref{eq:cohort} by $S_j([t,t+D))$ therefore preserves the certificate. The initial-backlog term uses $S_j([0,t))$. A consistent offset must still be used for all intervals. If the common block assertion is valid simultaneously, separate uses of the lower bound within the proof are valid on that same event.
+
+As an example, suppose a block of eight slots guarantees six packets and caps capacity at two per slot. By the end of its first six slots, at least two packets of capacity must have occurred because the last two slots can supply at most four. By the end of its first five slots, the same reasoning gives a lower bound of zero. This accounts for where service can occur without distributing a block total uniformly across slots. Given feasible totals and independent disjoint blocks with per-slot upper caps, the floor is sharp for each interval separately. In each block, allocate capacity outside $I$ up to the caps until the total is met or the outside slots are saturated. Any remaining capacity can be placed inside $I$ within its caps. This attains the stated residual in that block. The minimizing assignments may vary with the queried interval. We use the interval floor directly in the synthetic queue evaluation and assess the observation requirements separately in the radio evaluation.
+\section{Evaluation Methodology}
+\label{sec:settings}
+We first use controlled FIFO schedules to isolate timing. A second matched panel changes the shapes of the traffic burst and service recovery. We evaluate block service descriptions on calibrated queue traces. The native radio experiments distinguish radio queue events from application releases and receiver reassembly.
+
+\subsection{Controlled FIFO panel}
+\label{subsec:p1_settings}
+The controlled panel has ten eligible arrival slots and thirteen service slots. Each slot lasts 1~ms. Background traffic has two packets per slot. A one-slot burst raises arrivals to four packets. A two-slot burst supplies four and then three packets. The two burst shapes are shifted from $-3$ to $+3$~ms relative to the start of a service dip. Within each matched group, the burst size, total traffic, service sequence, deadline, initial backlog, and clock uncertainty are fixed. Planned service is three packets per slot, drops to zero or one for one or three slots, rises to five for two recovery slots, and returns to three. Realized service adds one packet at every fourth slot, starting with the fourth. The true offset is zero.
+
+The uncompressed edge envelope uses two or four as the planned slot peak and a token bucket with rate two and burst three packets. The count floor is 20 packets. We cross the timing factors with deadlines of 2, 3, and 4~ms, initial backlogs of zero and two packets, and service offset radii of zero and one slot, yielding 672 configurations. We count realized misses with a packet-level FIFO evaluator and compute the exact robust reference in~\eqref{eq:robust_oracle} by enumerating the feasible integer arrivals and clock offsets. We apply the same certificate to the uncompressed description and the hybrid encodings. The 60-byte comparison starts from 2/2 at 56 bytes. The comparison starting from 3/3 uses one additional record at a total budget of 68 bytes on the same panel. These paired comparisons characterize the constructed FIFO conditions.
+
+\input{sections/extension_settings}
+
+\subsection{Packet-level radio simulation}
+In ns-3, two User Datagram Protocol (UDP) sources send packets to a protected terminal over paths with 0.4 and 0.9~ms propagation delays. The terminal stays on its bearer during the replica switch. We use matched overload probes issuing 30 packets of 500 bytes per millisecond. Doubling the load in 12 discovery placements leaves the delivered counts unchanged. The probes observe completed payload, and their measured deliveries are lower than the medium access control (MAC) grant byte count.
+
+The reference probes use Extended Pedestrian A (EPA) fading and target distances of 120, 360, and 650~m. The transfer probes use Extended Vehicular A (EVA) fading and distances of 150, 490, and 730~m. For 8-ms blocks, the reserve starts from the mean delivery count of 72 development probes matched by distance, scheduler, and competing demand. With the 96 separate calibration probes, we take the maximum forecast excess over each probe's blocks. We subtract the cutoff at rank $\lceil(n+1)(1-\alpha)\rceil$, round down, and clip at zero, with $n=96$ and $\alpha=0.10$. This targets a marginal probability of under-delivery in at least one block under exchangeability~\cite{Angelopoulos:FTML:23}. Evaluation uses 96 separate EPA probes and 60 EVA probes. We discuss native measurements and interventions separately.
+\subsection{Sensitivity to profile shape}
+\label{subsec:shape_design}
+
+We repeat the matched timing comparison with new burst and service profiles. The arrival window, count floor, budget, and verifier are unchanged. The new panel uses four burst shapes, three recovery shapes, and service dips lasting two or four slots. The burst positions range from $-3$ to $+3$ slots. We cross these factors with two dip floors, deadlines of 2, 3, and 4~ms, two initial backlogs, and two clock radii. This yields 576 matched groups and 4{,}032 episodes. We evaluate the two 68-byte refinements of the 64-byte 3/3 baseline. Within a group we look for compliant episodes at two distinct alignments such that one is approved only by the edge refinement and the other only by the RAN refinement. Groups eligible for this comparison have at least two compliant alignments. We also count changes in the ordering of the two bounds, which can occur without a change in approvals.
+
+\subsection{Block service at a fixed risk target}
+\label{subsec:block_settings}
+
+To evaluate the service information in~\eqref{eq:block_lift}, we construct a separate queue panel with 48 arrival slots and 60 service slots of 1~ms each. We draw workload families, load levels, service margins, and clock radii from the established queue generator. Actual service adds bounded integer perturbations to the planning profile and can fall further during a short fade. Capacity is clipped at zero. The largest planned slot value plus one packet is a valid cap throughout the window by construction. At either end, a clock shift can move part of the service profile outside the observation window. Service outside the shifted profile is zero. Each comparison uses the same arrivals, realized service, initial backlog, and count floor.
+
+The Edge sends a token bucket and a single peak segment. With the remaining bytes, the RAN can send a segmented slot floor, block totals, or block totals with a uniform cap sent in a four-byte record. The cap consumes the space of one block record. We divide the block timeline as evenly as possible, and we keep only fully covered blocks for queries using totals alone. When a cap is present, partially covered blocks also contribute through~\eqref{eq:block_lift}. To identify the cap's contribution, we repeat the totals-only comparison with the same blocks, the same calibration margin, and the cap supplied as additional side information outside the byte accounting. The full-input reference uses the uncompressed arrival contract, realized slot capacity, and the actual offset. This reference is evaluated after the episode.
+
+We calibrate each representation and message budget on 240 episodes and evaluate on a separate panel of 600 episodes. For the slot floor, the episode score is the maximum positive shortfall across the advertised slots. For block totals, it is the maximum positive shortfall across the advertised blocks. Subtracting the 217th order statistic and clipping at zero gives the reserve. Under exchangeability this procedure targets 10\% marginal contract violation for each representation and budget. We measure this rate directly, since different representations need not have the same realized violation frequency. The certificate scans the declared offsets and the comparison uses deadlines of 4, 8, and 12~ms at budgets of 64, 80, 96, and 128 bytes.
+\section{Controlled Queue and Service Measurements}
+\label{sec:results}
+\input{sections/p1_results}
+\input{sections/extension_results}
+
+\subsection{Reserve calibration under a radio domain change}
+\label{subsec:radio_results}
+In EPA, an 8-ms reserve retains 33.0\% of the total delivered payload and is violated in seven of 96 probes. At the same width, 11 of 60 EVA probes fall below the reserve. The reserves describe delivered payload under an offered probe load. This transfer comparison assesses whether that description can be retained when the radio conditions change.
+
+\input{sections/queue_radio}
+\subsection{Controlled timing and record-value comparisons}
+\label{subsec:p1_results}
+
+\subsubsection{Where approvals are lost}
+Table~\ref{tab:p1_oracle} separates the approvals lost at each stage. The exact robust criterion approves 520/540 compliant realizations. The full-input certificate approves the same set, and the symmetric 64-byte encoding retains 450/540. Among the compliant realizations, the mean gaps in~\eqref{eq:count_order} are 0.193, 0, and 0.407 late packets, respectively. The count bound equals the exact worst count for every compliant realization's contract in this panel. The first loss in coverage reflects the variability admitted by the full contract. The additional loss with the compressed certificate reflects the encoded descriptions.
+
+\begin{table}[t]
+\caption{Approvals among the 540 realized compliant episodes in the controlled panel.}
+\label{tab:p1_oracle}
+\centering\footnotesize
+\begin{tabular}{@{}lr@{}}
+\hline
+Reference or certificate & Approved \\
+\hline
+Realized trace & 540/540 \\
+Exact worst fraction & 520/540 \\
+Exact worst count divided by $N_{\min}$ & 520/540 \\
+Full-input certificate & 520/540 \\
+Encoded certificate, 64 bytes, split 3/3 & 450/540 \\
+\hline
+\end{tabular}
+\end{table}
+
+The count and fraction criteria have the same robust decisions here because every feasible trace contains 20 to 23 packets. At $\epsilon=0.05$ this gives the same integer threshold of one late packet throughout the feasible set. On horizons with larger volume variation, the two criteria can differ as described in Section~\ref{subsec:oracle}.
+
+\subsubsection{Effect of burst timing}
+Fig.~\ref{fig:p1_timing}(a) compares paired shifts of the burst. Across the 672 configurations, moving the burst changes the realized late count in 32 of 96 matched groups and the compliance label in eight. At a 2-ms deadline, the mean late fraction is $14.43\%$ when the burst starts with the service dip and $5.56\%$ when it starts 3~ms earlier. The totals of offered packets and realized service are identical within each group. At 4~ms, the realized schedules in this panel serve all eligible packets by their deadlines. The result illustrates why a service reduction should be described relative to arrivals and deadlines.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/p1_alignment.pdf}
+\caption{Timing effects on realized misses and on the preferred side for one additional record.}
+\label{fig:p1_timing}
+\end{figure*}
+
+\subsubsection{Value of an extra record}
+Table~\ref{tab:p1_marginal} reports the comparison of $V_E$ and $V_R$ in~\eqref{eq:marginal}. Starting from two records per side, the RAN record lowers the count bound more than the edge record in 658 configurations. Across the same panel, the mean losses in decoded service over the window are 14, four, and zero packets with two, three, and four RAN records, respectively. With two segments, the low floor during the dip also constrains slots outside it. Providing a third segment recovers much of this capacity. Among the 540 compliant realizations, the additional radio record raises approvals from zero to 336/540, and the additional edge record raises them to 31/540.
+
+\begin{table}[t]
+\caption{Comparisons of the reductions in the late-packet bound after one additional record on either side.}
+\label{tab:p1_marginal}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\hline
+Starting split and final budget & $V_E>V_R$ & $V_R>V_E$ & Equal \\
+\hline
+2/2, 60 bytes & 0 & 658 & 14 \\
+3/3, 68 bytes & 25 & 188 & 459 \\
+\hline
+\end{tabular}
+\end{table}
+
+Starting from 3/3 on the same panel, four matched groups contain burst positions favoring opposite sides in the bound reduction. One group also reverses the approval decision. In Fig.~\ref{fig:p1_timing}(b), at offsets $-3$ and $+2$~ms, both realized traces have one late packet out of 22. At $-3$~ms, the extra edge and RAN records give bounds of one and three, respectively, so only the edge refinement approves. At $+2$~ms, the two refinements give bounds of four and one, so only the RAN refinement approves. The offset changes which service intervals matter to the arrival cohorts despite the unchanged realized late fraction.
+
+At 60 bytes the fixed 2/3 split and the offline union of the two splits both approve 336/540 compliant episodes. At 64 bytes the best fixed split approves 476/540, compared with 488/540 for the union. From 3/3, the higher-budget comparison reaches 506/540 for the best fixed split and 516/540 for the union. These counts quantify the room for a split selector on these grids. The observed reversals motivate studying the timing of encoded intervals as well as the number of records assigned to each domain.
+
+We also group the compliant realizations by their true margin below the $5\%$ late-fraction target. At 60 bytes, neither refinement approves any of the 44 realizations within 2.5 percentage points of the target. The union approves 336 of the 496 with larger margins. The additional approvals in this panel are concentrated among realizations with more margin. A selector before the cutover would need information available at decision time, such as the initial certificate bound and local profile features.
+\subsection{Information value on different recovery profiles}
+\label{subsec:shape_results}
+
+In the second matched panel, the two refinements exchange their ranking by bound reduction in 25 of 576 groups, including three groups with changes between compliant alignments. Among the 384 groups with at least two compliant alignments, none exhibits exclusive approvals in both directions. The edge refinement approves 1{,}342 of 2{,}452 compliant episodes and the RAN refinement approves 1{,}742. Of these, 1{,}329 are approved by both, 13 by Edge alone, and 413 by RAN alone. Thus a selector with access to both outcomes can add at most 13 approvals, or 0.53 percentage points, over the better fixed split in this panel. Neither refinement approves any of the 1{,}580 noncompliant episodes.
+
+
+
+The two-pulse recovery accounts for 348 of the RAN-only approvals. For the slow ramp, adding a RAN segment produces the same decoded floor as the baseline. In that group of profiles, eleven compliant episodes are approved by the edge refinement alone. These results connect the change in the preferred refinement to the service information already retained by the baseline.
+
+One matched group illustrates the distinction. At offsets of the burst of $-2$ and $0$~ms, both realized schedules have one late packet out of 23. At the earlier burst, the edge and RAN refinements produce bounds of two and three packets. At the later burst they give three and one. This reverses the bound ranking, while only the latter case reaches the one-packet approval threshold. The controlled example in Fig.~\ref{fig:p1_timing}(b) establishes that the approval reversal can occur. The second panel shows that this outcome is sensitive to the tested profile shapes.
+
+\subsection{Coverage under block service contracts}
+\label{subsec:block_results}
+
+
+
+At 64 bytes and 8~ms, the slot description retains 70.6\% of the available capacity over the native timeline and approves 212 of 490 compliant episodes. Block totals and blocks with a charged cap retain 94.5\% and 95.8\%, respectively, with zero approvals. At this budget, the longer blocks can retain substantial total capacity while giving little assurance about capacity within a deadline interval. The full-input reference approves 474 of the 490. The observed contract violations are 30, 37, and 52 out of 600, respectively. No method approves any of the 110 noncompliant episodes at this deadline.
+
+Increasing the byte budget allows the cap to resolve more deadline intervals. At 96 bytes and 8~ms, the charged cap increases approvals from zero with block totals to 210 with the cap, compared with 260 for the slot floor. Holding the block boundaries and calibration margin fixed and supplying the cap as extra information gives 211 approvals and the same 36 violating episodes as the totals-only description. This isolates the contribution of capacity caps to the interval floor. At 128 bytes and 8~ms, blocks with a cap approve 278 episodes, compared with 214 for the slot description, with 49 and zero contract violations, respectively. The separate calibration margins explain part of this change. The slot margin rises from three to four packets per slot between these budgets. At a common nominal risk target, the measured coverage and violation rate both matter.
+
+\begin{table}[t]
+\caption{Approvals and contract violations at an 8-ms deadline in the block service comparison.}
+\label{tab:block_risk}
+\centering\footnotesize
+\begin{tabular}{@{}r|rrrr@{}}
+\hline
+Bytes & Slot floor & Block totals & Blocks + cap & Uncharged cap \\
+\hline
+64 & 212 / 30 & 0 / 37 & 0 / 52 & 4 / 37 \\
+80 & 246 / 46 & 0 / 43 & 64 / 46 & 95 / 43 \\
+96 & 260 / 58 & 0 / 36 & 210 / 48 & 211 / 36 \\
+128 & 214 / 0 & 138 / 48 & 278 / 49 & 276 / 48 \\
+\hline
+\end{tabular}
+
+\smallskip
+\parbox{0.92\columnwidth}{Approvals are counted among 490 compliant episodes. Violations are counted among all 600 episodes. The uncharged cap retains the same block message and uses additional cap information.}
+\end{table}
+\subsection{Native LTE queue measurements}
+\label{subsec:native_lte}
+
+We instrument a separate ns-3 LTE experiment to measure where service is observed inside the radio path. The setup uses one base station, two user devices, and two edge replicas. The regular panel crosses round-robin and proportional-fair schedulers, three distances, two offered loads, two competing traffic profiles, and two repetitions. At $336$~ms the sender redirects new traffic to the destination replica. The deadline begins when a tagged packet enters the downlink radio link control (RLC) queue at the base station and ends when it is reassembled by RLC at the user device. We log queue ingress, fragments submitted to the MAC layer, receiver reassembly, transmit-buffer reports, and the transport block size of each grant. Byte tags identify the original packet across fragments. The regular configurations have matched high-load probes. Eight paired runs without the taps reproduce the sender, receiver, and grant traces of the instrumented runs.
+
+The 48 regular runs contain 5{,}664 eligible packets. A total of 1{,}835 are submitted to MAC across multiple slots, and all reassemble in a later slot than their last submission. The median time from last submission to reassembly is 3.0~ms. At the start of the arrival window, 61 packets still have bytes queued at the base station and 109 additional packets are awaiting reassembly after leaving that queue. A bound based only on transmit backlog omits this in-flight work when the endpoint is receiver reassembly. The 68-slot target grant vector changes in 24 of 48 regular and saturated pairings. Thus increasing the offered load can change the observed resources of the protected bearer.
+
+\begin{table}[t]
+\caption{Retrospective decisions using MAC grants as packet capacity at the RLC boundary.}
+\label{tab:native_mac}
+\centering\footnotesize
+\begin{tabular}{@{}rrr@{}}
+\hline
+Deadline (ms) & Compliant approved & Noncompliant approved \\
+\hline
+8 & 0/0 & 14/48 \\
+12 & 21/21 & 2/27 \\
+20 & 23/23 & 1/25 \\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:native_mac} gives a diagnostic using the realized arrivals and MAC grant sizes divided by the size of one 530-byte packet entering RLC, rounded down. Interpreting those counts as slotwise service leads to false approvals at each tested deadline. Replaying with observed reassembly counts reproduces the labels on these same traces. Reassembly counts are departures from the realized workload and by themselves do not identify available capacity when the queue runs empty or the workload changes. Shifting the grant proxy by the measured median latency and including in-flight work in the starting count still yields 12, two, and one false approvals at the three deadlines. Accounting for the recorded RLC header sizes leaves those decisions unchanged. The native experiment therefore identifies the service boundary and its measurement requirements. A queue-level service floor used before the cutover requires an additional guarantee on scheduler and completion behavior.
+
+An independent ns-3 FIFO replay with known service opportunities reproduces all 1{,}800 labels of the 600 synthetic schedules. In 6{,}337 slots, service is available but no packets arrive and the queue is empty. This shows why the observed departures are workload-dependent.
+\section{RAN--MEC Implementation and Evaluation}
+\label{sec:implementation}
+The prototype uses two ready UDP replicas, one base station, and two user terminals. The cutover changes the sender of new packets at 336~ms. The source and destination path delays are 0.4 and 0.9~ms. The protected and competing terminals share 50 downlink physical resource blocks (PRBs). HARQ and physical-layer error models remain enabled. The target's 500-byte messages have 530 bytes at RLC ingress. Distance is 120, 360, or 650~m. The competing terminal has a steady or burst workload. Initial target backlog and the base release rate vary across runs.
+
+An episode is compliant if at most 5\% of packets offered from 320 through 367~ms miss the 12-ms deadline from application release to receiver RLC reassembly. A refused or undelivered packet counts as a miss. All pairs use the same offered releases and simulator run index. We distinguish packets released before the 320-ms queue decision and those released before the 336-ms route change. We count a deadline reversal when a packet timely under the incumbent becomes late. We also report competing deliveries and competing deadlines.
+
+\subsection{Timing of the replica change}
+A loopback socket test forwards requests to two replica ports according to the same controller logic. It exercises a stale status message and the forced switch at the end of the available wait. In ns-3, we compare dispatch at 336~ms with six later times in an 8-ms window, along with decisions driven by queue bytes and estimated service. The radio configuration, releases, and allowed refusals remain fixed across these comparisons. All policies give the same application compliance decisions on 54 paired cases. Under the baseline radio configuration, 31 episodes comply by observed completion. Moving the latest fixed cutover reduces the number of late packets by four in one episode and leaves that number unchanged in the other 53. A retrospective choice among the seven tested times approves the same set of episodes. These results locate the useful action in the radio allocation under this same-bearer workload.
+
+\subsection{Granularity and the scoring boundary}
+At 25 configured PRBs, the stock round-robin implementation addresses 24 PRBs under its whole-group count~\cite{ns3:LTE}. LTE Type-0 allocation permits a smaller final group~\cite{ETSI:36213}. We apply that group consistently in the scheduler and physical endpoints of the simulation. In a dedicated 25-PRB cell, all 18 heavy-backlog episodes miss the application target under the tested admissions. A budgeted discard rule meets the target in 15 of those episodes when the clock starts at RLC ingress. This gap motivates maintaining the application clock in the shared-cell trials.
+
+In the shared cell, the spare group and bounded refusals improve compliance over stock on two paired panels. An initial radio variant that lends before the source has drained creates eight inherited deadline reversals on a 180-case panel. Waiting for all inherited deadlines removes those reversals, and the observed compliance gain disappears. A fixed timing and competitor-fit policy can recover part of the gain. On independent EPA, moving the lending start from 324 to 332~ms removes the new competing misses observed under the earlier action. On independent EVA, the 332-ms policy improves compliance from 49 to 56 of 108 episodes but makes 17 inherited packets released before the replica change miss their deadline. This is distinct from preserving the earlier 320-ms cohort. The next section compares receiver-guided timing to that fixed start and to waiting for the final inherited deadline.
+\section{Receiver-Guided Lending}
+\label{sec:retirement_results}
+\subsection{Setup}
+We evaluate the receiver rule on 162 matched episodes in each of EPA and EVA. Each panel combines three target distances, two competing profiles, three initial queue conditions, and three base release rates from three to five packets per millisecond. The propagation of the request and reply uses a separately modeled control channel. The main configurations use round-trip delays of 1 and 4~ms, split equally between the request and reply. The receiver checks outstanding deadlines every 0.25~ms. A loss condition drops the reply and retains the local expiry rule. The control messages have no resource footprint on the simulated LTE data bearer. We separately exercise the request and reply formats with UDP sockets on loopback.
+
+The controller records an inherited identifier as outstanding only if that packet was offered to the data path and its deadline has not elapsed at the request. Each request has a 16-byte header and eight bytes for each identifier and its corresponding deadline. The 16-byte reply records that the listed outcomes are settled. The loan can use up to four complete RBGs while keeping the competing bearer. It leaves a 16-byte headroom in the estimated TBS after accommodating the reported competing demand. The candidate acts only when the protected queue contains at least 2,120 bytes and the initial radio gate has been opened. The gate opens for an inherited queue of at least 10,000 bytes at 320~ms. The fixed 340-ms and 348-ms arms use the same lending policy and ceiling. The 332-ms arm retains the earlier three-group allocation to show the effect of acting before the full source cohort has retired.
+
+\input{ledger/receiver_rows}
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Application deadline compliance, total protected misses, and deadline reversals on the two native radio panels.}
+\label{tab:receiver}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{l|rrrr|rrrr}
+\hline
+& \multicolumn{4}{c|}{EPA} & \multicolumn{4}{c}{EVA}\\
+Policy & Compliant & Misses & Inherited & Competing & Compliant & Misses & Inherited & Competing\\
+\hline
+\ReceiverRows
+\hline
+\end{tabular}
+
+\smallskip
+\parbox{.93\textwidth}{Each panel contains 162 episodes. Reversal columns count packets that were timely under the radio incumbent and late under the given policy. Inherited releases precede the replica change at 336 ms.}
+\end{table*}
+
+\subsection{Deadline compliance and action time}
+\input{sections/receiver_findings}
+
+\begin{figure}[t]
+\centering
+\resizebox{0.94\columnwidth}{!}{\input{figures/receiver_timing}}
+\caption{First loan request among the episodes with the initial radio gate open.}
+\label{fig:receiver_timing}
+\end{figure}
+\input{sections/mac_comparison}
+Table~\ref{tab:receiver} compares the outcomes. The earlier 332-ms policy gives 92 compliant episodes in EPA and 80 in EVA. It creates four inherited and one competing deadline reversal in EVA. The fixed 340-ms policy ties the earlier arm in EPA. In EVA, it makes seven inherited packets miss deadlines that they meet under the incumbent. The time since one queue snapshot therefore does not determine the deadline status of all source packets.
+
+The radio incumbent gives 87 compliant episodes in EPA and 72 in EVA. The 1-ms receiver rule gives 86 and 73, respectively. In the one EPA episode that loses compliance, the incumbent misses ten of 216 packets and the receiver arm misses 19. Twelve packets released after the replica change become late and three recover. In the one EVA episode that gains compliance, the miss count falls from 28 to seven out of 216. The fixed-expiry rule and the receiver rule give the same compliance label on each matched episode. Compared with fixed expiry, the 1-ms receiver rule avoids four additional protected misses in EPA and five in EVA. We observe zero inherited and zero competing deadline reversals against the incumbent for the two feedback delays and the dropped-reply condition. The recorded data-path events match the incumbent through the first action in each comparison.
+
+Fig.~\ref{fig:receiver_timing} shows the first loan request among the 54 episodes in each panel with the initial radio gate open. In both radio settings, the medians are 345~ms at a 1-ms control round trip, 347~ms at 4~ms, and 348~ms under fixed expiry. The request precedes the last planned burst release in 11 EPA and eight EVA episodes at 1~ms. The inherited list requires 280--496 application-layer bytes in this subset, and the reply requires 16 bytes. The earlier requests therefore incur communication and can reach a subset of the burst. They leave the episode compliance decisions unchanged relative to fixed expiry in these measurements.
+\subsection{Transmitter-side comparison}
+A transmitter can act earlier by checking whether each admitted inherited packet has entered RLC and has no bytes remaining to submit to MAC. We evaluate this rule with zero and 2~ms of additional waiting after the most recent inherited submission. The rule uses locally available events but does not know whether the receiver has reassembled those packets.
+
+In a separate set of 108 EVA episodes, the incumbent gives 53 compliant episodes. Both transmitter rules and the receiver rule give the same 56 compliant episodes. Without the additional wait, the transmitter rule reduces the total protected misses from 6,888 with receiver feedback to 6,740. With 2~ms of additional waiting, it records 6,865. No inherited or competing deadline reversals are observed in this comparison. A transmitter-side observation gives an earlier action in this workload. The receiver message supplies stronger information about packets awaiting retransmission or reassembly, which is needed for Property~\ref{prop:retire}.
+\section{Discussion and Conclusion}
+\label{sec:conclusion}
+Our results connect a finite-window deadline certificate to a cutover controller that can choose an actual replica and apply a radio allocation. The cutover timing path has little effect in the evaluated same-bearer configuration. The radio intervention changes application compliance, and the receiver notification identifies when earlier packet deadlines are settled. The competitor queue estimate is useful for deciding whether to lend. The competing packet's release time, retransmissions, and delivery time remain necessary to assess its deadline.
+
+The FIFO certificate depends on valid arrival, backlog, clock, and service contracts. The LTE measurements observe grants, segmentation, and completion on a native data path. Receiver notifications are transported with explicit delay or loss in the simulator. The tests do not include a physical radio or an operational control-plane service guarantee. A deployment evaluation can use measured notification latency and class-completion measurements to establish those conditions under the operator's radio and traffic domain.
+\appendices
+\section{Workload recurrence and missed packet counts}
+\label{app:algebra}
+For a realized arrival sequence, let $A(u,v)=\sum_{i=u}^{v-1}a_i$ and let $S(u,v)=\sum_{i=u}^{v-1}s_i$. With $X_t=q_t+a_t$, unrolling~\eqref{eq:queue} gives
+\begin{align}
+X_t=\max\bigl\{q_0+A(0,t+1)-S(0,t),\nonumber\\
+\max_{0\le u\le t}\{A(u,t+1)-S(u,t)\}\bigr\}.
+\label{eq:workloadexact}
+\end{align}
+At $t=0$ this gives $q_0+a_0$, since the second term is $a_0$. To advance one slot, subtract $s_t$ from each candidate, take a maximum with zero, and add $a_{t+1}$. Each old interval then gains the new arrivals and the new preceding service. The zero candidate gives the newly possible busy start at $u=t+1$. This verifies~\eqref{eq:workloadexact} by induction.
+
+The service positions of the cohort from slot $t$ follow exactly the $q_t$ packets ahead of it. Let $m_t$ be the number of its late packets. Then
+\begin{align}
+m_t
+&=a_t-\min\{a_t,[S(t,t+D)-q_t]^+\}\nonumber\\
+&=\min\{a_t,[X_t-S(t,t+D)]^+\}.
+\label{eq:exactcohort}
+\end{align}
+If cumulative service before the deadline falls short of the older backlog, the entire cohort is late. At the other extreme, service may clear all older work and the cohort. The expression covers both cases. Arrivals behind the cohort may use service after it has finished without changing the miss count. Substituting the valid upper bounds on $a_t$ and $X_t$ and the lower bound on $S(t,t+D)$ proves~\eqref{eq:cohort}. The realized queue evaluator sums~\eqref{eq:exactcohort} over eligible slots, and the independent packet evaluator compares each service time with that packet's deadline.
+
+To obtain the aggregate certificate, define a directed edge from $u$ to $v$ on the time grid whenever $u<v$. Assign it the cost $G_j(u,v)$ from~\eqref{eq:aggregate}. Every path from zero to $T$ partitions arrivals by disjoint intervals, and the sum of its edge costs bounds the number of late packets. The minimum path cost is computed in topological order. If an interval crossing a cut makes a bound tighter, the path may use that interval directly. All adjacent-slot paths remain feasible, so the minimum cannot exceed the sum of the cohort caps. This additive graph uses no independence between arrivals or their misses.
+
+The closure step uses a graph with the same vertices and the raw interval bounds as edge costs. If $\widetilde C$ denotes its minimum path cost on every interval, then
+\begin{align}
+\widetilde C(u,v)
+=\min_{u<w\le v}\{C(u,w)+\widetilde C(w,v)\},
+\qquad \widetilde C(v,v)=0 .
+\label{eq:closure}
+\end{align}
+Taking the direct edge shows $\widetilde C\le C$. Joining two paths shows that $\widetilde C$ is subadditive across cuts. Validity follows because all its partitions upper-bound the same arrival sum. Any subadditive upper-bound matrix below $C$ is bounded from above by these minimum partition costs. This last property identifies the ordering used for comparison with the uncompressed reference. Closure is applied to all decoded arrival descriptions ahead of the cohort calculation.
+
+\section{Probability of contract violations}
+\label{app:prob}
+Let $\mathcal E$ be the event that traffic, count and backlog satisfy their bounds and that a declared clock offset gives a valid service lower bound. Proposition~\ref{prop:cert} implies
+\begin{align}
+\Pr(\mathrm{approve},\mathrm{noncompliant})
+\le \Pr(\mathcal E^{\rm c}).
+\end{align}
+With marginal failure bounds for the separate assertions, a union bound applies. Probabilities conditional on noncompliance or approval use their respective event probabilities as denominators. The probe analysis measures completions for a specific workload. The available service stipulated by $\mathcal E$ requires an independent argument.
+
+\section{Evaluation and reproduction details}
+\label{app:repro}
+The FIFO generator crosses four workload families with nominal loads of 5, 8, and 11 packets per slot and service margins of $-1$, 0, and 2 packets per slot. Development marks occur at slots 12 and 28. Evaluation draws the first mark from slots 8--16 and the second from 25--34. The lagged family shifts a scheduled service change by three to six slots. Generation starts with burst tokens and replenishes at slot boundaries. It checks a minimum scheduled count in every slot and uses its sum as the count floor. Initial backlog is zero to eight packets. Service realization stays above the floor with one shift throughout the horizon.
+
+The queue verification exhaustively checks 11{,}673 small schedules. A separate audit reconstructs 1{,}944 labels and verifies 144 serialized bounds. Native traces retain offered releases, refusals, ingress, fragments, downlink grants and both protected and competing completions. We score each fixed fresh panel from its checksum-verified traces and reproduce counts with an independent timestamp pass. Application cohort membership is based on the scheduled ingress bucket, which is set before the cutover. The deadline of every member uses its application release time, including refused packets. All primary native comparisons use the same paired configuration and release timestamps.

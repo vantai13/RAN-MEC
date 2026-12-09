@@ -1,0 +1,22 @@
+{
+  "chosen": "method-local",
+  "eligible_train_windows": 134,
+  "incumbent_windows": {
+    "B1": 127,
+    "B2": 7
+  },
+  "method-core": {
+    "candidates": 82,
+    "cells": 9,
+    "projection_cpu_s": 1368.9522445115724,
+    "projection_wall_s_3_workers_including_overhead": 528.0244371687494,
+    "train_pairs": 90
+  },
+  "method-local": {
+    "candidates": 82,
+    "cells": 18,
+    "projection_cpu_s": 2784.654880350144,
+    "projection_wall_s_3_workers_including_overhead": 1074.0811681350558,
+    "train_pairs": 180
+  }
+}

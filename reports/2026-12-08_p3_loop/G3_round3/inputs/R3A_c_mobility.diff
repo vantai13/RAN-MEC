@@ -1,0 +1,21 @@
+5c5,6
+< from math import pi, sqrt
+---
+> import os
+> from math import log, pi, sqrt
+21a23
+> COPY_FACTOR_FLOOR = 0.72
+225c227,237
+<         self.model = model = cell.migration
+---
+>         model = cell.migration
+>         # PREMISE TEST only (Claude, 09/12/2026): per-episode copy-rate factor, lognormal with mean 1 and
+>         # coefficient of variation P3_COPY_CV, deterministic in the seed. Assumption, not a sourced value.
+>         cv = float(os.environ.get("P3_COPY_CV", "0"))
+>         if cv > 0:
+>             sigma = sqrt(log(1 + cv*cv))
+>             z = np.random.default_rng([int(seed), 7919]).standard_normal()
+>             # DEVIATION 01 (02:07): floor 0.72 so that the 1500 ms trajectory covers the slowest copy (PREMISE_CARD_C.md).
+>             factor = max(COPY_FACTOR_FLOOR, float(np.exp(sigma*z - sigma*sigma/2)))
+>             model = replace(model, gb_s=model.gb_s * factor)
+>         self.model = model

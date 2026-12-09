@@ -1,0 +1,270 @@
+{
+  "episodes": 24,
+  "rescues": 0,
+  "cases": [
+    {
+      "id": 4,
+      "rate": 4,
+      "distance": 120,
+      "n": 212,
+      "actual_late": 0,
+      "optimistic_late": 0,
+      "actual_compliant": true,
+      "optimistic_compliant": true,
+      "rescue": false
+    },
+    {
+      "id": 5,
+      "rate": 4,
+      "distance": 120,
+      "n": 212,
+      "actual_late": 115,
+      "optimistic_late": 115,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 6,
+      "rate": 4,
+      "distance": 120,
+      "n": 212,
+      "actual_late": 0,
+      "optimistic_late": 0,
+      "actual_compliant": true,
+      "optimistic_compliant": true,
+      "rescue": false
+    },
+    {
+      "id": 7,
+      "rate": 4,
+      "distance": 120,
+      "n": 212,
+      "actual_late": 128,
+      "optimistic_late": 128,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 8,
+      "rate": 7,
+      "distance": 120,
+      "n": 353,
+      "actual_late": 269,
+      "optimistic_late": 269,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 9,
+      "rate": 7,
+      "distance": 120,
+      "n": 353,
+      "actual_late": 339,
+      "optimistic_late": 339,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 10,
+      "rate": 7,
+      "distance": 120,
+      "n": 353,
+      "actual_late": 269,
+      "optimistic_late": 269,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 11,
+      "rate": 7,
+      "distance": 120,
+      "n": 353,
+      "actual_late": 339,
+      "optimistic_late": 339,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 16,
+      "rate": 4,
+      "distance": 360,
+      "n": 212,
+      "actual_late": 0,
+      "optimistic_late": 0,
+      "actual_compliant": true,
+      "optimistic_compliant": true,
+      "rescue": false
+    },
+    {
+      "id": 17,
+      "rate": 4,
+      "distance": 360,
+      "n": 212,
+      "actual_late": 124,
+      "optimistic_late": 124,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 18,
+      "rate": 4,
+      "distance": 360,
+      "n": 212,
+      "actual_late": 0,
+      "optimistic_late": 0,
+      "actual_compliant": true,
+      "optimistic_compliant": true,
+      "rescue": false
+    },
+    {
+      "id": 19,
+      "rate": 4,
+      "distance": 360,
+      "n": 212,
+      "actual_late": 115,
+      "optimistic_late": 115,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 20,
+      "rate": 7,
+      "distance": 360,
+      "n": 353,
+      "actual_late": 269,
+      "optimistic_late": 269,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 21,
+      "rate": 7,
+      "distance": 360,
+      "n": 353,
+      "actual_late": 339,
+      "optimistic_late": 339,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 22,
+      "rate": 7,
+      "distance": 360,
+      "n": 353,
+      "actual_late": 269,
+      "optimistic_late": 269,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 23,
+      "rate": 7,
+      "distance": 360,
+      "n": 353,
+      "actual_late": 339,
+      "optimistic_late": 339,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 28,
+      "rate": 4,
+      "distance": 650,
+      "n": 212,
+      "actual_late": 0,
+      "optimistic_late": 0,
+      "actual_compliant": true,
+      "optimistic_compliant": true,
+      "rescue": false
+    },
+    {
+      "id": 29,
+      "rate": 4,
+      "distance": 650,
+      "n": 212,
+      "actual_late": 132,
+      "optimistic_late": 132,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 30,
+      "rate": 4,
+      "distance": 650,
+      "n": 212,
+      "actual_late": 0,
+      "optimistic_late": 0,
+      "actual_compliant": true,
+      "optimistic_compliant": true,
+      "rescue": false
+    },
+    {
+      "id": 31,
+      "rate": 4,
+      "distance": 650,
+      "n": 212,
+      "actual_late": 155,
+      "optimistic_late": 128,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 32,
+      "rate": 7,
+      "distance": 650,
+      "n": 353,
+      "actual_late": 269,
+      "optimistic_late": 269,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 33,
+      "rate": 7,
+      "distance": 650,
+      "n": 353,
+      "actual_late": 339,
+      "optimistic_late": 339,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 34,
+      "rate": 7,
+      "distance": 650,
+      "n": 353,
+      "actual_late": 269,
+      "optimistic_late": 269,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    },
+    {
+      "id": 35,
+      "rate": 7,
+      "distance": 650,
+      "n": 353,
+      "actual_late": 339,
+      "optimistic_late": 339,
+      "actual_compliant": false,
+      "optimistic_compliant": false,
+      "rescue": false
+    }
+  ]
+}

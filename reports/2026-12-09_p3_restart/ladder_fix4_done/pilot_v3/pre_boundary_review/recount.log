@@ -1,0 +1,2 @@
+{"candidate_rows": 56448, "cells": 7, "dominance": 9408, "exact_windows": 44, "main_cells": 3, "oracle_windows": 56, "pilot_branches": 28, "pilot_episodes": 14, "summary_rows": 630, "train_branches": 140, "train_choices": 63, "train_episodes": 70}
+RECOUNT PASS · projected_cpu_s=478403.466

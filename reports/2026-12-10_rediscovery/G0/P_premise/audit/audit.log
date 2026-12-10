@@ -1,0 +1,121 @@
+{
+  "domino": {
+    "T-Mobile_15MHz": {
+      "raw_checks": 58,
+      "above_owd_limit_at_first_grid": 32,
+      "median_ratio_if_owd_elevated_at_first_grid": 28.92,
+      "by_direction": {
+        "up": 30,
+        "down": 28
+      },
+      "by_session": {
+        "0422": 31,
+        "0418": 11,
+        "0417": 10,
+        "0416": 6
+      },
+      "aligned_sessions": [
+        "0416",
+        "0417",
+        "0418",
+        "0422"
+      ],
+      "owd_status_counts": {
+        "ok": 58,
+        "after_owd_end": 1
+      },
+      "candidates_with_owd_below_floor": 48,
+      "median_ratio": 24.9745,
+      "merged_trigger_kind": {
+        "down": {
+          "overuse": 14,
+          "drop": 14
+        },
+        "up": {
+          "overuse": 24,
+          "drop": 6
+        }
+      },
+      "proxy_t_app_over_30s": 28,
+      "proxy_t_app_at_most_1s": 13,
+      "drop_one_session_median_ratio": {
+        "0416": 19.420790467823416,
+        "0417": 25.700499999999998,
+        "0418": 20.035580935646827,
+        "0422": 36.53957100591716
+      }
+    },
+    "T-Mobile_100MHz": {
+      "raw_checks": 7,
+      "above_owd_limit_at_first_grid": 1,
+      "median_ratio_if_owd_elevated_at_first_grid": 333.688,
+      "by_direction": {
+        "up": 5,
+        "down": 2
+      },
+      "by_session": {
+        "0423": 7
+      },
+      "aligned_sessions": [
+        "0419",
+        "0423"
+      ],
+      "owd_status_counts": {
+        "after_owd_end": 1,
+        "ok": 7
+      },
+      "candidates_with_owd_below_floor": 7,
+      "median_ratio": 0.367,
+      "merged_trigger_kind": {
+        "down": {
+          "drop": 2
+        },
+        "up": {
+          "drop": 4,
+          "overuse": 1
+        }
+      },
+      "proxy_t_app_over_30s": 1,
+      "proxy_t_app_at_most_1s": 6,
+      "drop_one_session_median_ratio": {}
+    }
+  },
+  "shadow_arithmetic": {
+    "0.5": {
+      "fraction": 0.4895057996750671,
+      "by_direction": {
+        "down": 0.8390892694416571,
+        "up": 0.14098434082733413
+      },
+      "seconds_joined": 5822.74
+    },
+    "1.0": {
+      "fraction": 0.7140327405997865,
+      "by_direction": {
+        "down": 0.8663034440671483,
+        "up": 0.5622246252227949
+      },
+      "seconds_joined": 5822.74
+    }
+  },
+  "lithuania_proxy": {
+    "rows": 2444,
+    "sessions": 40,
+    "event_count": 90,
+    "event_sessions": 36,
+    "vmaf": {
+      "quiet_after_burst": 43,
+      "dip_and_quiet": 5,
+      "dip_and_recover": 3,
+      "recovered_later": 1,
+      "quiet_but_still_dipped_at_5_s": 2
+    },
+    "throughput": {
+      "quiet_after_burst": 43,
+      "dip_and_quiet": 2,
+      "dip_and_recover": 0,
+      "recovered_later": 0,
+      "quiet_but_still_dipped_at_5_s": 2
+    }
+  }
+}

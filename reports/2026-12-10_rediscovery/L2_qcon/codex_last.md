@@ -1,0 +1,11 @@
+Đã hoàn thành hồ sơ L2 về QCON, gồm sáu bài học, bảng giả định triển khai, đối chiếu ba nghiên cứu đo độc lập, so sánh với SMEC và rà soát trích dẫn xuôi. [Báo cáo](/home/vantai/brainstorm_idea/r2/reports/2026-12-10_rediscovery/L2_qcon/REPORT.md)
+
+1. **WebRTC trên mạng thương mại đạt 16,3 Mbps trung bình và P01 chỉ 1 FPS.** Emulation cộng băng thông hai đường từ trace lái xe đạt 23,5 Mbps và P01 51 FPS. QCON tr. 4–5, §3.1–3.2, Hình 3.
+2. **LTE còn dung lượng nhưng ít được dùng cho downlink.** Thử tĩnh trên cùng trạm LTE ghi nhận 0,1–0,4 Mbps khi bật dual connectivity, so với 22–24 Mbps ở chế độ chỉ LTE. Mục đích chính sách của từng nhà mạng vẫn là suy luận từ phép đo. QCON tr. 5, Hình 5.
+3. **Trên trace campus Verizon, QCON đạt 20,3 Mbps và P01 38 FPS**, so với 9,5 Mbps và 8 FPS của 5QI. Tính lại từ bảng cho kết quả **2,14× bitrate và 4,75× P01 FPS**. QCON tr. 11, Bảng 2.
+4. **Fast ACK giảm trễ phản hồi trung bình từ 62 xuống 6 ms.** Với QCON đầy đủ, tỷ lệ frame lỡ hạn 100 ms vẫn là 1,4%, 1,8% và 2,1% ở campus, city và highway trong microbenchmark. QCON tr. 12–13, Hình 18 và 20.
+5. **QCON điều khiển đường xuống tại PDCP và DU.** SMEC dùng BSR để nhận diện request ở MAC uplink và lập lịch CPU/GPU độc lập tại edge. QCON tr. 7–10, Hình 8–12. SMEC tr. 6–9, Hình 5–6.
+
+Đã chạy `python3 -I L2_qcon/check_evidence.py`. Kiểm tra **PASS** cho sáu phép tính, cấu trúc CSV, đường dẫn PDF và SHA-256 của kho mã. [Mã kiểm tra](/home/vantai/brainstorm_idea/r2/reports/2026-12-10_rediscovery/L2_qcon/check_evidence.py) · [Số liệu tính lại](/home/vantai/brainstorm_idea/r2/reports/2026-12-10_rediscovery/L2_qcon/NUMBERS.csv) · [Log kiểm tra](/home/vantai/brainstorm_idea/r2/reports/2026-12-10_rediscovery/L2_qcon/VERIFY.log)
+
+Chưa tái lập kết quả QCON vì chưa tìm thấy trace gốc hai đường và log FPS tương ứng. Đã xác minh hai bài trích trực tiếp là *StreamGuard* và *Media-over-Multipath-QUIC*. Tổng số bài trích vẫn chưa xác định do giới hạn lập chỉ mục và truy cập. [Nhật ký tra cứu](/home/vantai/brainstorm_idea/r2/reports/2026-12-10_rediscovery/L2_qcon/SEARCH_LOG.md) · [Danh mục nguồn](/home/vantai/brainstorm_idea/r2/reports/2026-12-10_rediscovery/L2_qcon/SOURCES.csv) · [Kho PDF và mã nguồn công khai](/home/vantai/papers/r2/rediscovery/qcon/)

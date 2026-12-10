@@ -1,0 +1,9 @@
+cell,margin_ms,events,jitter_returned,jitter_median_s,jb_raised,jb_raise_unknown,jb_returned,both_returned,jitter_paired_median_s,jb_paired_median_s,lag_p25_s,lag_median_s,lag_p75_s,paired_positive,paired_equal,paired_negative,raised_with_jitter_return,jb_censored,censored_positive_lower_bound
+T-Mobile_15MHz,20,89,82,3.5,62,0,33,30,25,10,-54.25,-9,2.75,10,0,20,56,26,26
+T-Mobile_15MHz,40,79,76,3,61,0,36,35,8,9,-17.5,-1,5,16,1,18,59,24,24
+T-Mobile_100MHz,20,24,23,1,7,0,4,4,4.5,21.5,-4,16,43.75,2,0,2,7,3,3
+T-Mobile_100MHz,40,7,6,1,3,0,2,2,3,41,20.5,38,55.5,2,0,0,3,1,1
+Private_Amarisoft,20,207,205,2,132,0,65,65,5,4,-7,-2,2,25,1,39,131,66,66
+Private_Amarisoft,40,134,133,2,77,0,42,42,2,4,-1,2,3,27,1,14,76,34,34
+Private_Mosolabs,20,12,11,1,6,0,2,2,1.5,18.5,9.5,17,24.5,2,0,0,6,4,4
+Private_Mosolabs,40,2,2,1,0,0,0,0,,,,,,0,0,0,0,0,0

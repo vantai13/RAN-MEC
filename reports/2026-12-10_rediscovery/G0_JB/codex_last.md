@@ -1,0 +1,9 @@
+**H-JB qua luật bỏ trên cả hai cell thương mại. Đề xuất bỏ H-JB ở phạm vi hiện tại sau cổng 0.**
+
+- **15 MHz và 100 MHz:** trung vị JB theo phiên lần lượt là **369,5 ms** và **412,1 ms**. E2E theo công thức khóa vượt 150 ms trong **97,19%** và **97,53%** số giây-hướng. Phần lớn số giây dùng fallback `JB + 30 ms`. [Bảng kết quả](G0_JB/results/cells.csv)
+- **JB có lúc co chậm.** Ở ngưỡng jitter 20 ms, ít nhất **36/56** đợt tại 15 MHz và **5/7** tại 100 MHz có JB hồi sau jitter, trong nhóm JB đã tăng và jitter đã hồi. Nhiều đợt chưa quan sát được thời điểm JB hồi. [Kết quả theo đợt](G0_JB/results/recovery_summary.csv)
+- **Lối thoát chưa chứng minh đủ.** Hạ deadline 25 ms làm tăng **217** và **95** frame trễ trên trace ghép. Ngay cả khi giả định JB thực giảm 100 ms, **74,40%** và **49,43%** số giây ghép OWD vẫn vượt 150 ms. Ảnh hưởng thực của API lên JB và freeze chưa được đo. [Frame trễ](G0_JB/results/escape.csv) · [Ngân sách trễ](G0_JB/results/budget.csv)
+- **Công trình gần nhất** là JitBright cho buffer phía nhận trên cloud rendering 5G và GBR-CC cho trễ playout trên uplink hội nghị 5G thương mại. Toàn văn Mustang vẫn cần tải qua trường. [JitBright §6.4](https://greenlv.github.io/files/2025_TOMM_JitBright.pdf#page=19) · [GBR-CC §5.3](https://qiangwu769.github.io/papers/sigcomm26-gbr-cc.pdf#page=11)
+- **Kiểm chứng PASS.** Giữ nguyên output cũ, chạy lại bằng `python3 -I` và khớp byte **7/7** tệp. Kiểm độc lập khớp **111/111** trung vị từ CSV gốc. Lượt kiểm cuối qua Claude CLI chưa hoàn tất do timeout rồi lỗi đăng nhập. [Mã kiểm bổ sung](G0_JB/code/audit_aggregation.py) · [Log tái lập](G0_JB/results/replay/compare.log) · [Log Claude](G0_JB/results/claude_retry.log)
+
+[Báo cáo và lệnh tái lập](G0_JB/REPORT.md) · [Danh mục nguồn](G0_JB/SOURCES.csv) · [Nhật ký tra cứu](G0_JB/SEARCH_LOG.md)

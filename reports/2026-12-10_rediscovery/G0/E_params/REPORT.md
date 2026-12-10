@@ -1,0 +1,10 @@
+# G0-E · Lối thoát cho H-AMP
+
+Doan Van Tai phụ trách. Codex hoàn tất hồ sơ dựa trên brief của Claude và cache còn lại sau phiên G0-E bị giới hạn, 10/12/2026.
+
+1. **Bitrate tĩnh vẫn là đối chứng khả dĩ.** Ở FDD 15 MHz của Domino, proxy dung lượng sau haircut 50% còn đủ mốc 2,9 Mbps DL ở 99,13% giây và 5,7 Mbps UL ở 92,96% giây có proxy. Các mốc lấy từ tốc độ gửi quan sát của video. Đây là sàng lọc, chưa đo đuôi trễ khi gửi ở bitrate mới. TDD 100 MHz có dư địa giữa target và video gửi quan sát. Miền tải khác cần số đo riêng. [Phép tính và dữ liệu](../decision_support/ESCAPE_CHECK.md)
+2. **Tune GCC có thể đổi thang hồi.** Bản upstream có additive gần estimate dung lượng, multiplicative khi chưa có estimate, cùng điều kiện ALR và pushback. Ví dụ lý tưởng trong nhánh additive tại RTT giả định 40 ms, thiếu 1 Mbps có thể cần từ 29,17 s nếu không có đường hồi khác. Sai số hiện trường còn phụ thuộc ACK, loss estimator, codec và target pushback. [Thông số và locator](PARAMS.md)
+3. **Probe hồi nhanh là đối chứng bắt buộc nếu thử controller.** Code có nhánh sau bước giảm lớn, với điều kiện 0,66, 0,85 và cửa sổ 5 s. Phần thời gian gắn cờ của trace cũ chưa cho số giây probe thực tế sẽ cứu. Cache Chrome pin có code, còn việc bật heuristic trên cuộc gọi/app thương mại chưa được xác nhận. [Mã nguồn và khác biệt proxy](../decision_support/ESCAPE_CHECK.md)
+4. **Một số cơ chế cần ít nhất hỗ trợ ở đường mạng hoặc hệ điều hành.** T-Mobile báo triển khai L4S trên site 5G trong Q3/2025. ANBR/ANBRQ có chuẩn. Tín hiệu Android là estimate hop đầu, còn NWPath của Apple có trạng thái và link quality. Chưa biết độ sẵn có của các tín hiệu đó trong phiên và đối tượng H-AMP. [Bảng nguồn](SOURCES.csv)
+
+**Kết luận G0-E.** Chưa có dữ liệu phản thực để loại bitrate tĩnh, tune GCC hoặc probe. Không lấy kết quả từ 15 MHz để suy cho mọi mạng thương mại. Phần điều kiện thiếu nằm ở tác động lên QoE và đuôi trễ sau khi áp đối chứng, cũng như tần suất dưới cùng định nghĩa ở một nguồn độc lập. [Nhật ký](SEARCH_LOG.md)

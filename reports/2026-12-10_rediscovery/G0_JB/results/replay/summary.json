@@ -1,0 +1,15 @@
+{
+  "commercial_cells": [
+    "T-Mobile_15MHz",
+    "T-Mobile_100MHz"
+  ],
+  "drop_locked_pooled": false,
+  "drop_locked_by_direction": {
+    "DL": false,
+    "UL": false
+  },
+  "frames_in_escape_per_cut": 399963,
+  "numpy": "2.5.3",
+  "pandas": "3.0.6",
+  "warmup_ms": 30000
+}

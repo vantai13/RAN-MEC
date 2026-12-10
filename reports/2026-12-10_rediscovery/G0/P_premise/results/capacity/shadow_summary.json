@@ -1,0 +1,12 @@
+{
+ "haircut_0.5": {
+  "shadow_frac_cell": 0.4895057996750671,
+  "below_frac_cell": 0.737001652143149,
+  "below_no_cap_frac": 0.005461174635996112
+ },
+ "haircut_1.0": {
+  "shadow_frac_cell": 0.7140327405997865,
+  "below_frac_cell": 0.737001652143149,
+  "below_no_cap_frac": 0.005461174635996112
+ }
+}

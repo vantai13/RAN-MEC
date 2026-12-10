@@ -1,0 +1,13 @@
+Đã hoàn thành [PARAMS_P1.md](/home/vantai/brainstorm_idea/r2/reports/2026-12-10_gate0/P1_app/PARAMS_P1.md) với **4 bảng, 38 dòng tham số**. Mỗi dòng ghi rõ phạm vi đo, điều kiện, locator, trích dẫn ngắn và mức đọc.
+
+- **Delay budget.** iDriving, nguồn [15] của EdgeWarp, đo độ trễ mạng trung bình **9 ms**, P99 **17 ms** trên pipeline LiDAR → edge → xe. Hai nguồn EdgeWarp dẫn cho ngưỡng multiplayer dưới 17 ms bàn về VR. TR 38.838 xác định **10 ms cho VR/AR** và **15 ms cho cloud gaming** là PDB downlink từ gNB đến UE. [iDriving](https://arxiv.org/html/2207.08930v1) · [EdgeWarp](https://arxiv.org/pdf/2412.10927v1) · [TR 38.838](https://www.3gpp.org/ftp/Specs/archive/38_series/38.838/38838-h00.zip)
+- **Mạng và compute.** Ở testbed cảng 5G SA, eMBB ping có P50/P95 **14,4/20,9 ms** khi tắt tải nền và **23,8/37,6 ms** khi bật. Tính lại log SMEC Dallas cho thấy P95 inference tăng từ **15,730 lên 43,610 ms/frame** giữa baseline và mức CUDA stress 60%, với **7.196 frame mỗi mức**. [Đo 5G SA tại cảng](https://doi.org/10.1109/EuCNC/6GSummit60053.2024.10597090) · [SMEC](https://www.usenix.org/system/files/nsdi26-zhang-xiao.pdf)
+- **Migration.** Với CarMap **2,3 MB** và **4,1% dynamic state**, EdgeWarp giảm mean blocking từ **82,4 xuống 6,8 ms**. Với YOLOv8 **124 MB** trong ReSync, link tốt cho tổng migration khoảng **5 s**, còn downtime trung bình là **378 ms**. Hai số đo có mốc bắt đầu và kết thúc riêng. [EdgeWarp](https://arxiv.org/pdf/2412.10927v1) · [ReSync](https://doi.org/10.1109/TMC.2026.3716750)
+
+**Ba tham số còn bất định nhất**
+
+1. Khoản **20 ms** EdgeWarp gán cho mạng CarMap là one-way hay RTT. Nguồn [15] không xác nhận cách phân bổ đó.
+2. Tính áp dụng của ngưỡng **<17 ms** như SLO chung cho multiplayer gaming.
+3. **Dirty bytes/s theo phiên XR split rendering** trong vận hành thực tế. Các nguồn đo dynamic-state share, dirty-page metric hoặc checkpoint delta theo các định nghĩa khác nhau.
+
+**Kiểm chứng và truy cập.** Đã chạy `pdftotext`, `pdftoppm`, `pdfinfo` và `python -` để đối chiếu bảng nguồn, kiểm 15 PDF tải về và tính lại bốn cặp P50/P95 SMEC. Kiểm tra cuối đạt. ReSync và CSM chưa tìm được PDF công khai, nhưng đã đối chiếu toàn văn từ hai bản IEEE được cấp phép có sẵn trong thư viện. Lệnh và kết quả kiểm nằm trong [SEARCH_LOG.md](/home/vantai/brainstorm_idea/r2/reports/2026-12-10_gate0/P1_app/SEARCH_LOG.md), tình trạng truy cập nằm trong [PAYWALLED.md](/home/vantai/brainstorm_idea/r2/reports/2026-12-10_gate0/P1_app/PAYWALLED.md), và tài liệu tải về nằm trong [thư mục PDF](/home/vantai/papers/r2/gate0/P1_app). Đây là lượt tra cứu và kiểm chứng nguồn, không có simulation hoặc CSV/JSON mới.

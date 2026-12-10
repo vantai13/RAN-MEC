@@ -7,7 +7,7 @@ cd "$repo"
 src=$HOME/brainstorm_idea/r2/reports
 folders="INDEX.md 2026-12-07_R2_combination_RQs.md 2026-12-07_single_rq 2026-12-07_6g_edge_extensions"
 folders="$folders $(cd "$src" && ls -d 2026-12-07_huong3_* 2026-12-08_huong3_*)"
-folders="$folders 2026-12-08_ranmec_lever 2026-12-08_p3_math 2026-12-08_p3_loop 2026-12-09_p3_restart 2026-12-09_sys_rules"
+folders="$folders 2026-12-08_ranmec_lever 2026-12-08_p3_math 2026-12-08_p3_loop 2026-12-09_p3_restart 2026-12-09_sys_rules 2026-12-10_problem_review 2026-12-10_gate0"
 mkdir -p reports paper_v07
 tmp=$(mktemp -d)
 for r in code data; do sed "s#EXCLUDE_RULES#$repo/tools/exclude.rules#" "$repo/tools/$r.rules" > "$tmp/$r.rules"; done

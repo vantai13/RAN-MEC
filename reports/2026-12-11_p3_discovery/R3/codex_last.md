@@ -1,0 +1,6 @@
+Đã hoàn thành [REVIEW.md](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_discovery/R3/REVIEW.md) và tái lập các quyết định M-common ở cả bốn regime yêu cầu.
+
+- **Kiểm chứng:** `sha256sum -c` khớp 2.364 mục. Sau khi sửa lỗi thư mục kiểm hash và lỗi `forkserver`, bản mô phỏng biên dịch bằng `g++` chạy 9,22 giây với 4 worker. [Log mô phỏng](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_discovery/R3/transient.log)
+- **Holdout 4/16/64 giây:** S0331 giữ regret **17,43 → 17,26 → 17,27 frame/s**. S0798 giảm **5,10 → 2,02 → 0,51 frame/s**, với frame đúng hạn cuối ở giây 18. Hai lựa chọn của M-common đều đạt 0 frame đúng hạn/s. [CSV](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_discovery/R3/transient.csv)
+- **Tính lại bằng `python3 -B audit.py`:** 8/9 giá trị khớp từ `arms.csv`. H1 cần dữ liệu probe riêng và khớp **+4,037 pp**. R² là **0,9075** toàn Sobol và **0,9284** trên 143 regime dưới tải, đều là AR. [Số liệu JSON](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_discovery/R3/audit.json)
+- **Kết luận:** Giữ Q1 và E2 như hiện tượng trong mô phỏng. S1 chủ yếu là transient. Bão hòa XR và lưới GPU phản ánh dải benchmark. Các kết quả này chưa được xác nhận ngoài mô phỏng.

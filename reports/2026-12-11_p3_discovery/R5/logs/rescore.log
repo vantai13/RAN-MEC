@@ -1,0 +1,5 @@
+PASS 6 cross-checks: exact seeds, fields, arms and session arrays; SHA digests match.
+PASS 5 pilot checkpoints: 20 original seeds and frame counts reused per cell.
+PASS 288 unique IDs, 147 feasible primaries, 588 unique arm rows
+PASS max nominal load deviation 2.22044604925e-16, 8 XR denominators
+Maxima AR110/AR094, gaming null [35, 35]

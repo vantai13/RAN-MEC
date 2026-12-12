@@ -1,0 +1,9 @@
+Đã hoàn tất rà soát độc lập R10. **13/15 định danh khớp nguồn chính thức. Trong 10 claim K2, 8 khớp PDF, RemoteUAV sai locator và Yeregui sai mô tả điều kiện thí nghiệm.** Cả sáu claim số trong báo cáo K2 khớp với phạm vi đo gốc.
+
+- **GBR-CC** giảm thời gian freeze hơn **40%** so với WebRTC legacy khi đi bộ và giảm playout latency **35%** trên 5G TDD. Phép thử tổng hợp cả phiên, nên chưa định lượng được tỷ lệ frame quá deadline được cứu quanh từng handover. [GBR-CC, §5.3 và Hình 14](https://qiangwu769.github.io/papers/sigcomm26-gbr-cc.pdf)
+- **Ô trống K2 vẫn giữ trong các nguồn đã kiểm.** Trong 16 mục đối chiếu gần nhất, 14 thiếu ít nhất một điều kiện và 2 thiếu bằng chứng đủ để xác minh phép đo đồng thời late frame UL, handover, hàng đợi GPU đích và nhiều UE trên mạng thương mại.
+- **Hai bộ dữ liệu phù hợp nhất** là **CellReplay** để phát lại service theo tải và **5G-MeMU** để đối chiếu throughput UL dưới tải cao. Phần rà G3 xác nhận CICV5G đo RTT, Real-Time Uplink phát hành CSV theo giây và ULR-MC5G yêu cầu đăng nhập để tải. [CellReplay](https://www.usenix.org/conference/nsdi25/presentation/sentosa), [5G-MeMU](https://github.com/NUWiNS/sigcomm-5gmemu-5g-mmWave-uplink-data)
+
+`verify.py --check`, 3/3 test và các manifest SHA-256 đều đạt. Các lệnh được bấm giờ dùng **15,09 CPU-s**, tổng **143,10 s wall**. PDF SAGE và Handling Data Handoff trả `HTTP 403`. Berlin DataPort trả `curl: (28) Failed to connect to ieee-dataport.org port 443 after 11230 ms: Connection timed out`, nên dung lượng và quyền tải raw ẩn danh vẫn chưa xác minh được.
+
+[Review đầy đủ](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_transient/R10/REVIEW.md) · [Nhật ký tìm](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_transient/R10/SEARCH_LOG.md) · [49 hồ sơ nguồn](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_transient/R10/sources.csv) · [Log và thời gian](/home/vantai/papers/r2/p3tr/R10/raw/timing.tsv)

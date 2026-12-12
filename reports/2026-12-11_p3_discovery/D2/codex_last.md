@@ -1,0 +1,13 @@
+Đã hoàn thành D2 trên **19 phiên Domino, 4 cell, 38 hướng-phiên** và **12 trace-hướng CellReplay**. Kết quả gồm 147 panel ở 10 ms, 100 ms và 1 s, cùng 16.547 đợt suy giảm QoS theo từng metric. [Báo cáo D2](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_discovery/D2/REPORT.md) · [PHENOMENA.csv](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_discovery/D2/PHENOMENA.csv)
+
+### Kết quả chính
+
+- **Cùng WebRTC, GCP và nhóm video 15 phút**, DL của FDD 15 MHz có OWD trung bình **39,83 ms**, so với **12,39 ms** ở TDD 100 MHz. Chênh **27,45 ms**, CI 95% **[15,20 đến 38,34]**, 5 phiên mỗi cell. FPS giải mã gần nhau, **27,52 so với 28,02 FPS**. [Đối chứng cell](/home/vantai/papers/r2/p3disc/D2/raw/summary/control_cells.csv)
+- **GCC ở FDD có đợt giảm kéo dài.** DL có **44/283 đợt** dài hơn 30 s và UL có **49/474**. TDD tương ứng **0/130** và **4/444**. Phép sàng theo cửa sổ RAN để lại **11,18%** đợt chưa giải thích trên FDD và **24,10%** trên TDD trong số đợt đủ dữ liệu để chấm. [Đợt ứng dụng](/home/vantai/papers/r2/p3disc/D2/raw/summary/episodes_app.csv) · [Quy nguyên nhân](/home/vantai/papers/r2/p3disc/D2/raw/summary/attribution_by_cell.csv)
+- **Ở vùng hiệu ứng nhỏ**, OWD của TDD DL chỉ đổi **−0,44 ms** giữa quartile tải PRB khác cao nhất và thấp nhất, CI **[−3,27 đến +1,94] ms**, trong biên ±5 ms. Trên cùng trace CellReplay Verizon crowded UL, ACF qua ngưỡng 1/e ở **10 ms, 26,5 s và 47 s** khi dùng ba độ rộng ô. [Bản đồ regime](/home/vantai/papers/r2/p3disc/D2/raw/summary/regime_maps.csv) · [ACF CellReplay](/home/vantai/papers/r2/p3disc/D2/raw/summary/cellreplay_acf.csv)
+
+### Kiểm chứng và giới hạn
+
+Đã chạy `python3 -I ingest.py`, `analyze.py`, `test_d2.py`, `verify.py` và `sha256sum -c`. **8/8 test, 20/20 hàng đối chiếu và 362/362 checksum đạt.** Tái lập đúng **58 đợt trong 4 phiên FDD** và **7 đợt trong 1 phiên TDD** của G0. Tổng các bước có đo thời gian là **2.311,06 CPU-s**, gồm **324,85 CPU-s trên GCP**. Lượt thử lại capture chồng lên lượt chính, làm số worker lên 7 trong khoảng 17 giây. Mã đã bổ sung khóa để ngăn lặp lại. [Lệnh chạy và mã](/home/vantai/papers/r2/p3disc/D2/RUN.md) · [Log kiểm cuối](/home/vantai/papers/r2/p3disc/D2/raw/final_verify.log) · [SHA256SUMS](/home/vantai/papers/r2/p3disc/D2/raw/SHA256SUMS)
+
+Ba hướng DL có OWD âm do clock giữa các tap chưa được hiệu chuẩn tuyệt đối. Phép đo tiếp theo là ghi **BSR hoặc queue backlog cùng clock với grant, HARQ và QoS** trên một cặp phiên cùng nội dung. Phép đo này giúp phân biệt thiếu phục vụ vô tuyến với việc ứng dụng đã giảm tải gửi. [Cấu hình phân tích](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_discovery/D2/CHOICES.md) · [Dữ liệu kết quả](/home/vantai/papers/r2/p3disc/D2/raw/summary)

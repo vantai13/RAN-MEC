@@ -1,0 +1,16 @@
+server,id,bytes_equal,session_arrays_equal,max_difference_ms,fields
+colab,S0087,1,1,0.0,
+colab,S0331,1,1,0.0,
+colab,S0798,1,1,0.0,
+kaggle1,S0087,0,1,7.105427357601002e-15,.arms[0].completed_mean .arms[2].completed_mean .arms[3].completed_mean
+kaggle1,S0331,0,1,1.8189894035458565e-12,.arms[3].completed_mean
+kaggle1,S0798,0,1,2.2737367544323206e-13,.arms[0].completed_mean .arms[2].completed_mean
+kaggle2,S0087,0,1,7.105427357601002e-15,.arms[0].completed_mean .arms[2].completed_mean .arms[3].completed_mean
+kaggle2,S0331,0,1,1.8189894035458565e-12,.arms[3].completed_mean
+kaggle2,S0798,0,1,2.2737367544323206e-13,.arms[0].completed_mean .arms[2].completed_mean
+kaggle3,S0087,0,1,7.105427357601002e-15,.arms[0].completed_mean .arms[2].completed_mean .arms[3].completed_mean
+kaggle3,S0331,0,1,1.8189894035458565e-12,.arms[3].completed_mean
+kaggle3,S0798,0,1,2.2737367544323206e-13,.arms[0].completed_mean .arms[2].completed_mean
+kaggle4,S0087,0,1,7.105427357601002e-15,.arms[0].completed_mean .arms[2].completed_mean .arms[3].completed_mean
+kaggle4,S0331,0,1,1.8189894035458565e-12,.arms[3].completed_mean
+kaggle4,S0798,0,1,2.2737367544323206e-13,.arms[0].completed_mean .arms[2].completed_mean

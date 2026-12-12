@@ -1,0 +1,42 @@
+gcp unique checkpoints 1404 first sweep/cross ('2026-12-11T09:29:11.369+07:00', 'S0229', 64) ('2026-12-11T09:28:55.408+07:00', 'S0087', 64)
+colab unique checkpoints 584 first sweep/cross ('2026-12-11T09:41:44.185+07:00', 'S0341', 64) ('2026-12-11T09:41:35.422+07:00', 'S0087', 64)
+kaggle1 unique checkpoints 60 first sweep/cross ('2026-12-11T09:44:54.409+07:00', 'S0732', 64) ('2026-12-11T09:44:23.151+07:00', 'S0087', 64)
+kaggle2 unique checkpoints 60 first sweep/cross ('2026-12-11T09:45:09.201+07:00', 'S0557', 64) ('2026-12-11T09:44:32.620+07:00', 'S0087', 64)
+kaggle3 unique checkpoints 60 first sweep/cross ('2026-12-11T09:44:58.501+07:00', 'S0085', 64) ('2026-12-11T09:44:40.342+07:00', 'S0087', 64)
+kaggle4 unique checkpoints 60 first sweep/cross ('2026-12-11T09:45:06.118+07:00', 'S0208', 64) ('2026-12-11T09:44:30.375+07:00', 'S0087', 64)
+pilot first timing 2026-12-11T09:27:23.196+07:00 S0617
+first sweep outcome ('2026-12-11T09:29:11.369+07:00', 'S0229', 64)
+first cross outcome ('2026-12-11T09:28:55.408+07:00', 'S0087', 64)
+kaggle1 kernel version 3 original archive checkpoints match 60
+kaggle2 kernel version 2 original archive checkpoints match 60
+kaggle3 kernel version 2 original archive checkpoints match 60
+kaggle4 kernel version 2 original archive checkpoints match 60
+cross: byte equal 3 of 15 max difference ms 1.8189894035458565e-12
+unique arms 4/16/64: 4420 4420 4420
+length 4 miss near offered % 89.41781807188389 MAE pp 8.1605638097149 R2 and empty bins (0.907485036105806, 3) precision regimes and arms 977 4224
+length 16 miss near offered % 89.86778321574762 MAE pp 7.720020800089492 R2 and empty bins (0.9070874910128112, 3) precision regimes and arms 141 1400
+length 64 miss near offered % 90.1293634360465 MAE pp 7.4709853573170015 R2 and empty bins (0.9063266013742144, 3) precision regimes and arms 146 1335
+classification disagreements 0 []
+change_counts disagreements 0 []
+(4, 16, 'error_pp') point [0, 29, 0, 7, 86, 983, 0] CI [0, 9, 0, 0, 57, 74, 965] {'unresolved': 954, 'point_stable_ci_unresolved': 909, 'point_stable_ci_unresolved_crosses_equivalence': np.int64(909), 'ci_stable_with_imprecise_arm': 58, 'ci_stable_with_degenerate_delta': np.int64(0), 'unchanged': 74, 'changed': 77}
+(4, 16, 'quality_regret_share_pp') point [1, 13, 1, 46, 7, 1037, 0] CI [0, 6, 1, 26, 2, 977, 93] {'unchanged': 977, 'point_stable_ci_unresolved': 61, 'point_stable_ci_unresolved_crosses_equivalence': np.int64(61), 'ci_stable_with_imprecise_arm': 885, 'ci_stable_with_degenerate_delta': np.int64(896), 'unresolved': 91, 'changed': 37}
+(4, 16, 'site_regret_share_pp') point [0, 7, 2, 0, 3, 1093, 0] CI [0, 5, 0, 0, 3, 1092, 5] {'unchanged': 1092, 'point_stable_ci_unresolved': 2, 'point_stable_ci_unresolved_crosses_equivalence': np.int64(2), 'ci_stable_with_imprecise_arm': 960, 'ci_stable_with_degenerate_delta': np.int64(983), 'changed': 9, 'unresolved': 4}
+(4, 64, 'error_pp') point [0, 49, 0, 5, 64, 987, 0] CI [0, 33, 0, 1, 44, 45, 982] {'unresolved': 971, 'point_stable_ci_unresolved': 942, 'point_stable_ci_unresolved_crosses_equivalence': np.int64(942), 'ci_stable_with_imprecise_arm': 37, 'ci_stable_with_degenerate_delta': np.int64(0), 'changed': 89, 'unchanged': 45}
+(4, 64, 'quality_regret_share_pp') point [5, 26, 2, 46, 7, 1019, 0] CI [2, 19, 1, 34, 3, 976, 70] {'unchanged': 976, 'point_stable_ci_unresolved': 43, 'point_stable_ci_unresolved_crosses_equivalence': np.int64(43), 'ci_stable_with_imprecise_arm': 886, 'ci_stable_with_degenerate_delta': np.int64(896), 'unresolved': 64, 'changed': 65}
+(4, 64, 'site_regret_share_pp') point [1, 9, 0, 0, 0, 1095, 0] CI [0, 8, 0, 0, 0, 1093, 4] {'unchanged': 1093, 'point_stable_ci_unresolved': 2, 'point_stable_ci_unresolved_crosses_equivalence': np.int64(2), 'ci_stable_with_imprecise_arm': 960, 'ci_stable_with_degenerate_delta': np.int64(988), 'changed': 9, 'unresolved': 3}
+(16, 64, 'error_pp') point [0, 20, 0, 6, 57, 1022, 0] CI [0, 8, 0, 0, 23, 69, 1005] {'unresolved': 999, 'point_stable_ci_unresolved': 953, 'point_stable_ci_unresolved_crosses_equivalence': np.int64(953), 'ci_stable_with_imprecise_arm': 46, 'ci_stable_with_degenerate_delta': np.int64(0), 'unchanged': 69, 'changed': 37}
+(16, 64, 'quality_regret_share_pp') point [1, 13, 4, 34, 12, 1041, 0] CI [1, 4, 0, 18, 3, 995, 84] {'unchanged': 995, 'point_stable_ci_unresolved': 46, 'point_stable_ci_unresolved_crosses_equivalence': np.int64(46), 'ci_stable_with_imprecise_arm': 903, 'ci_stable_with_degenerate_delta': np.int64(910), 'unresolved': 81, 'changed': 29}
+(16, 64, 'site_regret_share_pp') point [0, 5, 0, 0, 0, 1100, 0] CI [0, 2, 0, 0, 0, 1099, 4] {'unchanged': 1099, 'point_stable_ci_unresolved': 3, 'point_stable_ci_unresolved_crosses_equivalence': np.int64(3), 'ci_stable_with_imprecise_arm': 989, 'ci_stable_with_degenerate_delta': np.int64(997), 'unresolved': 3, 'changed': 3}
+S0331 4 0.0 0.0 0.0 17.22734375 17.11130859375 17.35158203125 -57.424479166666664 -57.83860677083334 -57.0376953125
+S0599 4 0.0 0.0 0.0 0.0 0.0 0.0 6.589843750000001 5.36845703125 7.962955729166667
+S0798 4 5.286328125 4.619296875 5.859960937500001 0.0 0.0 0.0 2.7955729166666665 2.4680989583333335 3.1108235677083336
+S0959 4 0.0 0.0 0.0 0.0 0.0 0.0 3.15625 2.0738606770833337 4.47412109375
+S0331 16 0.0 0.0 0.0 17.187109375 17.064042968749998 17.3234765625 -57.29036458333333 -57.74492187500001 -56.88014322916666
+S0599 16 0.0 0.0 0.0 0.0 0.0 0.0 2.56640625 1.1588216145833334 4.107584635416665
+S0798 16 1.784375 1.3324023437500003 2.2489160156250003 0.0 0.0 0.0 0.9375 0.7088541666666668 1.17978515625
+S0959 16 0.0 0.0 0.0 0.0 0.0 0.35801757812499996 0.25130208333333337 -1.1933919270833333 1.6822916666666665
+S0331 64 0.0 0.0 0.0 17.1515625 16.967939453125002 17.31251953125 -57.17187500000001 -57.7083984375 -56.559798177083344
+S0599 64 0.0 0.0 0.0 0.85 0.3228613281250002 1.3585253906249999 -2.8333333333333335 -4.5284179687499995 -1.076204427083334
+S0798 64 0.56484375 0.35071289062500005 0.828623046875 0.0 0.0 0.0 0.2877604166666667 0.16990559895833335 0.41671549479166664
+S0959 64 0.0 0.0 0.0 1.637890625 1.074550781250001 2.1839941406250003 -5.459635416666667 -7.279980468750002 -3.5818359375000037
+wall=37.04s cpu_user=31.85s cpu_sys=5.18s exit=0

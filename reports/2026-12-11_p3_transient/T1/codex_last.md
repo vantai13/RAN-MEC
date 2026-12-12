@@ -1,0 +1,9 @@
+**T1 đã hoàn tất. V1 FAIL và lane đã dừng theo brief.** Thư viện replay đã triển khai FIFO theo trace, CellReplay, packetization theo MTU, các hook theo frame và hàng đợi GPU dùng mẫu SMEC.
+
+- **V1 Domino** chấm 18 phiên. Trong tập held-out, **1/9 phiên và 0/3 cell** đạt ngưỡng. Có **1.187.233/4.050.341** cặp chưa hoàn tất replay khi hết log. Trong **7.083/15.549** cửa sổ 1 giây, số byte video đã đến tap nhận vượt tổng TBS ghi cho UE. Đây là thiếu hụt đầu vào mà một offset hằng không thể bù. Chưa tách được phần do capture, RNTI, clock và cách log biểu diễn grant. [Số liệu theo phiên](/home/vantai/papers/r2/p3tr/T1/raw/domino/sessions.csv)
+- **V2 CellReplay** khớp **7.435.189/7.435.189** packet probe trên **12/12 trace-hướng**, sai lệch tối đa **0 µs**. Đã đọc lại số so sánh ở Hình 10. Bộ công khai thiếu dữ liệu để chạy lại từng trial live. [Kết quả V2](/home/vantai/papers/r2/p3tr/T1/raw/cellreplay/checks.json)
+- **V3 PASS 13/13 test.** Ca giải tích cho đúng **8 ms**. Phép tính lại bằng công thức FIFO độc lập khớp thời điểm hoàn tất của **8.453.511 packet** và xác nhận gate V1. [Log V3](/home/vantai/papers/r2/p3tr/T1/raw/v3.log) · [Log tính lại V1](/home/vantai/papers/r2/p3tr/T1/raw/v1_rescore.log)
+
+Các lệnh chạy chính dùng `python3 -B -I`. V1 dùng **203,54 CPU-s / 86,60 s wall**, V2 **114,76 / 114,82 s**, V3 **0,10 / 0,11 s**. Các lượt thử gặp `no main UL video SSRC`, `exit 143` và `ValueError: missing colored curve pixels for Verizon live`. Đã xử lý cả ba và giữ log gốc. Đã kiểm checksum đầu ra và **126** tệp đầu vào Domino.
+
+[Báo cáo đầy đủ](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_transient/T1/REPORT.md) · [Cấu hình khóa](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_transient/T1/CHOICES.md) · [Mã replay](/home/vantai/papers/r2/p3tr/T1/replay/) · [Lệnh tái lập](/home/vantai/papers/r2/p3tr/T1/RUN.md) · [SHA256SUMS](/home/vantai/papers/r2/p3tr/T1/SHA256SUMS)

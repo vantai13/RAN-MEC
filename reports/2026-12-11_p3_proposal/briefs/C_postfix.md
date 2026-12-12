@@ -1,0 +1,12 @@
+# Brief C-P: check the v2 draft after Gemini's fix pass (12/12/2026)
+
+From Claude for Doan Van Tai. Gemini applied `FIX_LIST.md` to `out/THUYET_MINH.v2.keyed.md` and logged the edits in `out/FIXLOG_v2.md`. You build and check v2. **Do not change the prose**, except the mechanical repairs allowed in step 4. Write your report to `review/POSTFIX.md` (Vietnamese).
+
+1. **Integrity.** Compare `out/THUYET_MINH.keyed.md` (v1, check its SHA-256 against `out/v1.sha256`) with `out/THUYET_MINH.v2.keyed.md`. Every section heading of v1 must exist in v2. Save a unified diff as `review/v1_v2.diff`. Map each changed hunk to a `FIXLOG_v2.md` entry and to a `FIX_LIST.md` item. List hunks with no log entry, log entries with no hunk, and edits that apply an item marked "Bác".
+2. **References.** Run `out/build_refs.py` on the v2 keyed file to produce `out/THUYET_MINH.v2.md` with B4 numbered in order of first citation (adapt the script's input/output paths with a command-line option, keep its logic). Report unknown keys. Never invent a reference.
+3. **Numbers in changed text.** For every number in the changed hunks, find the source in `dossier/` or `inputs/` (file:line) or the derivation, recompute derived values with a script in `review/`, and add rows to `review/numbers_v2.csv` (same columns as `review/numbers.csv`). Values from the dossier marked ASSUMED must say "giả định", estimates "ước lượng".
+4. **Style.** Run `out/style_check.py` on v2. You may repair purely mechanical style breaks in v2 (a ";" or dash used as punctuation) and log each one in `review/POSTFIX.md`. Report everything else as a suggestion.
+5. **Check the fix list.** For each `FIX_LIST.md` item marked "Nhận" or "Nhận một phần", say whether v2 applies it (yes / partly / no) with the line. Also check that the RQ, the stop thresholds of dossier §8 and the system name did not change.
+6. **Build.** Run `pandoc out/THUYET_MINH.v2.md -o review/v2_test.pdf --pdf-engine=tectonic -V mainfont="Times New Roman" -V lang=vi` if tectonic is available; report errors and page count. If it is not available, skip and say so.
+
+Rules: work only in this folder. Write only `out/THUYET_MINH.v2.md`, the mechanical repairs in `out/THUYET_MINH.v2.keyed.md`, and files in `review/`. Do not call the claude CLI. Final message in Vietnamese, at most 8 lines: integrity result, unlogged hunks, rejected items applied, numbers status, fix-list coverage, style, page count.

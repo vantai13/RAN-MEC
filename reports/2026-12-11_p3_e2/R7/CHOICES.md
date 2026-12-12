@@ -1,0 +1,7 @@
+# R7 · Quy ước rà soát độc lập
+
+Người phụ trách **Doan Van Tai**. Rà soát có hỗ trợ Codex, 11/12/2026, theo brief R7 và COMMON. Câu hỏi làm việc của giai đoạn E2 lấy từ PROBLEM_CARD v0 (UNCONFIRMED). R7 kiểm bản đã lưu, chỉ dùng laptop, không chạy mô phỏng.
+
+- X2: đọc trực tiếp CSV và checkpoint phát hành của D3/D3b/D3c. Giữ mọi regime; D3c giữ riêng các ID không có outcome theo quy tắc thiết kế gốc. Ghép arm theo session gốc, so tally, mẫu số, nhãn và kết quả theo từng panel. Dùng điều kiện, quy tắc hòa, ngưỡng và bootstrap đã khóa của X2 cho phép tái lập. CI miss conservative dùng quy tắc guard của discovery như X2. So ở độ chính xác công bố; ghi mọi chênh lệch, kể cả chênh do locator hoặc giả định.
+- K1: so tất cả nguồn nêu trong từng dòng M1/M2/M3 của bảng A và ba ứng viên lấy mẫu không hoàn lại từ R1/R2/R3/R4/G (thứ tự bảng). Kiểm thêm bằng chứng quyết định nhãn của cả tám ứng viên. Nguồn chỉ nêu qua abstract/index hoặc artifact được ghi đúng mức đọc. Dùng NOT FOUND khi không có PDF/không tìm thấy chứng cứ tại nguồn có sẵn, WRONG LOCATOR khi nội dung có thật ở chỗ khác, WRONG CLAIM khi nội dung ở locator không hỗ trợ mô tả đã nêu, VERIFIED khi đúng trong phạm vi đã ghi.
+- Mẫu ID đối chiếu chính thức lấy năm dòng không hoàn lại từ các mục có DOI hoặc arXiv ID trong sources.csv theo thứ tự tệp. Dùng hai RNG độc lập `random.Random(917023)`, một cho mẫu ứng viên, một cho mẫu ID. Không đổi mẫu sau khi xem kết quả. Chiếu query/count vào dữ liệu hit lưu gốc, phân biệt có record và có thể xác thực độc lập.

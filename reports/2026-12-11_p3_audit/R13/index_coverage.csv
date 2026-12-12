@@ -1,0 +1,29 @@
+index_line,date,stage,a1_ids,disposition
+5,07/12/2026,Tìm 3 RQ ghép chủ đề,SK01,Sàng RQ tiền Paper 3.
+6,07/12/2026,Đề xuất một RQ về kiểm SLO khi chuyển đường,SK01,Đề xuất RQ tiền Paper 3.
+7,07/12/2026,Mở rộng RQ chuyển đường sang NDT 6G và edge computing,SK01,Mở rộng các đề xuất ban đầu.
+8,07/12/2026,Tác giả chọn đào sâu hướng 3,SK02,Kế hoạch hướng 3.
+9,07/12/2026,Sàng prior cho hướng 3,SK02,Survey prior hướng 3.
+10,07/12/2026,Thuyết minh và pilot của hướng 3,F01,Feasibility pilot.
+11,07/12/2026,Mở rộng hướng 3 thành long paper,"F02,SK04",Long paper có pilot và bản viết.
+12,07/12/2026,Đánh giá mức phục vụ RAN qua LTE và ba panel độc lập,"F03,F04",RAN validation.
+13,08/12/2026,SYS4 · Utility của receiver feedback trong Paper 3,"F31,F32","SYS4, expiry/receiver."
+14,08/12/2026,SYS5 · Cơ hội chọn mốc cutover bắt buộc,"F33,F34","SYS5, cutover."
+15,08/12/2026,Đọc sâu Paper 3 RAN-MEC,SK05,Deep read và review dữ liệu đã có.
+16,08/12/2026,"Vòng 1 tìm đòn bẩy RAN-MEC sau Paper 3 (A SMEC, B dữ liệu, C độ lớn, G1–G3, kiểm Paper 3)","L01,L02,L03,L04,L05,L06,SK05,SK06","SMEC A, R2, phần catalog và audit."
+17,08/12/2026,"Vòng P3-math phần 1, dựng lại Paper 3 bằng mô hình toán mức slot (M1–M3, Gemini phản biện)","M01,M02,M03,M04,M05,M06,M07,M08,M16,M17,M18,M19,M20,SK07","P3-math E1/E2, M4/M5 có số riêng; M2/M3 và review dùng nguồn/trace đã nhập."
+18,08/12/2026,"Vòng P3-math phần 2, screening E3 trên NR/XR bằng mô hình toán (M6–M10, năm review, rescore RS-M10)","M09,M10,M11,M12,M13,M14,M15,SK07","P3-math M6–M10, rescore cùng 592 cell."
+19,08/12/2026,"P3-loop vòng 0, khảo sát xu hướng ba lane (S1 di trú, S2 RAN với ứng dụng, S3 kiểm trước khi đổi) và Gemini kiểm kiến trúc",SK08,P3-loop R0 trend map.
+20,08/12/2026,"P3-loop vòng 1, ba phương pháp một thành phần (R1A commit theo lịch frame, R1B ngân sách giữa edge và gNB khi hai clock khác nhau, R1C kiểm what-if trước commit), review độc lập và Gemini phản biện","R01,R02,R03,R04",P3-loop R1A/R1B/R1C.
+21,09/12/2026,"P3-loop vòng 2, R2A giữ handover tới khi edge sẵn sàng, R2B chạy song song có epoch fence, R2C cutover biết codec (Codex tới 23:59, Claude làm thay), Gemini G2 phản biện","R05,R06,R07,R08","P3-loop R2A/R2B/R2C, có đính chính."
+22,09/12/2026,"P3-loop vòng 3, R3A giữ handover có ngân sách airtime, R3A-b baseline giữ tĩnh, tách headroom, R3A-c kiểm tiền đề tốc độ copy (Claude làm toàn bộ, Codex hết credit), Gemini G3 phản biện","R09,R10",P3-loop R3A/R3A-b/R3A-c.
+23,09/12/2026,"Ba agent độc lập (Codex, Gemini, Claude) đọc 5 bài hệ thống hàng đầu, rút quy luật dựng bài toán và hệ thống thực nghiệm, chấm bài toán B và đề xuất cách làm lại","R11,R12,R13,R14,R15,R16,R17,R18,R19,R20,R21,SK09,SK10",Survey quy luật được skip; các thí nghiệm Restart liên quan đã nhập riêng.
+24,10/12/2026,"Phân tích một nhận xét về bài toán Paper 3 (ba loại đơn giản, System 0–3, headroom)",SK11,"Phản biện vấn đề, dùng kết quả cũ."
+25,10/12/2026,"Phân tích nhận xét thứ hai (loại đóng góp, testbed hai VM, nhận xét skill)",SK11,"Phản biện vấn đề lần hai, dùng kết quả cũ."
+26,10/12/2026,"Nhận xét thứ ba (kèm bản skill sửa) và thứ tư, sửa skill trong Downloads, kế hoạch",SK11,"Nhận xét, chỉnh skill và kế hoạch."
+27,10/12/2026,"Cổng 0 cho hướng A (tính tay, 3 lane Codex tra nguồn, Gemini phản biện, Codex kiểm), sàng lọc hướng C, pattern note","G01,G02,SK12",Gate0 A có tính toán; Gate0 C là prior/scoping.
+28,10/12/2026,"Paper 3 tìm lại bài toán RAN–MEC, G0 H-AMP","G03,G04,G05,SK13","G0 H-AMP, replay/proxy và nguồn tham số."
+29,10/12/2026,Paper 3 tìm lại bài toán: cổng 0 H-JB và đóng vòng (luật dừng hai vòng),"G06,G07,SK13",G0 H-JB và tổng kết.
+30,11/12/2026,"Paper 3 vòng khám phá E1: D1 dữ liệu app, D2 dữ liệu RAN, D3/D3b/D3c mô hình trung bình so với mô phỏng slot (GCP + Colab + Kaggle + laptop), G1 bản đồ đã biết, review R1–R5","D01,D02,D03,D04,D05,D06,D07,D08,D09,D10,D11,D12,D13,D14,D15,D16,D17,SK14",E1 D1–D3c; G1 và R1–R5 dùng cho prior/attribution.
+31,11/12/2026,"Paper 3 E2: hiện tượng thật hay do tham chiếu và thước đo (X1 R-slot v2, X2 thước đo SLO và lối thoát, K1 đã biết, G2 Gemini phản biện, review R6/R7)","D18,D19,D20,X-A030060,X-A040060,X-A050060,X-A060060,X-AR090,X-AR110,SK15","E2 X1/X2, K1 và review."
+32,11/12/2026,"Paper 3 vòng P3-TR giai đoạn 1: chế độ không ổn định trên trace thật (T0 CellReplay replay + oracle, T1 công cụ phát lại và kiểm định Domino, K2 bảng so sánh, G3/G4 Gemini, review R8/R9/R10)","T01,T02,T03,T04,T05,T06,TR-tmobile-weak-signal-8,SK16,SK17","P3-TR T0/T1, K2 và review; P1 đang chạy ngoài allowlist."

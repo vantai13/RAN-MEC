@@ -1,0 +1,13 @@
+Đã hoàn tất review R12 qua hai phiên và xác minh định danh của **13/13 nguồn K3**. Tỷ lệ cell-bin thương mại có UL PRB vượt **70%, 80% hoặc 90%** vẫn chưa xác định trong các nguồn đã kiểm. Bộ LTE trên Kaggle có trường `PRBUsageUL` riêng nhưng các lượt tải ẩn danh trả HTTP 404. Counter `RB utilization` của Slovakia vẫn chưa xác định được hướng. [Báo cáo R12](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_audit/R12/REVIEW.md) · [Nhật ký tìm](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_audit/R12/SEARCH_LOG.md)
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Notre Dame, gửi ảnh 1 MB ngày đấu | Fig. 9(b) cho đủ mẫu số. AT&T thất bại **6/13 (46,2%)**, Verizon **4/9 (44,4%)**, T-Mobile **0/12 (0%)**. |
+| SCGFailure, lỗi lặp AT&T D1 | Bài ghi **40%** kéo dài trên 30 giây. CSV dùng để vẽ Fig. 13(a) cho **7/15 (46,7%)**. Báo cáo giữ cả hai giá trị. |
+| EdgeBOL, airtime 100% → 20%, GPU giới hạn 280 W | Trên cùng **150 ảnh** mỗi cấu hình, mean E2E tăng **329,895 → 1.664,316 ms**, mean GPU tăng **121,273 → 134,257 ms**. Cả hai cấu hình đều có **150/150 ảnh** quá hạn 100 ms. |
+
+**Đã chạy và kiểm.** `python3 -I R12/recompute.py` chạy lại trên CSV đã lưu và cho kết quả EdgeBOL trùng từng byte. `python3 -I R12/inspect_artifacts.py` và `sha256sum -c` đều PASS. Lượt tính đầu ở phiên 1 dừng vì chọn nhầm tài liệu FCC ngày 30/09. Lượt dùng đúng báo cáo FCC đã PASS. Tổng các bước có đồng hồ đo là **4,15 CPU-s / 75,50 s wall**. Không chạy mô phỏng. [Script tính lại](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_audit/R12/recompute.py) · [Log chạy lại](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_audit/R12/recompute_resume.log) · [Log kiểm đầu ra](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_audit/R12/verify_outputs.log)
+
+**Kết luận cho dữ liệu kịch bản.** SCGFailure dùng được để mô tả cụm lỗi radio. EdgeBOL dùng được để đo độ nhạy E2E/GPU theo airtime trong lab. Madrid và Notre Dame cung cấp mốc tải và mức suy giảm thực địa. Các bản dữ liệu đã kiểm vẫn thiếu chuỗi đồng bộ cần để replay phiên thương mại nhiều UE ở deadline **100 ms**.
+
+Đầu ra gồm [sổ nguồn CSV](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_audit/R12/sources.csv), [số liệu EdgeBOL](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_audit/R12/edgebol.csv), [SHA256SUMS báo cáo](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_audit/R12/SHA256SUMS) và [SHA256SUMS dữ liệu tải, PDF và log scratch](/home/vantai/papers/r2/p3audit/R12/SHA256SUMS).

@@ -1,0 +1,7 @@
+Đã hoàn tất [rà soát độc lập D3b](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_discovery/R4/REVIEW.md).
+
+- `sha256sum -c` đạt **2.714/2.714** mục. Đủ **1.105 regime** ở mỗi độ dài 16 và 64 s. Log và archive hiện có không cho thấy sweep job trùng.
+- Tính lại khớp **9.945/9.945** cặp nhãn điểm và CI. Ở 64 s, regret của S0331 và S0798 lần lượt là **17,152** và **0,565 frame/s**, phù hợp với R3 dùng seed khác. [Log audit](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_discovery/R4/audit.log)
+- Chỉ **146/1.105** regime đạt mục tiêu CI ở cả bốn arm tại 64 s, so với **977/1.105** ở 4 s. Với miss error 4→64 s, **942** nhãn ổn định theo điểm có CI vượt biên ±1 pp. [Số đếm](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_discovery/R4/precision.csv)
+- Replay laptop **26,28 s**, khớp **160/160** vector arm-session. Cả hai ca có bằng chứng về đảo dấu UL–GPU trong R-slot. S0599 vẫn đảo dấu qua 0, nhưng CI bootstrap 10.000 lượt chạm vùng ±1 pp. [Hồ sơ từng giây](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_discovery/R4/flip_profile.csv) · [Biểu đồ](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_discovery/R4/flip_profile.png)
+- Colab khớp byte **3/3** tệp với GCP. Sai khác Kaggle tối đa **1,819×10⁻¹² ms**, chỉ ở latency trung bình của frame hoàn tất. [Đối chiếu raw](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_discovery/R4/cross_rescore.csv)

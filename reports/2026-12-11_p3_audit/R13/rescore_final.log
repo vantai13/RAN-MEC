@@ -1,0 +1,96 @@
+selection 162 41 Counter({(0, 1): 26, (1, 0): 11, (1, 1): 4})
+random ids ['F33', 'M19', 'R16', 'TR-tmobile-driving-2', 'R20', 'D08', 'G05', 'F27', 'F03', 'D12', 'F09', 'SK16', 'TR-tmobile-stationary-good-8', 'F23', 'TR-tmobile-driving-15']
+A1 classes Counter({('F', 'no'): 52, ('', 'skip'): 18, ('U', 'unknown'): 15, ('F', 'unknown'): 13, ('U', 'no'): 13, ('F', 'yes'): 8, ('A', 'yes'): 8, ('N', 'no'): 8, ('O', 'yes'): 5, ('A', 'no'): 4, ('N', 'yes'): 4, ('F+O', 'yes'): 3, ('A', 'unknown'): 2, ('O', 'no'): 2, ('H', 'unknown'): 2, ('F+O', 'no'): 2, ('F+H', 'no'): 1, ('F+H', 'yes'): 1, ('H', 'yes'): 1})
+A1 escape Counter({'yes': 9, 'no': 5, 'unknown': 2, 'conditional': 2})
+TR-tmobile-driving-2 rho 0.046026218100018425 n/A/B/C 54966 1186 1099 722 A->B pp 0.1582796637921624 B share 0.1875
+TR-tmobile-driving-15 rho 0.34519663575013815 n/A/B/C 54966 3290 2382 696 A->B pp 1.6519302841756722 B share 0.3500385505011565
+TR-tmobile-stationary-good-8 rho 0.15161007065593318 n/A/B/C 32168 52 45 29 A->B pp 0.0217607560308381 B share 0.30434782608695654
+TR-tmobile-weak-signal-4 rho 0.431505217211972 n/A/B/C 26726 1609 1109 158 A->B pp 1.870837386814338 B share 0.34458993797381116
+TR-tmobile-weak-signal-8 rho 0.863010434423944 n/A/B/C 26726 5760 2403 153 A->B pp 12.560802215071465 B share 0.5987158908507223
+F03 [('goodput', 101, 7, 103), ('grant', 103, 16, 103), ('knn_simple', 103, 10, 103), ('knn_telemetry', 103, 11, 103), ('shadow_adjusted', 103, 12, 103), ('shadow_flat', 103, 11, 103), ('shadow_phase12', 103, 11, 103), ('shadow_phase4', 103, 10, 103)]
+F09 600 0.2436849925705795 1.2188679245283018 {'64/slot': 212, '64/cap': 0} 490
+F15 {'valid': 159, 'true_approvals': 56, 'false_approvals': 0} {'valid': 159, 'true_approvals': 38, 'false_approvals': 0} 95 65
+F23 [('gated_fifo', 180, 79, 8439, 38160), ('gated_burst7', 180, 125, 6384, 38160)]
+F25 [('stock_burst7', 180, 81, 12813, 38160), ('delay3_burst7', 180, 123, 6982, 38160), ('immediate_burst7', 180, 124, 6851, 38160)]
+F26 [('stock_burst7', 160, 0, 23392, 33920), ('delay3_burst7', 160, 69, 12669, 33920), ('immediate_burst7', 160, 73, 12440, 33920)]
+F27 [('radio3_fixed1', 31, 54, 3647, 11664), ('radio3_fixed2', 31, 54, 3647, 11664), ('radio3_fixed3', 31, 54, 3647, 11664), ('radio3_fixed4', 31, 54, 3647, 11664), ('radio3_fixed6', 31, 54, 3647, 11664), ('radio3_fixed8', 31, 54, 3647, 11664), ('radio3_now', 31, 54, 3651, 11664), ('radio3_p2120_m100', 31, 54, 3647, 11664), ('radio3_p2120_m90', 31, 54, 3647, 11664), ('radio3_p4240_m100', 31, 54, 3647, 11664), ('radio3_p4240_m90', 31, 54, 3647, 11664), ('radio3_p6360_m100', 31, 54, 3647, 11664), ('radio3_p6360_m90', 31, 54, 3647, 11664), ('radio3_q0', 31, 54, 3647, 11664), ('radio3_q1060', 31, 54, 3647, 11664), ('radio3_q2120', 31, 54, 3651, 11664), ('radio3_q4240', 31, 54, 3651, 11664), ('radio3_q6360', 31, 54, 3651, 11664), ('radio_now', 31, 54, 3583, 11664), ('stock', 28, 54, 4396, 11664), ('stock_wait8', 28, 54, 4392, 11664)]
+F28 EPA [('fixed_g3_b44_t332_fit', 61, 108, 7229, 23328), ('queue_g3_b44_t332_fit', 61, 108, 7229, 23328), ('radio3_now', 56, 108, 8245, 23328)]
+F28 EVA [('fixed_g3_b44_t332_fit', 56, 108, 6889, 23328), ('queue_g3_b44_t332_fit', 56, 108, 6889, 23328), ('radio3_now', 49, 108, 7896, 23328)]
+F33 inc [('static', 30, 72, 5880), ('context_fixed', 30, 72, 5897), ('joint', 30, 72, 5921), ('oracle', 30, 72, 5864)]
+F33 loan [('static', 30, 72, 5238), ('context_fixed', 30, 72, 5264), ('joint', 30, 72, 5279), ('oracle', 30, 72, 5222)]
+E1 4 tail=0_fit=0 RR 20 [3620, 4980]
+E1 4 tail=0_fit=0 LEND-fixed-332 20 [4980, 4980]
+E1 4 tail=1_fit=1 RR 20 [4980, 4980]
+E1 5 tail=0_fit=0 RR 20 [2427, 5940]
+E1 5 tail=0_fit=0 LEND-fixed-332 20 [5940, 5940]
+E1 5 tail=1_fit=1 RR 20 [5940, 5940]
+E2 M1_model/results/E2_tuned.csv 1.1 I0 RR 6743 10329 10329
+E2 M1_model/results/E2_tuned.csv 1.1 I0 MW 8110 10329 10329
+E2 M1_model/results/E2_tuned.csv 1.1 I1 EDF 10268 10329 10329
+E2 M1_model/results/E2_tuned.csv 1.1 I1 SMEC 10268 10329 10329
+E2 M1_model/results/E2_tuned.csv 1.1 I0 PF-default 6743 10329 10329
+E2 M1_model/results/E2_tuned.csv 1.1 I1 EDF-drop-530 10277 10329 10329
+E2 M1_model/results/E2_tuned.csv 1.1 I2 PLAN-MPC-12-4 10324 10329 10329
+E2 M1_model/results/E2_tuned.csv 1.2 I0 RR 6256 11170 10640
+E2 M1_model/results/E2_tuned.csv 1.2 I0 MW 7585 11170 10640
+E2 M1_model/results/E2_tuned.csv 1.2 I1 EDF 6977 11170 10640
+E2 M1_model/results/E2_tuned.csv 1.2 I1 SMEC 6977 11170 10640
+E2 M1_model/results/E2_tuned.csv 1.2 I0 PF-default 6256 11170 10640
+E2 M1_model/results/E2_tuned.csv 1.2 I1 EDF-drop-530 10170 11170 10640
+E2 M1_model/results/E2_tuned.csv 1.2 I2 PLAN-MPC-16-8 7401 11170 10640
+E2 M5_v2/results/delivery/E2_tuned.csv 1.1 I0 RR@2 9507 10329 10329
+E2 M5_v2/results/delivery/E2_tuned.csv 1.1 I0 MW@0.5 9525 10329 10329
+E2 M5_v2/results/delivery/E2_tuned.csv 1.1 I1 EDF@2 10329 10329 10329
+E2 M5_v2/results/delivery/E2_tuned.csv 1.1 I1 SMEC@2 10329 10329 10329
+E2 M5_v2/results/delivery/E2_tuned.csv 1.1 I0 PF-1000@0.5 9526 10329 10329
+E2 M5_v2/results/delivery/E2_tuned.csv 1.1 I0 M-LWDF-2@2 9943 10329 10329
+E2 M5_v2/results/delivery/E2_tuned.csv 1.1 I0 EXP-rule-0-timer30@1 10268 10329 10329
+E2 M5_v2/results/delivery/E2_tuned.csv 1.1 I1 EDF-drop-530@2 10329 10329 10329
+E2 M5_v2/results/delivery/E2_tuned.csv 1.1 I1 shed-6@2 10329 10329 10329
+E2 M5_v2/results/delivery/E2_tuned.csv 1.1 I2 PLAN-MPC-held-h8-p4@2 10329 10329 10329
+E2 M5_v2/results/delivery/E2_tuned.csv 1.1 I1 PLAN-MPC-no-plan-held-h8-p4@2 10329 10329 10329
+E2 M5_v2/results/delivery/E2_tuned.csv 1.2 I0 RR@2 9445 11170 10640.0
+E2 M5_v2/results/delivery/E2_tuned.csv 1.2 I0 MW@0.5 9451 11170 10640.0
+E2 M5_v2/results/delivery/E2_tuned.csv 1.2 I1 EDF@2 7122 11170 10640.0
+E2 M5_v2/results/delivery/E2_tuned.csv 1.2 I1 SMEC@2 9913 11170 10640.0
+E2 M5_v2/results/delivery/E2_tuned.csv 1.2 I0 PF-1000@2 9626 11170 10640.0
+E2 M5_v2/results/delivery/E2_tuned.csv 1.2 I0 M-LWDF-2@2 9908 11170 10640.0
+E2 M5_v2/results/delivery/E2_tuned.csv 1.2 I0 EXP-rule-2@1 9973 11170 10640.0
+E2 M5_v2/results/delivery/E2_tuned.csv 1.2 I1 EDF-drop-530@2 10131 11170 10640.0
+E2 M5_v2/results/delivery/E2_tuned.csv 1.2 I1 shed-3@2 10434 11170 10640.0
+E2 M5_v2/results/delivery/E2_tuned.csv 1.2 I2 PLAN-MPC-held-h12-p4@2 10180 11170 10640.0
+E2 M5_v2/results/delivery/E2_tuned.csv 1.2 I1 PLAN-MPC-no-plan-held-h8-p4@2 10201 11170 10640.0
+R11 96 46 10800
+R12 72 26 8100
+R12 extended 96 26 10800
+R15/R16 narrow carmap_sensitivity hindsight_best_published_on_pilot 294.444 334.0 4 294.716 297.503
+R15/R16 narrow carmap_sensitivity train_selected_best_published 294.444 334.0 4 294.716 297.503
+R15/R16 narrow main hindsight_best_published_on_pilot 301.012 441.0 6 309.787 309.787
+R15/R16 narrow main train_selected_best_published 298.328 441.0 6 309.787 309.787
+R15/R16 broad panel carmap_sensitivity published 4 334.000 294.444 294.444 294.716 297.503
+R15/R16 broad panel main published 6 441.000 298.328 303.083 309.787 309.787
+R20 M2 275.793 441.0 6
+R20 T 298.32800000000003 441.0 6
+G05 90 43 5
+D02 [('nostress', 7104, 212, 4), ('sm-20', 6878, 644, 4), ('sm-40', 7053, 1034, 4), ('sm-60', 7103, 3110, 4)]
+D08 near_high 640 76800 0 1.12216821955734 0.49848221025183304 0.5393424263479711
+D08 near_low 640 76800 44102 0.7922921259743464 0.49848221025183304 0.5393424263479711
+D09 far_low 640 153614 0 0.32559010280895695 0.3829361590943412 0.8943342690383546
+D09 near_low 640 153614 13533 0.32559010280895695 0.3829361590943412 1.0786848526959423
+D11 near_high 40 76800 0 1.12216821955734 0.49848221025183304 0.5393424263479711
+D11 near_low 40 76800 43908 0.7922921259743464 0.49848221025183304 0.5393424263479711
+D12 far_low 40 153597 0 0.32559010280895695 0.3829361590943412 0.8943342690383546
+D12 near_low 40 153597 1446 0.32559010280895695 0.3829361590943412 1.0786848526959423
+D13 near_low 40 76800 5910 0.6808298373601523 0.5527263073106957 1.0786848526959423
+D13 near_high 40 76800 10103 0.834294910381755 0.5527263073106957 1.0786848526959423
+D14 near_high 20 38400 23874 0.3 0.03436743461450872 0.5999999999999999
+D14 near_low 20 38400 29334 0.15938554650587225 0.03436743461450872 0.5999999999999999
+D16 near_high 160 307200 19907 1.1 0.8343674346145088 0.5999999999999999
+D16 near_low 160 307200 236365 0.9593855465058724 0.8343674346145088 0.5999999999999999
+X-A030060 H [38400 37589] [38400 38062] low_only_conservative True CI hi lower, lo upper 0.01954088739708311 0.009947916666666667 Q0 high ms 65.25989597568957 ratios 0.3 0.03436743461450872 0.5999999999999999
+X-A040060 H [38400 37475] [38400 38060] low_only_conservative False CI hi lower, lo upper 0.022576850976051638 0.01004449494875125 Q0 high ms 66.27412577835918 ratios 0.4 0.13436743461450873 0.5999999999999999
+X-A050060 H [38400 36930] [38400 38077] low_only_conservative True CI hi lower, lo upper 0.03137162830580088 0.009375356002476146 Q0 high ms 67.51567256614622 ratios 0.5 0.23436743461450874 0.5999999999999999
+X-A060060 H [38400 35722] [38400 38051] low_only_conservative False CI hi lower, lo upper 0.06217641901366683 0.010154036626376619 Q0 high ms 69.07060339083672 ratios 0.6 0.3343674346145087 0.5999999999999999
+X-AR090 H [614400 264658] [614400 609016] low_only_conservative True CI hi lower, lo upper 0.553517578125 0.00900716618947864 Q0 high ms 77.52522595278016 ratios 0.8999999999999999 0.6343674346145086 0.5999999999999999
+X-AR110 H [307200   8743] [307200 304446] low_only_conservative True CI hi lower, lo upper 0.96630185939487 0.009345865885416667 Q0 high ms 92.8015329432796 ratios 1.1 0.8343674346145088 0.5999999999999999
+PASS: exact T0 effects and AR checkpoint counts for selected rows

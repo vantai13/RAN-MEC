@@ -1,0 +1,9 @@
+Đã hoàn tất [review R14](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_transient/R14/REVIEW.md). Điểm cần sửa nhất trong P2 là cách diễn giải **“C-smooth gỡ 100% remainder”**. Khi giữ nguyên thời điểm đến của **1.886 frame vốn đã trễ trên UL**, C-smooth chỉ gỡ **5,82%** remainder (CI 95% **[1,90%; 19,66%]**), với cùng tổng GPU service demand. C-respace gỡ **11,33%**.
+
+- Với send-all + FIFO ở driving, ρ_GPU = 0,8, remainder U0/U1/U2 khớp P2 ở **+3,560 / +2,660 / +2,570 pp**. Ở U1, drop-stale hoặc một trong bốn lịch server đơn giản đưa remainder xuống **+0,175–0,299 pp**. Kết quả xác nhận hiệu ứng còn tồn tại khi bỏ quy tắc giữ base cố định theo epoch trong replay này.
+- U1 khớp **16.320/16.320 frame nguồn** trên tile 0 và 15. Trong **16.299 frame giao được**, chênh delivery tối đa là **0 ms**. Phân loại khớp **3.231/3.231 burst** U0/U1.
+- C-load khớp số offered load P2 đã lưu ở **864/864 ô**. Tải thực bằng paired ở **0/864 ô**. Với drop-stale tại driving U1, C-load có tải cao hơn paired ở cả **16/16 tile**.
+
+**Kiểm chứng.** `sha256sum -c` xác nhận **705/705 mục** trong năm manifest P2. `test_review.py` qua **6/6 test**. Các lượt cuối của `review.py ul`, `gpu` và `burst` đều hoàn tất. Hai lượt đầu UL và burst báo `IndexError: tuple index out of range`. Lượt GPU đầu sai đơn vị timestamp DL và báo `GPU aggregate comparisons: Counter({'MISMATCH': 871, 'MATCH': 345})`. Sau sửa, GPU khớp **9.408** giá trị theo tile và **1.216** giá trị gộp. Chuỗi cuối dùng **52,37 CPU-s / 52,60 wall-s**. Tính cả lượt lỗi, tổng là **98,71 CPU-s / 98,97 wall-s**, cộng thời gian từng bước.
+
+[Cấu hình đã khóa](/home/vantai/brainstorm_idea/r2/reports/2026-12-11_p3_transient/R14/CHOICES.md) · [Mã tái tính](/home/vantai/papers/r2/p3tr/R14/review.py) · [CSV kết quả](/home/vantai/papers/r2/p3tr/R14/raw) · [Log các lượt chạy](/home/vantai/papers/r2/p3tr/R14/logs) · [SHA256SUMS](/home/vantai/papers/r2/p3tr/R14/SHA256SUMS)

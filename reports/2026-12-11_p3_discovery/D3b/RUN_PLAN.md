@@ -1,0 +1,8 @@
+# D3b · Chốt vận hành trước sweep
+Người phụ trách Doan Van Tai. Codex, 11/12/2026, brief D3b.
+
+Pilot timing 5 regime nặng nhất ở 64 s, 40 session × 4 arm mỗi regime. CPU-s worker lần lượt S0819 27,908, S0757 14,406, S0269 27,954, S0158 14,815 và S0617 14,006. Dùng median hệ số 0,549 giữa CPU đo và proxy CPU D3 điều chỉnh theo số session và số giây gồm warm-up. Dự toán 10.091 CPU-s cho 64 s, 10.297 CPU-s cho 16 s và 20.615 CPU-s gồm pilot và các replica đối chiếu. Chạy đủ 1.105 regime ở mỗi độ dài. Kaggle lấy throughput mốc Xeon thấp nhất từ C1. Colab lấy 12 core hiệu dụng, tương ứng số core L4 từ C2 và thấp hơn số core V5E1 đã quan sát. GCP dùng mốc D3 với 24 worker và ngoại suy tới 30. Cập nhật tốc độ thực đo trong manifest.
+
+Phân bổ từ dự toán theo từng regime và server. GCP 1.401 job sweep. Colab 581 job sweep và Kaggle chia phần còn lại cho bốn kernel. Thêm S0331, S0798 và S0087 ở 64 s trên từng server. Ba replica này tách khỏi sweep. `inputs/assignment.csv` là định danh phân bổ chính xác. Mỗi shard có trần CPU riêng và chia đều trần cho các worker với RLIMIT_CPU, để lại 30 CPU-s cho process điều phối. Tổng trần 116.657 CPU-s cho các sharded runner, cộng tối đa 600 CPU-s cho pilot chính và chi phí build, smoke, phân tích, lỗi khởi động và khôi phục tới 120.000 CPU-s. Khi chuyển Colab sang GCP chỉ chuyển job sweep còn thiếu, sau khi xác nhận trạng thái upstream theo brief.
+
+Nguồn benchmark máy Kaggle và Colab là `compute_lane/out/REPORT.md` và log `compute_lane_c2/out/logs/`. [Phân bổ](/home/vantai/papers/r2/p3disc/D3b/inputs/assignment.csv) · [Dự toán](/home/vantai/papers/r2/p3disc/D3b/inputs/budget.json)

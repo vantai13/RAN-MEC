@@ -1,0 +1,15 @@
+selection 162 41 Counter({(0, 1): 26, (1, 0): 11, (1, 1): 4})
+random ids ['F33', 'M19', 'R16', 'TR-tmobile-driving-2', 'R20', 'D08', 'G05', 'F27', 'F03', 'D12', 'F09', 'SK16', 'TR-tmobile-stationary-good-8', 'F23', 'TR-tmobile-driving-15']
+A1 classes Counter({('F', 'no'): 52, ('', 'skip'): 18, ('U', 'unknown'): 15, ('F', 'unknown'): 13, ('U', 'no'): 13, ('F', 'yes'): 8, ('A', 'yes'): 8, ('N', 'no'): 8, ('O', 'yes'): 5, ('A', 'no'): 4, ('N', 'yes'): 4, ('F+O', 'yes'): 3, ('A', 'unknown'): 2, ('O', 'no'): 2, ('H', 'unknown'): 2, ('F+O', 'no'): 2, ('F+H', 'no'): 1, ('F+H', 'yes'): 1, ('H', 'yes'): 1})
+A1 escape Counter({'yes': 9, 'no': 5, 'unknown': 2, 'conditional': 2})
+Traceback (most recent call last):
+  File "/home/vantai/papers/r2/p3audit/R13/rescore.py", line 248, in <module>
+    main()
+    ~~~~^^
+  File "/home/vantai/papers/r2/p3audit/R13/rescore.py", line 240, in main
+    t0(picks)
+    ~~^^^^^^^
+  File "/home/vantai/papers/r2/p3audit/R13/rescore.py", line 65, in t0
+    assert cases == 6
+           ^^^^^^^^^^
+AssertionError
